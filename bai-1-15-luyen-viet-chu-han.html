@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Luyện Viết Nhớ Chữ Hán Bài 1–15 — Giáo trình Hán ngữ 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fdf8ef;
+      --bg-card: #ffffff;
+      --bg-subtle: #f6ede0;
+      --bg-grid: #fffdf8;
+      --text-main: #231917;
+      --text-muted: #5c4d49;
+      --primary: #b3141b;
+      --primary-dark: #880d13;
+      --primary-soft: rgba(179, 20, 27, 0.08);
+      --gold: #d9a521;
+      --gold-text: #7c5800;
+      --border: #e4d5be;
+      --grid-line: rgba(179, 20, 27, 0.22);
+      --ink-color: #1c1412;
+      --ghost-color: rgba(179, 20, 27, 0.16);
+      --shadow: 0 4px 16px rgba(60, 30, 15, 0.08);
+      --ok-bg: #e8f5e9;
+      --ok-text: #1b5e20;
+      --ok-border: #81c784;
+      --warn-bg: #fff8e1;
+      --warn-text: #8d6e00;
+      --warn-border: #ffd54f;
+      --err-bg: #ffebee;
+      --err-text: #b71c1c;
+      --err-border: #e57373;
+      --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Noto Serif SC", "KaiTi", "STKaiti", Georgia, serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #151110;
+      --bg-card: #211b19;
+      --bg-subtle: #2c2320;
+      --bg-grid: #1b1614;
+      --text-main: #f5ede6;
+      --text-muted: #c2b2aa;
+      --primary: #df3b42;
+      --primary-dark: #b3141b;
+      --primary-soft: rgba(223, 59, 66, 0.16);
+      --gold: #e8b838;
+      --gold-text: #f3ca56;
+      --border: #3d302c;
+      --grid-line: rgba(232, 184, 56, 0.24);
+      --ink-color: #f7efe8;
+      --ghost-color: rgba(232, 184, 56, 0.2);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --ok-bg: #142b1a;
+      --ok-text: #81c784;
+      --ok-border: #2e7d32;
+      --warn-bg: #332912;
+      --warn-text: #ffe082;
+      --warn-border: #ffb300;
+      --err-bg: #351618;
+      --err-text: #ef9a9a;
+      --err-border: #c62828;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: clip;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .zh {
+      font-family: var(--font-serif);
+      letter-spacing: 0.03em;
+    }
+
+    /* Header & Pure CSS Lanterns */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #9c0f15 0%, #b3141b 55%, #8a0c12 100%);
+      color: #fff9ef;
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 22px max(16px, env(safe-area-inset-left));
+      border-bottom: 4px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .lanterns {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 88px;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4%;
+      z-index: 1;
+    }
+
+    .lantern-group { display: flex; gap: 14px; }
+    .lantern {
+      position: relative;
+      width: 32px; height: 42px;
+      margin-top: 12px;
+      background: radial-gradient(circle at 35% 35%, #ff5252, #b3141b 70%, #7a090e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(217, 165, 33, 0.35), inset 0 0 8px rgba(255, 215, 0, 0.35);
+      transform-origin: 50% -12px;
+      animation: sway 3.4s ease-in-out infinite;
+    }
+
+    .lantern:nth-child(2) {
+      width: 26px; height: 34px;
+      margin-top: 16px;
+      animation-duration: 2.9s;
+      animation-delay: -1.1s;
+    }
+
+    .lantern-group:last-child .lantern:nth-child(1) { animation-delay: -0.6s; }
+    .lantern-group:last-child .lantern:nth-child(2) { animation-delay: -1.9s; }
+
+    .lantern::before {
+      content: "";
+      position: absolute;
+      top: -13px; left: 50%;
+      width: 2px; height: 13px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern::after {
+      content: "";
+      position: absolute;
+      top: -4px; left: 50%;
+      width: 14px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      box-shadow: 0 44px 0 var(--gold);
+    }
+
+    .lantern:nth-child(2)::after { width: 12px; box-shadow: 0 36px 0 var(--gold); }
+    .lantern-tassel {
+      position: absolute;
+      bottom: -13px; left: 50%;
+      width: 2px; height: 11px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern-tassel::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: -2px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4.5deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lantern { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 32px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 165, 33, 0.22);
+      border: 1px solid var(--gold);
+      color: #ffe699;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 4px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 4.5vw, 1.95rem);
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #fbe9d0;
+    }
+
+    /* Sticky Top Bar */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    }
+
+    .sticky-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stats-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .theme-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 820px;
+      margin: 14px auto 0;
+      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 600px) {
+      .card { padding: 20px 22px; }
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Filter & Hint Toggles */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .filter-row { grid-template-columns: 1.3fr 1fr auto; }
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .toggle-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .toggle-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .toggle-pill .badge-state {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .toggle-pill.is-on {
+      border-color: var(--gold);
+      background: var(--primary-soft);
+    }
+
+    .toggle-pill.is-on .badge-state {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Prompt Box */
+    .prompt-card {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-subtle) 100%);
+      border: 1.5px solid var(--gold);
+    }
+
+    .prompt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-pill {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.known {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .meaning-main {
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0;
+    }
+
+    .hint-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .hint-tag {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--gold-text);
+    }
+
+    .hint-tag.py {
+      color: var(--primary);
+    }
+
+    .hidden-slot {
+      display: none !important;
+    }
+
+    /* Mi-Zi-Ge Handwriting Grid Area */
+    .grids-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0 12px;
+    }
+
+    .char-box-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .char-box-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mizige-frame {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      background-color: var(--bg-grid);
+      border: 2.5px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: inset 0 0 12px rgba(179, 20, 27, 0.06);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    @media (max-width: 480px) {
+      .mizige-frame.multi-2 {
+        width: 156px;
+        height: 156px;
+      }
+      .mizige-frame.multi-3 {
+        width: 108px;
+        height: 108px;
+      }
+    }
+
+    /* Pure CSS/SVG Mi-Zi-Ge Guidelines */
+    .mizige-guides {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ghost-char {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--ghost-color);
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      line-height: 1;
+    }
+
+    .draw-canvas {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Drawing Toolbar */
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-gold {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .btn-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    /* Revealed Answer Comparison Box */
+    .reveal-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--gold);
+      text-align: center;
+    }
+
+    .reveal-box.visible { display: block; }
+
+    .reveal-hanzi {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .reveal-meta {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 4px 0 8px;
+    }
+
+    .eval-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .eval-badge.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .eval-badge.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .eval-badge.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
+
+    /* Navigation Row */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .counter-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* TEST MODE STYLES */
+    .test-section { display: none; flex-direction: column; gap: 16px; }
+    .test-section.active { display: flex; }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .student-grid { grid-template-columns: 2fr 1fr; }
+    }
+
+    .input-error { border-color: var(--err-border) !important; background: var(--err-bg) !important; }
+    .error-msg { color: var(--err-text); font-size: 0.84rem; font-weight: 600; display: none; }
+    .error-msg.visible { display: block; }
+
+    .test-q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .test-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .test-grids {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .test-mizige {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      background: var(--bg-grid);
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    @media (max-width: 460px) {
+      .test-mizige.multi-3 { width: 102px; height: 102px; }
+    }
+
+    .test-result-row {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .test-result-row.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .test-result-row.partial { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .test-result-row.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
+
+    /* Result Summary Card */
+    .result-card {
+      display: none;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-subtle) 100%);
+    }
+    .result-card.visible { display: block; }
+    .total-score { font-size: 2.4rem; font-weight: 800; color: var(--primary); text-align: center; }
+
+    .cert-box {
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .cert-grid { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 0.94rem; }
+    @media (min-width: 520px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
+
+    .cert-code {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      border: 1px solid var(--gold);
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .modal-dialog h3 { margin: 0 0 8px; color: var(--primary); }
+    .modal-dialog p { margin: 0 0 16px; font-size: 0.94rem; color: var(--text-muted); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="lanterns" aria-hidden="true">
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+    </div>
+    <div class="hero-inner">
+      <span class="hero-badge">GIÁO TRÌNH HÁN NGỮ 1 • BÀI 1–15</span>
+      <h1>Luyện Viết Nhớ Chữ Hán (Ô 米字格)</h1>
+      <p>Nhìn nghĩa viết chữ Hán trực tiếp bằng tay • Không nhập Pinyin</p>
+    </div>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="stats-wrap">
+        <div class="stats-text">
+          <span id="knownCountText">Đã nhớ mặt chữ: 0/0 từ</span>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Chuyển chế độ sáng tối">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Tối</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Thanh chọn chế độ & bộ lọc -->
+    <section class="card">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="practice">✍️ Tập viết nhớ chữ</button>
+        <button type="button" class="mode-tab" data-mode="test">📝 Kiểm tra viết (15 câu)</button>
+      </div>
+
+      <div class="filter-row">
+        <select id="lessonFilter" aria-label="Chọn bài học">
+          <option value="all">Tất cả (Bài 1 – Bài 15)</option>
+        </select>
+        <select id="statusFilter" aria-label="Lọc theo trạng thái">
+          <option value="all">Tất cả từ vựng</option>
+          <option value="unlearned">Chưa nhớ / Cần luyện</option>
+          <option value="known">Đã nhớ mặt chữ</option>
+        </select>
+        <button type="button" class="btn" id="shuffleBtn">🔀 Xáo trộn</button>
+      </div>
+
+      <div class="toggle-bar">
+        <button type="button" class="toggle-pill is-on" id="toggleHanVietBtn">
+          <span>Gợi ý Hán Việt</span>
+          <span class="badge-state" id="hvBadge">Đang hiện</span>
+        </button>
+        <button type="button" class="toggle-pill" id="togglePinyinBtn">
+          <span>Gợi ý Pinyin</span>
+          <span class="badge-state" id="pyBadge">Đang ẩn</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CHẾ ĐỘ 1: TẬP VIẾT NHỚ CHỮ -->
+    <section id="practiceSection">
+      <div class="card prompt-card" id="practicePromptCard">
+        <div class="prompt-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="lesson-pill" id="pLesson">Bài 1</span>
+            <span class="status-pill" id="pStatus">Chưa nhớ</span>
+          </div>
+          <button type="button" class="btn" id="pSpeakBtn" style="min-height:38px;padding:4px 10px;">🔊 Nghe từ</button>
+        </div>
+
+        <div style="font-size:0.84rem;color:var(--text-muted);">Hãy nhớ lại và viết chữ Hán tương ứng với nghĩa sau:</div>
+        <div class="meaning-main" id="pMeaning">xin chào</div>
+
+        <div class="hint-chips">
+          <span class="hint-tag" id="pHanVietTag">Hán Việt: nhĩ hảo</span>
+          <span class="hint-tag py hidden-slot" id="pPinyinTag">Pinyin: nǐ hǎo</span>
+          <span class="hint-tag" id="pCharCountTag">Số chữ: 2 chữ</span>
+        </div>
+
+        <!-- Khung các ô 米字格 -->
+        <div class="grids-wrap" id="practiceGrids"></div>
+
+        <!-- Thanh công cụ bút viết -->
+        <div class="draw-toolbar">
+          <button type="button" class="btn btn-gold" id="ghostToggleBtn">👁️ Chữ mờ (Tô theo)</button>
+          <button type="button" class="btn" id="undoStrokeBtn">↩️ Hoàn tác nét</button>
+          <button type="button" class="btn" id="clearCanvasBtn">🗑️ Xóa viết lại</button>
+        </div>
+
+        <div style="margin-top:10px;">
+          <button type="button" class="btn btn-primary" id="checkWriteBtn" style="width:100%;max-width:340px;min-height:48px;font-size:0.98rem;">
+            ✓ Kiểm tra &amp; Hiện chữ mẫu
+          </button>
+        </div>
+
+        <!-- Kết quả đối chiếu -->
+        <div class="reveal-box" id="revealBox">
+          <div style="font-size:0.82rem;color:var(--text-muted);">Chữ Hán chuẩn để đối chiếu:</div>
+          <div class="reveal-hanzi zh" id="revealHanzi">你好</div>
+          <div class="reveal-meta" id="revealMeta">nǐ hǎo • Hán Việt: nhĩ hảo</div>
+          <div class="eval-badge ok" id="evalFeedback">Đã viết 6 nét</div>
+        </div>
+      </div>
+
+      <div id="emptyPracticeState" class="card" style="display:none;text-align:center;color:var(--text-muted);">
+        Không có từ nào trong bộ lọc này. Hãy đổi bài học hoặc chuyển trạng thái sang <strong>Tất cả từ vựng</strong>.
+      </div>
+
+      <div class="nav-grid" id="practiceMarkRow">
+        <button type="button" class="btn btn-gold" id="markUnlearnedBtn">🔄 Chưa nhớ (Luyện lại)</button>
+        <button type="button" class="btn btn-ok" id="markLearnedBtn">✓ Đã nhớ chữ này</button>
+      </div>
+
+      <div class="nav-row" id="practiceNavRow">
+        <button type="button" class="btn" id="prevWordBtn">← Từ trước</button>
+        <div class="counter-badge" id="wordCounter">1 / 225</div>
+        <button type="button" class="btn" id="nextWordBtn">Từ sau →</button>
+      </div>
+    </section>
+
+    <!-- CHẾ ĐỘ 2: KIỂM TRA VIẾT NHỚ CHỮ (15 CÂU - CHẤM ĐIỂM) -->
+    <section class="test-section" id="testSection">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="color:var(--primary);font-size:1.05rem;">Bài kiểm tra viết nhớ chữ (15 câu • Thang 10)</strong>
+          <button type="button" class="btn" id="newTestBtn">🔄 Đổi đề 15 câu mới</button>
+        </div>
+        <div class="student-grid">
+          <div>
+            <label for="testStudentName" style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:4px;">Họ và tên <span style="color:var(--primary);">*</span></label>
+            <input type="text" id="testStudentName" placeholder="Ví dụ: Nguyễn Văn An" />
+            <span class="error-msg" id="testNameError">Vui lòng nhập đầy đủ họ và tên (tối thiểu 2 từ).</span>
+          </div>
+          <div>
+            <label for="testStudentClass" style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:4px;">Lớp</label>
+            <input type="text" id="testStudentClass" placeholder="Ví dụ: Cao đẳng Tiếng Trung K26B" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ kết quả bài kiểm tra viết -->
+      <div class="card result-card" id="testResultCard">
+        <div style="text-align:center;font-weight:700;color:var(--text-muted);">Điểm kiểm tra viết nhớ chữ</div>
+        <div class="total-score" id="testTotalScore">0,0 / 10</div>
+        <div class="cert-box">
+          <div class="cert-grid">
+            <div><strong>Họ và tên:</strong> <span id="tCertName"></span></div>
+            <div><strong>Lớp:</strong> <span id="tCertClass"></span></div>
+            <div><strong>Điểm số:</strong> <span id="tCertScore"></span></div>
+            <div><strong>Thời gian:</strong> <span id="tCertTime"></span></div>
+          </div>
+          <div class="cert-code" id="tCertCode">HN1-VIET-000000-00</div>
+          <p style="margin:8px 0 0;text-align:center;font-weight:700;color:var(--gold-text);font-size:0.9rem;">📸 Chụp màn hình gửi giáo viên</p>
+        </div>
+      </div>
+
+      <div id="testQuestionsContainer"></div>
+
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="submitTestBtn" style="min-height:48px;min-width:220px;font-size:1rem;">Nộp bài &amp; Chấm điểm</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal xác nhận -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalMessage">Bạn có chắc chắn muốn thực hiện?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modalCancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="modalConfirm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RAW_VOCAB = [[1, "你", "nǐ", "nhĩ", "bạn, anh, chị"], [1, "好", "hǎo", "hảo", "tốt, khỏe, đẹp"], [1, "您好", "nín hǎo", "nâm hảo", "chào ngài (kính trọng)"], [1, "你们", "nǐmen", "nhĩ môn", "các bạn"], [1, "对不起", "duìbuqǐ", "đối bất khởi", "xin lỗi"], [1, "没关系", "méi guānxi", "một quan hệ", "không sao, không có gì"], [2, "忙", "máng", "mang", "bận, bận rộn"], [2, "吗", "ma", "ma", "không (trợ từ nghi vấn)"], [2, "很", "hěn", "ngận", "rất"], [2, "汉语", "Hànyǔ", "Hán ngữ", "tiếng Hán"], [2, "难", "nán", "nan", "khó"], [2, "太", "tài", "thái", "quá, lắm"], [2, "爸爸", "bàba", "ba ba", "bố, cha"], [2, "妈妈", "māma", "ma ma", "mẹ, má"], [2, "他", "tā", "tha", "anh ấy, ông ấy"], [2, "她", "tā", "tha", "cô ấy, bà ấy"], [2, "男", "nán", "nam", "nam, con trai"], [2, "哥哥", "gēge", "ca ca", "anh trai"], [2, "弟弟", "dìdi", "đệ đệ", "em trai"], [2, "妹妹", "mèimei", "muội muội", "em gái"], [3, "学", "xué", "học", "học"], [3, "英语", "Yīngyǔ", "Anh ngữ", "tiếng Anh"], [3, "德语", "Déyǔ", "Đức ngữ", "tiếng Đức"], [3, "俄语", "Éyǔ", "Nga ngữ", "tiếng Nga"], [3, "法语", "Fǎyǔ", "Pháp ngữ", "tiếng Pháp"], [3, "日语", "Rìyǔ", "Nhật ngữ", "tiếng Nhật"], [3, "对", "duì", "đối", "đúng"], [3, "明天", "míngtiān", "minh thiên", "ngày mai"], [3, "见", "jiàn", "kiến", "gặp, thấy"], [3, "去", "qù", "khứ", "đi"], [3, "邮局", "yóujú", "bưu cục", "bưu điện"], [3, "寄", "jì", "ký", "gửi"], [3, "信", "xìn", "tín", "thư"], [3, "银行", "yínháng", "ngân hàng", "ngân hàng"], [3, "取", "qǔ", "thủ", "rút, lấy"], [3, "钱", "qián", "tiền", "tiền"], [3, "北京", "Běijīng", "Bắc Kinh", "Bắc Kinh"], [4, "今天", "jīntiān", "kim thiên", "hôm nay"], [4, "昨天", "zuótiān", "tạc thiên", "hôm qua"], [4, "星期", "xīngqī", "tinh kỳ", "tuần, thứ"], [4, "星期一", "xīngqīyī", "tinh kỳ nhất", "thứ Hai"], [4, "星期二", "xīngqī'èr", "tinh kỳ nhị", "thứ Ba"], [4, "星期三", "xīngqīsān", "tinh kỳ tam", "thứ Tư"], [4, "星期四", "xīngqīsì", "tinh kỳ tứ", "thứ Năm"], [4, "星期五", "xīngqīwǔ", "tinh kỳ ngũ", "thứ Sáu"], [4, "星期六", "xīngqīliù", "tinh kỳ lục", "thứ Bảy"], [4, "星期天", "xīngqītiān", "tinh kỳ thiên", "Chủ nhật"], [4, "几", "jǐ", "kỷ", "mấy"], [4, "哪儿", "nǎr", "ná nhi", "đâu, ở đâu"], [4, "那儿", "nàr", "na nhi", "ở đó, chỗ kia"], [4, "我", "wǒ", "ngã", "tôi, ta"], [4, "回", "huí", "hồi", "về, quay về"], [4, "学校", "xuéxiào", "học hiệu", "trường học"], [4, "再见", "zàijiàn", "tái kiến", "tạm biệt"], [5, "这", "zhè", "giá", "đây, này"], [5, "是", "shì", "thị", "là"], [5, "老师", "lǎoshī", "lão sư", "thầy giáo, cô giáo"], [5, "请", "qǐng", "thỉnh", "mời, xin"], [5, "进", "jìn", "tiến", "vào"], [5, "坐", "zuò", "tọa", "ngồi"], [5, "喝", "hē", "hát", "uống"], [5, "茶", "chá", "trà", "trà, chè"], [5, "谢谢", "xièxie", "tạ tạ", "cảm ơn"], [5, "不客气", "bú kèqi", "bất khách khí", "đừng khách sáo"], [5, "工作", "gōngzuò", "công tác", "làm việc, công việc"], [5, "身体", "shēntǐ", "thân thể", "sức khỏe, cơ thể"], [6, "请问", "qǐngwèn", "thỉnh vấn", "xin hỏi"], [6, "贵姓", "guìxìng", "quý tính", "quý danh, họ"], [6, "姓", "xìng", "tính", "họ (mang họ...)"], [6, "叫", "jiào", "khiếu", "tên là, gọi là"], [6, "名字", "míngzi", "danh tự", "tên"], [6, "哪", "nǎ", "ná", "nào"], [6, "国", "guó", "quốc", "nước, quốc gia"], [6, "中国", "Zhōngguó", "Trung Quốc", "Trung Quốc"], [6, "德国", "Déguó", "Đức Quốc", "nước Đức"], [6, "俄国", "Éguó", "Nga Quốc", "nước Nga"], [6, "法国", "Fǎguó", "Pháp Quốc", "nước Pháp"], [6, "韩国", "Hánguó", "Hàn Quốc", "Hàn Quốc"], [6, "美国", "Měiguó", "Mỹ Quốc", "nước Mỹ"], [6, "日本", "Rìběn", "Nhật Bản", "Nhật Bản"], [6, "英国", "Yīngguó", "Anh Quốc", "nước Anh"], [6, "人", "rén", "nhân", "người"], [6, "学习", "xuéxí", "học tập", "học tập"], [6, "汉字", "Hànzì", "Hán tự", "chữ Hán"], [6, "发音", "fāyīn", "phát âm", "phát âm"], [6, "什么", "shénme", "thập ma", "cái gì"], [6, "书", "shū", "thư", "sách"], [6, "谁", "shéi", "thùy", "ai"], [6, "的", "de", "đích", "của (trợ từ)"], [6, "那", "nà", "na", "đó, kia"], [6, "杂志", "zázhì", "tạp chí", "tạp chí"], [6, "中文", "Zhōngwén", "Trung văn", "tiếng Trung"], [6, "英文", "Yīngwén", "Anh văn", "tiếng Anh"], [6, "朋友", "péngyou", "bằng hữu", "bạn bè"], [7, "中午", "zhōngwǔ", "trung ngọ", "buổi trưa"], [7, "吃", "chī", "ngật", "ăn"], [7, "饭", "fàn", "phạn", "cơm, bữa ăn"], [7, "食堂", "shítáng", "thực đường", "nhà ăn, căng-tin"], [7, "馒头", "mántou", "màn đầu", "bánh màn thầu"], [7, "米饭", "mǐfàn", "mễ phạn", "cơm trắng"], [7, "要", "yào", "yếu", "muốn, cần, gọi món"], [7, "个", "gè", "cá", "cái, chiếc (lượng từ)"], [7, "碗", "wǎn", "oản", "bát, chén"], [7, "鸡蛋", "jīdàn", "kê đản", "trứng gà"], [7, "汤", "tāng", "thang", "canh, súp"], [7, "啤酒", "píjiǔ", "tì tửu", "bia"], [7, "这些", "zhèxiē", "giá ta", "những cái này"], [7, "些", "xiē", "ta", "một ít, vài"], [7, "那些", "nàxiē", "na ta", "những cái kia"], [7, "饺子", "jiǎozi", "giáo tử", "bánh sủi cảo"], [7, "包子", "bāozi", "bao tử", "bánh bao"], [7, "面条儿", "miàntiáor", "miến điều nhi", "mì sợi"], [8, "买", "mǎi", "mãi", "mua"], [8, "水果", "shuǐguǒ", "thủy quả", "hoa quả"], [8, "苹果", "píngguǒ", "bình quả", "quả táo"], [8, "斤", "jīn", "cân", "cân (= 0,5 kg)"], [8, "公斤", "gōngjīn", "công cân", "ki-lô-gam (kg)"], [8, "贵", "guì", "quý", "đắt"], [8, "了", "le", "liễu", "rồi (trợ từ)"], [8, "吧", "ba", "ba", "nhé, đi, nhỉ"], [8, "多少", "duōshao", "đa thiểu", "bao nhiêu"], [8, "块", "kuài", "khối", "đồng, tệ"], [8, "角", "jiǎo", "giác", "hào (văn viết)"], [8, "毛", "máo", "mao", "hào (khẩu ngữ)"], [8, "分", "fēn", "phân", "xu"], [8, "还", "hái", "hoàn", "còn, vẫn"], [8, "别的", "biéde", "biệt đích", "cái khác"], [8, "橘子", "júzi", "quất tử", "quả quýt"], [8, "怎么", "zěnme", "chẩm ma", "như thế nào"], [8, "卖", "mài", "mại", "bán"], [8, "两", "liǎng", "lưỡng", "hai (trước lượng từ)"], [8, "一共", "yígòng", "nhất cộng", "tổng cộng"], [8, "给", "gěi", "cấp", "cho, đưa cho"], [8, "找", "zhǎo", "trảo", "thối lại tiền thừa; tìm"], [9, "下午", "xiàwǔ", "hạ ngọ", "buổi chiều"], [9, "上午", "shàngwǔ", "thượng ngọ", "buổi sáng"], [9, "图书馆", "túshūguǎn", "đồ thư quán", "thư viện"], [9, "换", "huàn", "hoán", "đổi, thay"], [9, "小姐", "xiǎojiě", "tiểu thư", "cô, tiểu thư"], [9, "营业员", "yíngyèyuán", "doanh nghiệp viên", "nhân viên giao dịch"], [9, "人民币", "Rénmínbì", "Nhân dân tệ", "Nhân dân tệ"], [9, "百", "bǎi", "bách", "trăm (100)"], [9, "千", "qiān", "thiên", "nghìn (1.000)"], [9, "万", "wàn", "vạn", "vạn (10.000)"], [9, "美元", "Měiyuán", "Mỹ nguyên", "đô la Mỹ"], [9, "港币", "Gǎngbì", "Cảng tệ", "đô la Hồng Kông"], [9, "日元", "Rìyuán", "Nhật nguyên", "Yên Nhật"], [9, "欧元", "Ōuyuán", "Âu nguyên", "đồng Euro"], [9, "等", "děng", "đẳng", "đợi, chờ"], [9, "一会儿", "yíhuìr", "nhất hội nhi", "một lát, một chút"], [9, "先生", "xiānsheng", "tiên sinh", "ông, ngài"], [9, "数", "shǔ", "sổ", "đếm"], [10, "办公室", "bàn'gōngshì", "biện công thất", "văn phòng"], [10, "职员", "zhíyuán", "chức viên", "nhân viên"], [10, "在", "zài", "tại", "ở, tại"], [10, "家", "jiā", "gia", "nhà, gia đình"], [10, "呢", "ne", "ni", "đâu, nhỉ (trợ từ)"], [10, "住", "zhù", "trụ", "ở, cư trú"], [10, "楼", "lóu", "lâu", "tòa nhà, tầng"], [10, "门", "mén", "môn", "cửa, cổng"], [10, "房间", "fángjiān", "phòng gian", "căn phòng"], [10, "号", "hào", "hiệu", "số, ngày"], [10, "知道", "zhīdào", "tri đạo", "biết"], [10, "电话", "diànhuà", "điện thoại", "điện thoại"], [10, "号码", "hàomǎ", "hiệu mã", "mã số, số"], [10, "零", "líng", "linh", "số không (0)"], [10, "手机", "shǒujī", "thủ cơ", "điện thoại di động"], [11, "秘书", "mìshū", "bí thư", "thư ký"], [11, "先", "xiān", "tiên", "trước"], [11, "介绍", "jièshào", "giới thiệu", "giới thiệu"], [11, "一下", "yíxià", "nhất hạ", "một chút"], [11, "位", "wèi", "vị", "vị (lượng từ kính trọng)"], [11, "教授", "jiàoshòu", "giáo thụ", "giáo sư"], [11, "校长", "xiàozhǎng", "hiệu trưởng", "hiệu trưởng"], [11, "欢迎", "huānyíng", "hoan nghênh", "hoan nghênh"], [11, "留学生", "liúxuéshēng", "lưu học sinh", "lưu học sinh"], [11, "也", "yě", "dã", "cũng"], [11, "我们", "wǒmen", "ngã môn", "chúng tôi, chúng ta"], [11, "都", "dōu", "đô", "đều"], [11, "俩", "liǎ", "lưỡng", "hai người"], [11, "学生", "xuéshēng", "học sinh", "học sinh, sinh viên"], [11, "没什么", "méi shénme", "một thập ma", "không có gì"], [11, "经理", "jīnglǐ", "kinh lý", "giám đốc"], [11, "律师", "lǜshī", "luật sư", "luật sư"], [11, "记者", "jìzhě", "ký giả", "phóng viên"], [11, "护士", "hùshi", "hộ sĩ", "y tá"], [12, "语言", "yǔyán", "ngữ ngôn", "ngôn ngữ"], [12, "大学", "dàxué", "đại học", "trường đại học"], [12, "怎么样", "zěnmeyàng", "chẩm ma dạng", "thế nào, ra sao"], [12, "觉得", "juéde", "giác đắc", "cảm thấy"], [12, "语法", "yǔfǎ", "ngữ pháp", "ngữ pháp"], [12, "听", "tīng", "thính", "nghe"], [12, "说", "shuō", "thuyết", "nói"], [12, "比较", "bǐjiào", "tỉ giảo", "tương đối, khá"], [12, "容易", "róngyì", "dung dịch", "dễ, dễ dàng"], [12, "读", "dú", "độc", "đọc"], [12, "写", "xiě", "tả", "viết"], [12, "但是", "dànshì", "đản thị", "nhưng, nhưng mà"], [12, "新", "xīn", "tân", "mới"], [12, "同学", "tóngxué", "đồng học", "bạn học"], [12, "同屋", "tóngwū", "đồng ốc", "bạn cùng phòng"], [12, "班", "bān", "ban", "lớp học"], [13, "没有", "méiyǒu", "một hữu", "không có"], [13, "箱子", "xiāngzi", "tương tử", "cái rương, cái vali"], [13, "有", "yǒu", "hữu", "có"], [13, "这儿", "zhèr", "giá nhi", "ở đây"], [13, "重", "zhòng", "trọng", "nặng"], [13, "轻", "qīng", "khinh", "nhẹ"], [13, "黑", "hēi", "hắc", "đen, màu đen"], [13, "红", "hóng", "hồng", "đỏ, màu đỏ"], [13, "假", "jiǎ", "giả", "giả"], [13, "药", "yào", "dược", "thuốc"], [13, "中药", "zhōngyào", "trung dược", "thuốc Đông y"], [13, "西药", "xīyào", "tây dược", "thuốc Tây y"], [13, "茶叶", "cháyè", "trà diệp", "lá trà, chè khô"], [13, "里", "lǐ", "lý", "bên trong"], [13, "日用品", "rìyòngpǐn", "nhật dụng phẩm", "đồ dùng hằng ngày"], [13, "件", "jiàn", "kiện", "chiếc, bộ (quần áo)"], [13, "衣服", "yīfu", "y phục", "quần áo"], [13, "把", "bǎ", "bả", "chiếc, cái (có tay cầm)"], [13, "雨伞", "yǔsǎn", "vũ tản", "cái ô, cái dù"], [13, "瓶", "píng", "bình", "bình, lọ, chai"], [13, "香水", "xiāngshuǐ", "hương thủy", "nước hoa"], [13, "本", "běn", "bản", "quyển, cuốn (sách)"], [13, "词典", "cídiǎn", "từ điển", "từ điển"], [13, "张", "zhāng", "trương", "tờ, tấm, chiếc (đĩa)"], [13, "光盘", "guāngpán", "quang bàn", "đĩa CD"], [13, "支", "zhī", "chi", "chiếc, cây (bút)"], [13, "笔", "bǐ", "bút", "cây bút"], [14, "好久", "hǎojiǔ", "hảo cửu", "lâu lắm rồi"], [14, "马马虎虎", "mǎmahūhū", "mã mã hổ hổ", "tạm tạm, tàm tạm"], [14, "最近", "zuìjìn", "tối cận", "dạo này, gần đây"], [14, "刚", "gāng", "cương", "vừa mới"], [14, "开学", "kāixué", "khai học", "khai giảng"], [14, "有点儿", "yǒudiǎnr", "hữu điểm nhi", "hơi, một chút"], [14, "还是", "háishi", "hoàn thị", "hay là (lựa chọn)"], [14, "咖啡", "kāfēi", "ca phê", "cà phê"], [14, "杯", "bēi", "bôi", "cốc, ly"], [14, "车", "chē", "xa", "xe"], [14, "自行车", "zìxíngchē", "tự hành xa", "xe đạp"], [14, "汽车", "qìchē", "khí xa", "xe ô tô"], [14, "摩托车", "mótuōchē", "ma thác xa", "xe máy"], [14, "出租车", "chūzūchē", "xuất tô xa", "xe taxi"], [14, "颜色", "yánsè", "nhan sắc", "màu sắc"], [14, "蓝", "lán", "lam", "xanh lam"], [14, "辆", "liàng", "lượng", "chiếc (xe cộ)"], [14, "旧", "jiù", "cựu", "cũ"], [15, "全", "quán", "toàn", "toàn bộ, cả"], [15, "照片", "zhàopiàn", "chiếu phiến", "bức ảnh"], [15, "看", "kàn", "khán", "nhìn, xem"], [15, "姐姐", "jiějie", "tỉ tỉ", "chị gái"], [15, "只", "zhǐ", "chỉ", "chỉ"], [15, "做", "zuò", "tố", "làm"], [15, "大夫", "dàifu", "đại phu", "bác sĩ"], [15, "医院", "yīyuàn", "y viện", "bệnh viện"], [15, "公司", "gōngsī", "công ty", "công ty"], [15, "商店", "shāngdiàn", "thương điếm", "cửa hàng"], [15, "外贸", "wàimào", "ngoại mậu", "ngoại thương"], [15, "小", "xiǎo", "tiểu", "nhỏ, bé"], [15, "大概", "dàgài", "đại khái", "khoảng, đại khái"], [15, "多", "duō", "đa", "nhiều, hơn"], [15, "外国", "wàiguó", "ngoại quốc", "nước ngoài"]];
+
+    const WORDS = RAW_VOCAB.map((item, idx) => ({
+      id: idx,
+      lesson: item[0],
+      zh: item[1],
+      py: item[2],
+      hv: item[3],
+      vi: item[4]
+    }));
+
+    (function () {
+      const STORAGE_KEY = "han_ngu_1_viet_nho_chu_b1_15_v1";
+      const THEME_KEY = "han_ngu_1_viet_nho_chu_theme_v1";
+      const mem = {};
+
+      const store = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } }
+      };
+
+      let prefs = (function () {
+        const raw = store.get(STORAGE_KEY);
+        const def = { knownIds: [], showHV: true, showPY: false };
+        if (!raw) return def;
+        try {
+          const p = JSON.parse(raw);
+          return {
+            knownIds: Array.isArray(p.knownIds) ? p.knownIds : [],
+            showHV: p.showHV !== undefined ? Boolean(p.showHV) : true,
+            showPY: Boolean(p.showPY)
+          };
+        } catch (e) {
+          return def;
+        }
+      })();
+
+      function savePrefs() {
+        store.set(STORAGE_KEY, JSON.stringify(prefs));
+      }
+
+      /* Theme */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+        themeLabel.textContent = t === "dark" ? "Sáng" : "Tối";
+        redrawAllPracticeCanvases();
+        redrawAllTestCanvases();
+      }
+
+      const savedTheme = store.get(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else {
+        const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(sysDark ? "dark" : "light");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const nxt = cur === "dark" ? "light" : "dark";
+        applyTheme(nxt);
+        store.set(THEME_KEY, nxt);
+      });
+
+      /* Populate Lesson Filter */
+      const lessonFilter = document.getElementById("lessonFilter");
+      const statusFilter = document.getElementById("statusFilter");
+      for (let l = 1; l <= 15; l++) {
+        const cnt = WORDS.filter(w => w.lesson === l).length;
+        const opt = document.createElement("option");
+        opt.value = String(l);
+        opt.textContent = `Bài ${l} (${cnt} từ)`;
+        lessonFilter.appendChild(opt);
+      }
+
+      function getInkColor() {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "#f7efe8" : "#1c1412";
+      }
+
+      function mizigeSvg() {
+        return `<svg class="mizige-guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="50" y1="0" x2="50" y2="100" stroke="var(--grid-line)" stroke-width="0.9" stroke-dasharray="3,2" />
+          <line x1="0" y1="50" x2="100" y2="50" stroke="var(--grid-line)" stroke-width="0.9" stroke-dasharray="3,2" />
+          <line x1="0" y1="0" x2="100" y2="100" stroke="var(--grid-line)" stroke-width="0.7" stroke-dasharray="3,3" />
+          <line x1="100" y1="0" x2="0" y2="100" stroke="var(--grid-line)" stroke-width="0.7" stroke-dasharray="3,3" />
+        </svg>`;
+      }
+
+      /* Drawing Pad Controller */
+      function attachCanvasPad(canvas, padState, isLockedFn) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const size = Math.max(rect.width || 160, 100);
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        padState.logicalSize = size;
+        padState.canvas = canvas;
+
+        function redraw() {
+          ctx.clearRect(0, 0, size, size);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = getInkColor();
+          ctx.lineWidth = Math.max(4, size * 0.036);
+
+          padState.strokes.forEach(stroke => {
+            if (!stroke.length) return;
+            ctx.beginPath();
+            ctx.moveTo(stroke[0].x * size, stroke[0].y * size);
+            for (let i = 1; i < stroke.length; i++) {
+              ctx.lineTo(stroke[i].x * size, stroke[i].y * size);
+            }
+            if (stroke.length === 1) {
+              ctx.lineTo(stroke[0].x * size + 0.1, stroke[0].y * size + 0.1);
+            }
+            ctx.stroke();
+          });
+        }
+
+        padState.redraw = redraw;
+        redraw();
+
+        let drawing = false;
+        let currentStroke = [];
+
+        function getNormPos(e) {
+          const r = canvas.getBoundingClientRect();
+          const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+          return { x, y };
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          if (isLockedFn && isLockedFn()) return;
+          e.preventDefault();
+          canvas.setPointerCapture(e.pointerId);
+          drawing = true;
+          currentStroke = [getNormPos(e)];
+          padState.strokes.push(currentStroke);
+          if (typeof padState.onStrokeStart === "function") padState.onStrokeStart();
+          redraw();
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (!drawing) return;
+          e.preventDefault();
+          currentStroke.push(getNormPos(e));
+          redraw();
+        });
+
+        function endDraw(e) {
+          if (!drawing) return;
+          drawing = false;
+          try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+
+        canvas.addEventListener("pointerup", endDraw);
+        canvas.addEventListener("pointercancel", endDraw);
+      }
+
+      /* Structural Character Comparison (Offscreen 64x64 normalized bitmap F1) */
+      function evaluateCharacterMatch(targetChar, strokes) {
+        if (!strokes || strokes.length === 0) {
+          return { score: 0, strokeCount: 0, reason: "Chưa viết nét nào" };
+        }
+
+        const N = 64;
+        function renderNormalizedUser() {
+          const rawC = document.createElement("canvas");
+          rawC.width = N; rawC.height = N;
+          const rctx = rawC.getContext("2d");
+          rctx.lineCap = "round";
+          rctx.lineJoin = "round";
+          rctx.strokeStyle = "#000";
+          rctx.lineWidth = 3.2;
+          strokes.forEach(st => {
+            if (!st.length) return;
+            rctx.beginPath();
+            rctx.moveTo(st[0].x * N, st[0].y * N);
+            for (let i = 1; i < st.length; i++) rctx.lineTo(st[i].x * N, st[i].y * N);
+            if (st.length === 1) rctx.lineTo(st[0].x * N + 0.2, st[0].y * N + 0.2);
+            rctx.stroke();
+          });
+          return normalizeBitmap(rctx.getImageData(0, 0, N, N).data, N);
+        }
+
+        function renderNormalizedRef() {
+          const rawC = document.createElement("canvas");
+          rawC.width = N; rawC.height = N;
+          const rctx = rawC.getContext("2d");
+          rctx.fillStyle = "#000";
+          rctx.textAlign = "center";
+          rctx.textBaseline = "middle";
+          rctx.font = '700 48px "Noto Serif SC", "KaiTi", "STKaiti", "SimSun", serif';
+          rctx.fillText(targetChar, N / 2, N / 2 + 2);
+          return normalizeBitmap(rctx.getImageData(0, 0, N, N).data, N);
+        }
+
+        function normalizeBitmap(rgba, size) {
+          let minX = size, minY = size, maxX = -1, maxY = -1, count = 0;
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              if (rgba[(y * size + x) * 4 + 3] > 40) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+                count++;
+              }
+            }
+          }
+          const grid = new Uint8Array(size * size);
+          if (count < 6 || maxX < minX) return { grid, count: 0, aspect: 1 };
+
+          const bw = Math.max(maxX - minX + 1, 12);
+          const bh = Math.max(maxY - minY + 1, 12);
+          const targetBox = 46;
+          const scale = targetBox / Math.max(bw, bh);
+          const cx = (minX + maxX) / 2;
+          const cy = (minY + maxY) / 2;
+
+          for (let y = minY; y <= maxY; y++) {
+            for (let x = minX; x <= maxX; x++) {
+              if (rgba[(y * size + x) * 4 + 3] > 40) {
+                const nx = Math.round(size / 2 + (x - cx) * scale);
+                const ny = Math.round(size / 2 + (y - cy) * scale);
+                if (nx >= 0 && nx < size && ny >= 0 && ny < size) {
+                  grid[ny * size + nx] = 1;
+                }
+              }
+            }
+          }
+          return { grid, count, aspect: (maxX - minX + 1) / (maxY - minY + 1) };
+        }
+
+        function dilate(grid, size, radius) {
+          const out = new Uint8Array(size * size);
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              if (grid[y * size + x]) {
+                for (let dy = -radius; dy <= radius; dy++) {
+                  for (let dx = -radius; dx <= radius; dx++) {
+                    const nx = x + dx, ny = y + dy;
+                    if (nx >= 0 && nx < size && ny >= 0 && ny < size) {
+                      out[ny * size + nx] = 1;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          return out;
+        }
+
+        const usr = renderNormalizedUser();
+        const ref = renderNormalizedRef();
+
+        if (usr.count < 8) {
+          return { score: 0, strokeCount: strokes.length, reason: "Nét viết quá ít" };
+        }
+        if (ref.count === 0) {
+          return { score: 1, strokeCount: strokes.length, reason: "Đã viết" };
+        }
+
+        const dilUsr = dilate(usr.grid, N, 3);
+        const dilRef = dilate(ref.grid, N, 3);
+
+        let refTotal = 0, refHit = 0;
+        let usrTotal = 0, usrHit = 0;
+
+        for (let i = 0; i < N * N; i++) {
+          if (ref.grid[i]) {
+            refTotal++;
+            if (dilUsr[i]) refHit++;
+          }
+          if (usr.grid[i]) {
+            usrTotal++;
+            if (dilRef[i]) usrHit++;
+          }
+        }
+
+        const recall = refTotal ? refHit / refTotal : 0;
+        const precision = usrTotal ? usrHit / usrTotal : 0;
+        const f1 = (precision + recall) > 0 ? (2 * precision * recall) / (precision + recall) : 0;
+
+        let score = 0;
+        if (f1 >= 0.58) score = 1.0;
+        else if (f1 >= 0.40) score = 0.7;
+        else if (f1 >= 0.25) score = 0.4;
+        else score = 0;
+
+        return { score, f1, strokeCount: strokes.length };
+      }
+
+      /* Speech */
+      function speakZh(text) {
+        if (!("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "zh-CN";
+          u.rate = 0.86;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      /* Stats & Toggles */
+      function updateStats() {
+        const total = WORDS.length;
+        const known = prefs.knownIds.length;
+        const pct = total ? Math.round((known / total) * 100) : 0;
+        document.getElementById("knownCountText").textContent = `Đã nhớ mặt chữ: ${known}/${total} từ`;
+        document.getElementById("percentText").textContent = `${pct}%`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      const toggleHanVietBtn = document.getElementById("toggleHanVietBtn");
+      const togglePinyinBtn = document.getElementById("togglePinyinBtn");
+      const hvBadge = document.getElementById("hvBadge");
+      const pyBadge = document.getElementById("pyBadge");
+
+      function updateHintToggles() {
+        toggleHanVietBtn.classList.toggle("is-on", prefs.showHV);
+        hvBadge.textContent = prefs.showHV ? "Đang hiện" : "Đang ẩn";
+
+        togglePinyinBtn.classList.toggle("is-on", prefs.showPY);
+        pyBadge.textContent = prefs.showPY ? "Đang hiện" : "Đang ẩn";
+
+        document.getElementById("pHanVietTag").classList.toggle("hidden-slot", !prefs.showHV);
+        document.getElementById("pPinyinTag").classList.toggle("hidden-slot", !prefs.showPY);
+
+        document.querySelectorAll(".test-hv-hint").forEach(el => el.classList.toggle("hidden-slot", !prefs.showHV));
+        document.querySelectorAll(".test-py-hint").forEach(el => el.classList.toggle("hidden-slot", !prefs.showPY));
+      }
+
+      toggleHanVietBtn.addEventListener("click", () => {
+        prefs.showHV = !prefs.showHV;
+        savePrefs();
+        updateHintToggles();
+      });
+
+      togglePinyinBtn.addEventListener("click", () => {
+        prefs.showPY = !prefs.showPY;
+        savePrefs();
+        updateHintToggles();
+      });
+
+      /* MODE 1: PRACTICE WRITING */
+      let deck = [...WORDS];
+      let currentIdx = 0;
+      let ghostVisible = false;
+      let practicePads = [];
+      let activePadIdx = 0;
+
+      function getFilteredDeck(keepOrder) {
+        const lVal = lessonFilter.value;
+        const sVal = statusFilter.value;
+        const knownSet = new Set(prefs.knownIds);
+        let list = WORDS.filter(w => {
+          if (lVal !== "all" && w.lesson !== Number(lVal)) return false;
+          if (sVal === "known" && !knownSet.has(w.id)) return false;
+          if (sVal === "unlearned" && knownSet.has(w.id)) return false;
+          return true;
+        });
+        if (keepOrder && deck.length > 0) {
+          const order = new Map(deck.map((w, i) => [w.id, i]));
+          list.sort((a, b) => (order.has(a.id) ? order.get(a.id) : 9999) - (order.has(b.id) ? order.get(b.id) : 9999));
+        }
+        return list;
+      }
+
+      function redrawAllPracticeCanvases() {
+        practicePads.forEach(p => { if (p.redraw) p.redraw(); });
+      }
+
+      function renderPracticeWord() {
+        const card = document.getElementById("practicePromptCard");
+        const empty = document.getElementById("emptyPracticeState");
+        const markRow = document.getElementById("practiceMarkRow");
+        const navRow = document.getElementById("practiceNavRow");
+
+        if (deck.length === 0) {
+          card.style.display = "none";
+          markRow.style.display = "none";
+          navRow.style.display = "none";
+          empty.style.display = "block";
+          return;
+        }
+
+        card.style.display = "block";
+        markRow.style.display = "grid";
+        navRow.style.display = "grid";
+        empty.style.display = "none";
+
+        if (currentIdx >= deck.length) currentIdx = 0;
+        if (currentIdx < 0) currentIdx = deck.length - 1;
+
+        const w = deck[currentIdx];
+        const chars = Array.from(w.zh);
+        const isKnown = prefs.knownIds.includes(w.id);
+
+        document.getElementById("pLesson").textContent = `Bài ${w.lesson}`;
+        const stEl = document.getElementById("pStatus");
+        stEl.textContent = isKnown ? "✓ Đã nhớ" : "Chưa nhớ";
+        stEl.classList.toggle("known", isKnown);
+
+        document.getElementById("pMeaning").textContent = w.vi;
+        document.getElementById("pHanVietTag").textContent = `Hán Việt: ${w.hv}`;
+        document.getElementById("pPinyinTag").textContent = `Pinyin: ${w.py}`;
+        document.getElementById("pCharCountTag").textContent = `Gồm ${chars.length} chữ`;
+
+        document.getElementById("revealBox").classList.remove("visible");
+        document.getElementById("wordCounter").textContent = `${currentIdx + 1} / ${deck.length}`;
+
+        const gridsEl = document.getElementById("practiceGrids");
+        const multiClass = chars.length === 2 ? "multi-2" : (chars.length >= 3 ? "multi-3" : "");
+
+        gridsEl.innerHTML = chars.map((ch, idx) => `
+          <div class="char-box-unit">
+            <div class="mizige-frame ${multiClass}">
+              ${mizigeSvg()}
+              <div class="ghost-char ${ghostVisible ? "" : "hidden-slot"}" data-ghost-idx="${idx}">${ch}</div>
+              <canvas class="draw-canvas" data-pad-idx="${idx}" aria-label="Ô tập viết chữ thứ ${idx + 1}"></canvas>
+            </div>
+            <span class="char-box-label">Chữ ${idx + 1}</span>
+          </div>
+        `).join("");
+
+        practicePads = chars.map((ch, idx) => ({
+          char: ch,
+          strokes: [],
+          onStrokeStart: () => { activePadIdx = idx; }
+        }));
+        activePadIdx = 0;
+
+        gridsEl.querySelectorAll("canvas").forEach((cv, idx) => {
+          const frame = cv.parentElement;
+          const ghostEl = frame.querySelector(".ghost-char");
+          ghostEl.style.fontSize = `${Math.round(frame.getBoundingClientRect().width * 0.76)}px`;
+          attachCanvasPad(cv, practicePads[idx], () => false);
+        });
+      }
+
+      document.getElementById("pSpeakBtn").addEventListener("click", () => {
+        if (deck[currentIdx]) speakZh(deck[currentIdx].zh);
+      });
+
+      document.getElementById("ghostToggleBtn").addEventListener("click", () => {
+        ghostVisible = !ghostVisible;
+        const btn = document.getElementById("ghostToggleBtn");
+        btn.classList.toggle("btn-primary", ghostVisible);
+        btn.classList.toggle("btn-gold", !ghostVisible);
+        document.querySelectorAll("#practiceGrids .ghost-char").forEach(el => {
+          el.classList.toggle("hidden-slot", !ghostVisible);
+        });
+      });
+
+      document.getElementById("undoStrokeBtn").addEventListener("click", () => {
+        if (!practicePads.length) return;
+        // Undo from last non-empty pad or activePadIdx
+        let target = practicePads[activePadIdx];
+        if (!target || target.strokes.length === 0) {
+          for (let i = practicePads.length - 1; i >= 0; i--) {
+            if (practicePads[i].strokes.length > 0) {
+              target = practicePads[i];
+              break;
+            }
+          }
+        }
+        if (target && target.strokes.length > 0) {
+          target.strokes.pop();
+          target.redraw();
+        }
+      });
+
+      document.getElementById("clearCanvasBtn").addEventListener("click", () => {
+        practicePads.forEach(p => {
+          p.strokes = [];
+          p.redraw();
+        });
+        document.getElementById("revealBox").classList.remove("visible");
+      });
+
+      document.getElementById("checkWriteBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        const w = deck[currentIdx];
+        const revealBox = document.getElementById("revealBox");
+        revealBox.classList.add("visible");
+
+        document.getElementById("revealHanzi").textContent = w.zh;
+        document.getElementById("revealMeta").textContent = `${w.py} • Hán Việt: ${w.hv} • Nghĩa: ${w.vi}`;
+
+        let totalStrokes = 0;
+        let sumScore = 0;
+        practicePads.forEach(p => {
+          const res = evaluateCharacterMatch(p.char, p.strokes);
+          totalStrokes += res.strokeCount;
+          sumScore += res.score;
+        });
+
+        const avg = practicePads.length ? sumScore / practicePads.length : 0;
+        const fbEl = document.getElementById("evalFeedback");
+        if (totalStrokes === 0) {
+          fbEl.className = "eval-badge err";
+          fbEl.textContent = "Bạn chưa viết nét nào — hãy thử viết lại từ trí nhớ hoặc bật Chữ mờ để tô theo!";
+        } else if (avg >= 0.85) {
+          fbEl.className = "eval-badge ok";
+          fbEl.textContent = `✓ Rất tốt! Đã viết ${totalStrokes} nét — cấu trúc khớp chữ mẫu.`;
+        } else if (avg >= 0.5) {
+          fbEl.className = "eval-badge warn";
+          fbEl.textContent = `△ Khá ổn (${totalStrokes} nét) — hãy đối chiếu kỹ từng bộ thủ với chữ mẫu bên trên.`;
+        } else {
+          fbEl.className = "eval-badge err";
+          fbEl.textContent = `✗ Chưa khớp nét chữ mẫu (${totalStrokes} nét) — hãy xóa và luyện viết lại nhé!`;
+        }
+        speakZh(w.zh);
+      });
+
+      document.getElementById("markLearnedBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        const id = deck[currentIdx].id;
+        if (!prefs.knownIds.includes(id)) {
+          prefs.knownIds.push(id);
+          savePrefs();
+          updateStats();
+        }
+        if (statusFilter.value === "unlearned") {
+          deck = getFilteredDeck(true);
+        } else {
+          currentIdx = (currentIdx + 1) % deck.length;
+        }
+        renderPracticeWord();
+      });
+
+      document.getElementById("markUnlearnedBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        const id = deck[currentIdx].id;
+        prefs.knownIds = prefs.knownIds.filter(x => x !== id);
+        savePrefs();
+        updateStats();
+        if (statusFilter.value === "known") {
+          deck = getFilteredDeck(true);
+        } else {
+          currentIdx = (currentIdx + 1) % deck.length;
+        }
+        renderPracticeWord();
+      });
+
+      document.getElementById("prevWordBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        currentIdx = (currentIdx - 1 + deck.length) % deck.length;
+        renderPracticeWord();
+      });
+
+      document.getElementById("nextWordBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        currentIdx = (currentIdx + 1) % deck.length;
+        renderPracticeWord();
+      });
+
+      /* Filters & Shuffle */
+      function onFilterChange() {
+        deck = getFilteredDeck(false);
+        currentIdx = 0;
+        renderPracticeWord();
+        if (currentMode === "test" && !testSubmitted) generateTestQuestions();
+      }
+
+      lessonFilter.addEventListener("change", onFilterChange);
+      statusFilter.addEventListener("change", onFilterChange);
+
+      document.getElementById("shuffleBtn").addEventListener("click", () => {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        currentIdx = 0;
+        renderPracticeWord();
+      });
+
+      /* MODE SWITCHING */
+      let currentMode = "practice";
+      document.querySelectorAll(".mode-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          currentMode = tab.dataset.mode;
+
+          document.getElementById("practiceSection").style.display = currentMode === "practice" ? "block" : "none";
+          document.getElementById("testSection").classList.toggle("active", currentMode === "test");
+
+          if (currentMode === "test" && testQuestions.length === 0) {
+            generateTestQuestions();
+          } else if (currentMode === "test") {
+            redrawAllTestCanvases();
+          } else {
+            redrawAllPracticeCanvases();
+          }
+        });
+      });
+
+      /* MODE 2: HANDWRITING TEST (15 QUESTIONS) */
+      let testQuestions = [];
+      let testPads = [];
+      let testSubmitted = false;
+
+      function redrawAllTestCanvases() {
+        testPads.forEach(group => group.forEach(p => { if (p.redraw) p.redraw(); }));
+      }
+
+      function generateTestQuestions() {
+        const pool = deck.length >= 15 ? [...deck] : [...WORDS];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        testQuestions = pool.slice(0, 15);
+        testSubmitted = false;
+        document.getElementById("testResultCard").classList.remove("visible");
+        const subBtn = document.getElementById("submitTestBtn");
+        subBtn.disabled = false;
+        subBtn.textContent = "Nộp bài & Chấm điểm";
+
+        const container = document.getElementById("testQuestionsContainer");
+        container.innerHTML = testQuestions.map((w, qIdx) => {
+          const chars = Array.from(w.zh);
+          const multiClass = chars.length >= 3 ? "multi-3" : "";
+          const gridsHtml = chars.map((ch, cIdx) => `
+            <div class="test-mizige ${multiClass}">
+              ${mizigeSvg()}
+              <canvas class="draw-canvas" data-tq="${qIdx}" data-tc="${cIdx}"></canvas>
+            </div>
+          `).join("");
+
+          return `
+            <div class="test-q-card" id="tq-card-${qIdx}">
+              <div class="test-q-head">
+                <div>
+                  <strong>Câu ${qIdx + 1}:</strong> <span style="font-size:1.15rem;font-weight:800;">${w.vi}</span>
+                  <span class="lesson-pill" style="margin-left:6px;">Bài ${w.lesson}</span>
+                </div>
+                <button type="button" class="btn" data-tclear="${qIdx}" style="min-height:38px;padding:4px 10px;">🗑️ Xóa</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="hint-tag test-hv-hint ${prefs.showHV ? "" : "hidden-slot"}">Hán Việt: ${w.hv}</span>
+                <span class="hint-tag py test-py-hint ${prefs.showPY ? "" : "hidden-slot"}">Pinyin: ${w.py}</span>
+                <span class="hint-tag">Số chữ: ${chars.length} chữ</span>
+              </div>
+              <div class="test-grids">${gridsHtml}</div>
+              <div id="tq-res-${qIdx}"></div>
+            </div>
+          `;
+        }).join("");
+
+        testPads = testQuestions.map(w => Array.from(w.zh).map(ch => ({ char: ch, strokes: [] })));
+
+        container.querySelectorAll("canvas[data-tq]").forEach(cv => {
+          const q = Number(cv.dataset.tq);
+          const c = Number(cv.dataset.tc);
+          attachCanvasPad(cv, testPads[q][c], () => testSubmitted);
+        });
+
+        container.querySelectorAll("button[data-tclear]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (testSubmitted) return;
+            const q = Number(btn.dataset.tclear);
+            testPads[q].forEach(p => { p.strokes = []; p.redraw(); });
+          });
+        });
+      }
+
+      document.getElementById("newTestBtn").addEventListener("click", () => {
+        askModal("Tạo đề kiểm tra mới", "Hệ thống sẽ chọn ngẫu nhiên 15 từ mới để bạn luyện viết lại từ đầu.", "Tạo đề mới", () => {
+          generateTestQuestions();
+        });
+      });
+
+      /* Modal */
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      let modalCb = null;
+
+      function askModal(title, msg, btnTxt, cb) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalMessage").textContent = msg;
+        document.getElementById("modalConfirm").textContent = btnTxt;
+        modalCb = cb;
+        modalBackdrop.classList.add("open");
+      }
+
+      function hideModal() {
+        modalBackdrop.classList.remove("open");
+        modalCb = null;
+      }
+
+      document.getElementById("modalCancel").addEventListener("click", hideModal);
+      modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) hideModal(); });
+      document.getElementById("modalConfirm").addEventListener("click", () => {
+        const fn = modalCb;
+        hideModal();
+        if (fn) fn();
+      });
+
+      function hash36(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+      }
+
+      function nowStr() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, "0");
+        return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      document.getElementById("submitTestBtn").addEventListener("click", () => {
+        if (testSubmitted) return;
+        const nameEl = document.getElementById("testStudentName");
+        const errEl = document.getElementById("testNameError");
+        const words = nameEl.value.trim().split(/\s+/).filter(Boolean);
+        if (words.length < 2) {
+          nameEl.classList.add("input-error");
+          errEl.classList.add("visible");
+          nameEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          nameEl.focus();
+          return;
+        }
+        nameEl.classList.remove("input-error");
+        errEl.classList.remove("visible");
+
+        askModal("Xác nhận nộp bài kiểm tra", "Sau khi nộp bài, toàn bộ khung viết sẽ khóa và hiển thị đáp án chữ Hán chuẩn.", "Nộp bài", () => {
+          testSubmitted = true;
+          const subBtn = document.getElementById("submitTestBtn");
+          subBtn.disabled = true;
+          subBtn.textContent = "Đã nộp bài";
+
+          const wPerQ = 10 / testQuestions.length;
+          let rawTotal = 0;
+
+          testQuestions.forEach((w, qIdx) => {
+            const pads = testPads[qIdx];
+            let qRatio = 0;
+            pads.forEach(p => {
+              qRatio += evaluateCharacterMatch(p.char, p.strokes).score;
+            });
+            qRatio = pads.length ? qRatio / pads.length : 0;
+            rawTotal += qRatio * wPerQ;
+
+            const resEl = document.getElementById(`tq-res-${qIdx}`);
+            const cls = qRatio >= 0.85 ? "ok" : (qRatio > 0 ? "partial" : "err");
+            const icon = qRatio >= 0.85 ? "✓ Đạt" : (qRatio > 0 ? "△ Gần đúng" : "✗ Chưa đạt");
+            resEl.innerHTML = `
+              <div class="test-result-row ${cls}">
+                <strong>${icon}</strong>
+                <span>Đáp án chuẩn: <strong class="zh" style="font-size:1.5rem;">${w.zh}</strong> (${w.py} • HV: ${w.hv})</span>
+              </div>
+            `;
+          });
+
+          const total = Math.min(10, Math.round((rawTotal + Number.EPSILON) * 10) / 10);
+          const nm = nameEl.value.trim();
+          const cl = document.getElementById("testStudentClass").value.trim() || "Không ghi";
+          const tm = nowStr();
+          const nn = String(Math.round(total * 10)).padStart(2, "0");
+          const code = `HN1-VIET-${hash36(`${nm}|${cl}|${total.toFixed(1)}|${tm}`)}-${nn}`;
+
+          const resCard = document.getElementById("testResultCard");
+          resCard.classList.add("visible");
+          document.getElementById("testTotalScore").textContent = `${total.toFixed(1).replace(".", ",")} / 10`;
+          document.getElementById("tCertName").textContent = nm;
+          document.getElementById("tCertClass").textContent = cl;
+          document.getElementById("tCertScore").textContent = `${total.toFixed(1).replace(".", ",")} / 10`;
+          document.getElementById("tCertTime").textContent = tm;
+          document.getElementById("tCertCode").textContent = code;
+          resCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      /* Init */
+      updateStats();
+      updateHintToggles();
+      renderPracticeWord();
+    })();
+  </script>
+</body>
+</html>
