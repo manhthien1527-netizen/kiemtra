@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Luyện Nghe Chữ Hán Bài 1–15 (70 câu) — Giáo trình Hán ngữ 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fdf8ef;
+      --bg-card: #ffffff;
+      --bg-subtle: #f6ede0;
+      --bg-opt: #fffcf5;
+      --text-main: #231917;
+      --text-muted: #5c4d49;
+      --primary: #b3141b;
+      --primary-dark: #880d13;
+      --primary-soft: rgba(179, 20, 27, 0.08);
+      --gold: #d9a521;
+      --gold-text: #7c5800;
+      --border: #e4d5be;
+      --shadow: 0 4px 16px rgba(60, 30, 15, 0.08);
+      --ok-bg: #e8f5e9;
+      --ok-text: #1b5e20;
+      --ok-border: #81c784;
+      --err-bg: #ffebee;
+      --err-text: #b71c1c;
+      --err-border: #e57373;
+      --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Noto Serif SC", Georgia, "Times New Roman", serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #151110;
+      --bg-card: #211b19;
+      --bg-subtle: #2c2320;
+      --bg-opt: #28201d;
+      --text-main: #f5ede6;
+      --text-muted: #c2b2aa;
+      --primary: #df3b42;
+      --primary-dark: #b3141b;
+      --primary-soft: rgba(223, 59, 66, 0.16);
+      --gold: #e8b838;
+      --gold-text: #f3ca56;
+      --border: #3d302c;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --ok-bg: #142b1a;
+      --ok-text: #81c784;
+      --ok-border: #2e7d32;
+      --err-bg: #351618;
+      --err-text: #ef9a9a;
+      --err-border: #c62828;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: clip;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .zh {
+      font-family: var(--font-serif);
+      font-size: 1.18em;
+      letter-spacing: 0.04em;
+    }
+
+    /* Header & Pure CSS Lanterns */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #9c0f15 0%, #b3141b 55%, #8a0c12 100%);
+      color: #fff9ef;
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left));
+      border-bottom: 4px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .lanterns {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 92px;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4%;
+      z-index: 1;
+    }
+
+    .lantern-group { display: flex; gap: 14px; }
+    .lantern {
+      position: relative;
+      width: 34px; height: 44px;
+      margin-top: 14px;
+      background: radial-gradient(circle at 35% 35%, #ff5252, #b3141b 70%, #7a090e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(217, 165, 33, 0.35), inset 0 0 8px rgba(255, 215, 0, 0.35);
+      transform-origin: 50% -14px;
+      animation: sway 3.4s ease-in-out infinite;
+    }
+
+    .lantern:nth-child(2) {
+      width: 28px; height: 36px;
+      margin-top: 18px;
+      animation-duration: 2.9s;
+      animation-delay: -1.1s;
+    }
+
+    .lantern-group:last-child .lantern:nth-child(1) { animation-delay: -0.6s; }
+    .lantern-group:last-child .lantern:nth-child(2) { animation-delay: -1.9s; }
+
+    .lantern::before {
+      content: "";
+      position: absolute;
+      top: -15px; left: 50%;
+      width: 2px; height: 15px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern::after {
+      content: "";
+      position: absolute;
+      top: -4px; left: 50%;
+      width: 16px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      box-shadow: 0 46px 0 var(--gold);
+    }
+
+    .lantern:nth-child(2)::after { width: 14px; box-shadow: 0 38px 0 var(--gold); }
+    .lantern-tassel {
+      position: absolute;
+      bottom: -14px; left: 50%;
+      width: 2px; height: 12px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern-tassel::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: -2px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4.5deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lantern { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 38px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 165, 33, 0.22);
+      border: 1px solid var(--gold);
+      color: #ffe699;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 4.4vw, 1.98rem);
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #fbe9d0;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .theme-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      flex: 1;
+      min-width: 68px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover, .nav-links a:focus-visible {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 860px;
+      margin: 16px auto 0;
+      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 112px;
+    }
+
+    @media (min-width: 600px) {
+      .card { padding: 22px 24px; }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--bg-subtle);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .part-score-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--gold-text);
+      border: 1px solid var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Sound Check Banner */
+    .sound-check-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    /* Student Info */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .student-grid { grid-template-columns: 2fr 1fr; }
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-group label { font-size: 0.9rem; font-weight: 700; }
+    .req { color: var(--primary); }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    input:disabled { opacity: 0.82; cursor: not-allowed; background: var(--bg-subtle); }
+    .input-error { border-color: var(--err-border) !important; background: var(--err-bg) !important; }
+    .error-msg { color: var(--err-text); font-size: 0.85rem; font-weight: 600; display: none; }
+    .error-msg.visible { display: block; }
+
+    /* Audio Play Controls */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+
+    .audio-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .audio-btn:hover { border-color: var(--primary); }
+
+    .audio-btn.normal {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .audio-btn.playing {
+      box-shadow: 0 0 0 3px rgba(217, 165, 33, 0.45);
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    /* Question Blocks & Pure-Hanzi Options */
+    .q-block {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .q-block:first-of-type { padding-top: 0; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .q-num-badge {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .lesson-tag {
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: 5px;
+    }
+
+    .q-zh-prompt {
+      font-weight: 700;
+      font-size: 1.18rem;
+      margin: 6px 0 10px;
+      color: var(--text-main);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .opt-btn {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-opt);
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--bg-subtle);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct-ans {
+      background: var(--ok-bg) !important;
+      color: var(--ok-text) !important;
+      border-color: var(--ok-border) !important;
+    }
+
+    .opt-btn.correct-ans .opt-letter {
+      background: #2e7d32;
+      color: #ffffff;
+      border-color: #2e7d32;
+    }
+
+    .opt-btn.wrong-ans {
+      background: var(--err-bg) !important;
+      color: var(--err-text) !important;
+      border-color: var(--err-border) !important;
+    }
+
+    .opt-btn.wrong-ans .opt-letter {
+      background: #c62828;
+      color: #ffffff;
+      border-color: #c62828;
+    }
+
+    .opt-btn:disabled { cursor: not-allowed; }
+
+    /* Part 4 Passage Box */
+    .passage-group {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .passage-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .passage-player-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .passage-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-text);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Post-Submit Pure-Hanzi Transcript Box */
+    .transcript-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .transcript-box.ok { border-left: 4px solid var(--ok-border); }
+    .transcript-box.err { border-left: 4px solid var(--err-border); }
+
+    .tr-status {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tr-status.ok { color: var(--ok-text); }
+    .tr-status.err { color: var(--err-text); }
+
+    .tr-zh {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    /* Action Bar */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .btn {
+      min-height: 48px;
+      min-width: 140px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(179, 20, 27, 0.3);
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+    .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1.5px solid var(--border); }
+
+    /* Result Card */
+    .result-card {
+      display: none;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-subtle) 100%);
+    }
+    .result-card.visible { display: block; }
+    .score-hero { text-align: center; padding: 12px 0 16px; border-bottom: 1px dashed var(--border); }
+    .total-score { font-size: 2.5rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+
+    .parts-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .part-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .part-stat strong { display: block; font-size: 1.05rem; color: var(--primary); }
+
+    .cert-box {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .cert-header {
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cert-grid { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 0.95rem; }
+    @media (min-width: 520px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
+
+    .cert-code {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      border: 1px solid var(--gold);
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .modal-dialog h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.15rem; }
+    .modal-dialog p { margin: 0 0 18px; font-size: 0.95rem; color: var(--text-muted); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .modal-actions .btn { min-width: 100px; min-height: 44px; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="lanterns" aria-hidden="true">
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+    </div>
+    <div class="hero-inner">
+      <span class="hero-badge">GIÁO TRÌNH HÁN NGỮ 1 • BÀI 1–15</span>
+      <h1>Đề Luyện Nghe Chữ Hán (70 Câu)</h1>
+      <p>100% mặt chữ Hán • Luyện phản xạ nghe hiểu Bài 1–15</p>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Điều hướng bài nghe">
+    <div class="nav-inner">
+      <div class="nav-top">
+        <div class="progress-wrap">
+          <span class="progress-label" id="progressText">Đã làm 0/70 câu</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Chuyển chế độ sáng tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Tối</span>
+        </button>
+      </div>
+      <div class="nav-links">
+        <a href="#sec-p1">Phần 1 (20)</a>
+        <a href="#sec-p2">Phần 2 (20)</a>
+        <a href="#sec-p3">Phần 3 (20)</a>
+        <a href="#sec-p4">Phần 4 (10)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Kiểm tra âm thanh & Thông tin sinh viên -->
+    <section class="card" id="sec-info">
+      <div class="sound-check-bar" style="margin-bottom:14px;">
+        <div style="font-size:0.9rem;">
+          <strong>🎧 Thử âm thanh tiếng Trung:</strong>
+          <div style="font-size:0.84rem;color:var(--text-muted);" id="voiceStatusText">Bấm nút bên cạnh để kiểm tra loa trước khi làm bài.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="audio-btn normal" id="testAudioBtn">🔊 Nghe thử</button>
+          <button type="button" class="audio-btn" id="stopAudioBtn">⏹ Dừng</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Thông tin sinh viên</h2>
+      </div>
+      <div class="student-grid">
+        <div class="field-group">
+          <label for="studentName">Họ và tên <span class="req">*</span></label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+          <span class="error-msg" id="nameError">Vui lòng nhập đầy đủ họ và tên (tối thiểu 2 từ).</span>
+        </div>
+        <div class="field-group">
+          <label for="studentClass">Lớp</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: Cao đẳng Tiếng Trung K26B" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Kết quả sau khi nộp -->
+    <section class="card result-card" id="resultCard" aria-live="polite">
+      <div class="score-hero">
+        <div>Tổng điểm bài nghe (70 câu)</div>
+        <div class="total-score" id="totalScoreDisplay">0,0 / 10</div>
+      </div>
+      <div class="parts-breakdown" id="partsBreakdown"></div>
+      <div class="cert-box">
+        <div class="cert-header">
+          <span>Phiếu xác nhận kết quả</span>
+          <span>HÁN NGỮ 1 • BÀI 1–15</span>
+        </div>
+        <div class="cert-grid">
+          <div><strong>Họ và tên:</strong> <span id="certName"></span></div>
+          <div><strong>Lớp:</strong> <span id="certClass"></span></div>
+          <div><strong>Điểm số:</strong> <span id="certScore"></span></div>
+          <div><strong>Thời gian:</strong> <span id="certTime"></span></div>
+        </div>
+        <div class="cert-code" id="certCode">HN1-NGHE-000000-00</div>
+        <p style="margin:10px 0 0;text-align:center;font-weight:700;color:var(--gold-text);font-size:0.92rem;">📸 Chụp màn hình gửi giáo viên</p>
+      </div>
+    </section>
+
+    <!-- Phần 1: 20 câu -->
+    <section class="card" id="sec-p1">
+      <div class="section-head">
+        <h2 class="section-title"><span class="part-badge">Phần 1</span> Nghe từ ngữ — Chọn chữ Hán (20 câu • 2,0 điểm)</h2>
+        <span class="part-score-pill" id="scoreP1">2,0 đ</span>
+      </div>
+      <div id="p1Container"></div>
+    </section>
+
+    <!-- Phần 2: 20 câu -->
+    <section class="card" id="sec-p2">
+      <div class="section-head">
+        <h2 class="section-title"><span class="part-badge">Phần 2</span> Nghe câu hỏi — Chọn câu trả lời (20 câu • 3,0 điểm)</h2>
+        <span class="part-score-pill" id="scoreP2">3,0 đ</span>
+      </div>
+      <div id="p2Container"></div>
+    </section>
+
+    <!-- Phần 3: 20 câu -->
+    <section class="card" id="sec-p3">
+      <div class="section-head">
+        <h2 class="section-title"><span class="part-badge">Phần 3</span> Nghe hội thoại — Chọn đáp án đúng (20 câu • 3,0 điểm)</h2>
+        <span class="part-score-pill" id="scoreP3">3,0 đ</span>
+      </div>
+      <div id="p3Container"></div>
+    </section>
+
+    <!-- Phần 4: 10 câu -->
+    <section class="card" id="sec-p4">
+      <div class="section-head">
+        <h2 class="section-title"><span class="part-badge">Phần 4</span> Nghe đoạn văn — Chọn đáp án đúng (10 câu • 2,0 điểm)</h2>
+        <span class="part-score-pill" id="scoreP4">2,0 đ</span>
+      </div>
+      <div id="p4Container"></div>
+    </section>
+
+    <!-- Nút thao tác -->
+    <div class="actions-bar">
+      <button type="button" class="btn btn-primary" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+      <button type="button" class="btn btn-secondary" id="resetBtn">Làm lại</button>
+    </div>
+  </main>
+
+  <!-- Modal xác nhận -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalMessage">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="modalConfirm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_WEBHOOK_URL = "";
+    const D = {"p1": [{"tag": "第1课", "audio": "没关系", "opts": ["对不起", "没关系", "不客气", "没什么"], "ans": 1}, {"tag": "第2课", "audio": "汉语不太难", "opts": ["汉字不太难", "汉语不太难", "汉语很难", "英语不太难"], "ans": 1}, {"tag": "第3课", "audio": "去邮局寄信", "opts": ["去银行取钱", "去邮局寄信", "去学校学习", "去商店买书"], "ans": 1}, {"tag": "第4课", "audio": "今天星期四", "opts": ["今天星期三", "明天星期四", "今天星期四", "昨天星期四"], "ans": 2}, {"tag": "第5课", "audio": "请坐，请喝茶", "opts": ["请进，请坐", "请坐，请喝茶", "谢谢，不客气", "请喝咖啡"], "ans": 1}, {"tag": "第6课", "audio": "英文杂志", "opts": ["中文书", "英文杂志", "汉语词典", "中文杂志"], "ans": 1}, {"tag": "第6课", "audio": "韩国留学生", "opts": ["法国留学生", "英国留学生", "韩国留学生", "德国留学生"], "ans": 2}, {"tag": "第7课", "audio": "一碗鸡蛋汤", "opts": ["一瓶啤酒", "两个馒头", "一碗鸡蛋汤", "十个饺子"], "ans": 2}, {"tag": "第8课", "audio": "两斤苹果", "opts": ["两斤橘子", "两公斤苹果", "两斤苹果", "一斤苹果"], "ans": 2}, {"tag": "第8课", "audio": "三块五毛", "opts": ["三块五毛", "五块三毛", "三块两毛", "四块五毛"], "ans": 0}, {"tag": "第9课", "audio": "换人民币", "opts": ["换美元", "换人民币", "取人民币", "数人民币"], "ans": 1}, {"tag": "第9课", "audio": "五百欧元", "opts": ["五百美元", "五千日元", "五百欧元", "五百港币"], "ans": 2}, {"tag": "第10课", "audio": "八楼三〇五号", "opts": ["八楼三〇五号", "五楼三〇八号", "八楼二〇五号", "三楼八〇五号"], "ans": 0}, {"tag": "第10课", "audio": "手机号码", "opts": ["办公室", "电话号码", "手机号码", "房间号码"], "ans": 2}, {"tag": "第11课", "audio": "新秘书", "opts": ["老教授", "新秘书", "王校长", "张经理"], "ans": 1}, {"tag": "第12课", "audio": "汉语语法", "opts": ["汉语发音", "汉语语法", "语言大学", "汉字读写"], "ans": 1}, {"tag": "第13课", "audio": "一把雨伞", "opts": ["一瓶香水", "两件衣服", "一把雨伞", "三张光盘"], "ans": 2}, {"tag": "第13课", "audio": "汉越词典", "opts": ["汉越词典", "汉语词典", "日用品", "黑箱子"], "ans": 0}, {"tag": "第14课", "audio": "蓝颜色的自行车", "opts": ["黑颜色的汽车", "蓝颜色的自行车", "红颜色的摩托车", "蓝颜色的出租车"], "ans": 1}, {"tag": "第15课", "audio": "外贸公司职员", "opts": ["医院大夫", "大学教授", "外贸公司职员", "商店营业员"], "ans": 2}], "p2": [{"tag": "第1课", "audio": "对不起，我来晚了。", "opts": ["谢谢你。", "没关系，请进。", "不客气。", "明天见。"], "ans": 1}, {"tag": "第2课", "audio": "你爸爸工作忙吗？", "opts": ["他是我爸爸。", "他工作很忙。", "他在银行工作。", "他不去学校。"], "ans": 1}, {"tag": "第3课", "audio": "明天你去哪儿？", "opts": ["明天星期三。", "我去邮局寄信。", "我学习英语。", "明天见！"], "ans": 1}, {"tag": "第4课", "audio": "今天星期几？", "opts": ["今天星期五。", "昨天星期四。", "我有汉语课。", "我去图书馆。"], "ans": 0}, {"tag": "第5课", "audio": "王老师，您身体好吗？", "opts": ["不客气，请坐。", "谢谢，我身体很好。", "这是王老师。", "请喝茶。"], "ans": 1}, {"tag": "第6课", "audio": "请问，您贵姓？", "opts": ["我叫大卫。", "我是越南人。", "我姓阮。", "这是我的书。"], "ans": 2}, {"tag": "第6课", "audio": "你是哪国人？", "opts": ["我学习汉语。", "我是越南留学生。", "我去中国。", "他是我朋友。"], "ans": 1}, {"tag": "第6课", "audio": "这是谁的中文书？", "opts": ["这是英文杂志。", "这是我同屋的书。", "那不是杂志。", "我喜欢看书。"], "ans": 1}, {"tag": "第7课", "audio": "中午你在食堂吃什么？", "opts": ["我喝一碗鸡蛋汤。", "我吃米饭和包子。", "我去学校食堂。", "我不喝啤酒。"], "ans": 1}, {"tag": "第8课", "audio": "请问，苹果一斤多少钱？", "opts": ["我要买两斤苹果。", "苹果一斤三块五。", "我买两斤橘子。", "苹果很好吃。"], "ans": 1}, {"tag": "第8课", "audio": "两斤苹果和一斤橘子一共多少钱？", "opts": ["找您两块钱。", "一共十五块钱。", "苹果四块一斤。", "橘子两块五一斤。"], "ans": 1}, {"tag": "第9课", "audio": "先生，您换什么钱？", "opts": ["请等一会儿。", "我用美元换人民币。", "我去银行取钱。", "谢谢营业员。"], "ans": 1}, {"tag": "第10课", "audio": "李老师住几楼几号？", "opts": ["李老师不在办公室。", "他住八楼二〇一号。", "我知道他的手机。", "他在家呢。"], "ans": 1}, {"tag": "第10课", "audio": "你知道王老师的电话号码吗？", "opts": ["这是我的新手机。", "知道，是六二三五八九〇一。", "王老师住十楼。", "我给老师寄信。"], "ans": 1}, {"tag": "第11课", "audio": "你们俩都是留学生吗？", "opts": ["欢迎你们来北京。", "对，我们都是留学生。", "他是我们的教授。", "我先介绍一下。"], "ans": 1}, {"tag": "第12课", "audio": "你觉得汉语语法怎么样？", "opts": ["我在语言大学学习。", "我觉得语法不太难。", "林老师教我们语法。", "汉字很难写。"], "ans": 1}, {"tag": "第13课", "audio": "那个黑箱子是不是你的？", "opts": ["箱子里面有衣服。", "不是，我的是红的。", "这个箱子很重。", "里面没有中药。"], "ans": 1}, {"tag": "第14课", "audio": "你喝茶还是喝咖啡？", "opts": ["我喝一杯黑咖啡。", "我不喜欢喝啤酒。", "茶和咖啡都很贵。", "我刚买了一辆车。"], "ans": 0}, {"tag": "第14课", "audio": "你的自行车是新的还是旧的？", "opts": ["是蓝颜色的。", "我的是新的。", "我每天骑车去学校。", "那辆汽车不是我的。"], "ans": 1}, {"tag": "第15课", "audio": "你们公司大概有多少职员？", "opts": ["我们在外贸公司工作。", "大概有一百多个职员。", "我姐姐在医院做大夫。", "这是一家小商店。"], "ans": 1}], "p3": [{"tag": "第2课", "lines": [{"spk": "男", "zh": "你工作忙吗？"}, {"spk": "女", "zh": "我不太忙，我哥哥很忙。"}], "q": "谁很忙？", "opts": ["妹妹", "妈妈", "哥哥", "爸爸"], "ans": 2}, {"tag": "第3课", "lines": [{"spk": "男", "zh": "明天你去银行取钱吗？"}, {"spk": "女", "zh": "不去，我去邮局寄信。"}], "q": "明天女的去哪儿？", "opts": ["银行", "邮局", "学校", "商店"], "ans": 1}, {"tag": "第4课", "lines": [{"spk": "男", "zh": "今天星期二吗？"}, {"spk": "女", "zh": "不是，昨天星期二，今天星期三。"}], "q": "今天星期几？", "opts": ["星期二", "星期三", "星期四", "星期五"], "ans": 1}, {"tag": "第5课", "lines": [{"spk": "女", "zh": "王老师，请进，请坐！您喝茶吗？"}, {"spk": "男", "zh": "谢谢，我不喝茶，我喝水。"}], "q": "王老师喝什么？", "opts": ["茶", "水", "咖啡", "啤酒"], "ans": 1}, {"tag": "第6课", "lines": [{"spk": "男", "zh": "请问，你是法国人吗？"}, {"spk": "女", "zh": "不是，我是英国人，我朋友是法国人。"}], "q": "女的是哪国人？", "opts": ["法国人", "英国人", "美国人", "德国人"], "ans": 1}, {"tag": "第6课", "lines": [{"spk": "男", "zh": "这是你的英文杂志吗？"}, {"spk": "女", "zh": "不是，这是中文书，是我同屋的。"}], "q": "这是谁的中文书？", "opts": ["老师的", "同屋的", "哥哥的", "朋友的"], "ans": 1}, {"tag": "第7课", "lines": [{"spk": "女", "zh": "中午你吃馒头还是吃米饭？"}, {"spk": "男", "zh": "我不吃馒头，也不吃米饭，我要十个饺子。"}], "q": "中午男的吃什么？", "opts": ["馒头", "米饭", "饺子", "包子"], "ans": 2}, {"tag": "第7课", "lines": [{"spk": "女", "zh": "你喝啤酒吗？"}, {"spk": "男", "zh": "中午我不喝啤酒，我要一碗鸡蛋汤。"}], "q": "中午男的喝什么？", "opts": ["啤酒", "鸡蛋汤", "中国茶", "黑咖啡"], "ans": 1}, {"tag": "第8课", "lines": [{"spk": "男", "zh": "请问，橘子怎么卖？"}, {"spk": "女", "zh": "两块五一斤。"}, {"spk": "男", "zh": "我买两斤。"}], "q": "橘子两斤多少钱？", "opts": ["两块五", "五块钱", "七块五", "十块钱"], "ans": 1}, {"tag": "第8课", "lines": [{"spk": "男", "zh": "苹果四块钱一斤，我买两斤。给你十块钱。"}, {"spk": "女", "zh": "好，找您两块钱。"}], "q": "苹果两斤多少钱？", "opts": ["四块钱", "两块钱", "八块钱", "十块钱"], "ans": 2}, {"tag": "第9课", "lines": [{"spk": "男", "zh": "小姐，我换钱，这是三百美元。"}, {"spk": "女", "zh": "您换人民币吗？请等一会儿。"}], "q": "他们现在在哪儿？", "opts": ["邮局", "银行", "图书馆", "食堂"], "ans": 1}, {"tag": "第10课", "lines": [{"spk": "男", "zh": "请问，李老师在办公室吗？"}, {"spk": "女", "zh": "他不在，他在家呢。他住十楼三〇一号。"}], "q": "李老师现在在哪儿？", "opts": ["在办公室", "在学校", "在家", "在图书馆"], "ans": 2}, {"tag": "第10课", "lines": [{"spk": "男", "zh": "请问，张经理住几楼几号？"}, {"spk": "女", "zh": "他住八楼二〇五号房间。"}], "q": "张经理住几楼几号？", "opts": ["八楼二〇五号", "八楼二〇八号", "五楼二〇五号", "八楼三〇五号"], "ans": 0}, {"tag": "第11课", "lines": [{"spk": "男", "zh": "我先介绍一下，这位是马教授，这位是王校长。"}, {"spk": "女", "zh": "马教授，王校长，你们好！"}], "q": "这位教授姓什么？", "opts": ["姓王", "姓马", "姓李", "姓林"], "ans": 1}, {"tag": "第12课", "lines": [{"spk": "男", "zh": "你觉得汉语难不难？"}, {"spk": "女", "zh": "我觉得听和说比较容易，但是读和写很难。"}], "q": "女的觉得汉语哪部分比较容易？", "opts": ["读和写", "听和说", "语法和汉字", "写汉字"], "ans": 1}, {"tag": "第13课", "lines": [{"spk": "男", "zh": "你的箱子怎么这么重？里面有什么？"}, {"spk": "女", "zh": "有很多书和两本大词典。"}], "q": "箱子里面有什么？", "opts": ["衣服和雨伞", "书和词典", "茶叶和中药", "光盘和笔"], "ans": 1}, {"tag": "第13课", "lines": [{"spk": "男", "zh": "这盒里面是不是中药？"}, {"spk": "女", "zh": "不是中药，这是中国茶叶。"}], "q": "盒子里面是什么？", "opts": ["中药", "西药", "茶叶", "香水"], "ans": 2}, {"tag": "第14课", "lines": [{"spk": "男", "zh": "好久不见，最近工作怎么样？"}, {"spk": "女", "zh": "马马虎虎，我们学校刚开学，有点儿忙。"}], "q": "女的最近怎么样？", "opts": ["很不忙", "有点儿忙", "身体不好", "没开学"], "ans": 1}, {"tag": "第14课", "lines": [{"spk": "男", "zh": "外面那辆蓝颜色的自行车是你的吗？"}, {"spk": "女", "zh": "不是，我的是黑的，那辆蓝的是我同屋的。"}], "q": "女的的自行车是什么颜色的？", "opts": ["蓝颜色", "黑颜色", "红颜色", "白颜色"], "ans": 1}, {"tag": "第15课", "lines": [{"spk": "女", "zh": "你看，这是我们全家的照片。我姐姐在医院做大夫。"}, {"spk": "男", "zh": "你姐姐真漂亮！"}], "q": "女的的姐姐做什么工作？", "opts": ["老师", "护士", "大夫", "秘书"], "ans": 2}], "p4": [{"title": "第一段（第1–8课）", "audio": "我叫玛丽，是英国留学生。我爸爸是医生，妈妈在银行工作，他们都很忙。今天星期五，上午我去图书馆看中文书，下午我去邮局给朋友寄信。中午我在学校食堂吃饭，我要了一碗鸡蛋汤和十个饺子。下午四点我去商店买水果，苹果一斤四块钱，我买了两斤。", "q": [{"q": "玛丽是哪国人？", "opts": ["美国人", "英国人", "法国人", "德国人"], "ans": 1}, {"q": "玛丽的妈妈在哪儿工作？", "opts": ["医院", "学校", "银行", "邮局"], "ans": 2}, {"q": "星期五上午玛丽去哪儿？", "opts": ["图书馆", "邮局", "商店", "银行"], "ans": 0}, {"q": "中午玛丽在食堂吃什么、喝什么？", "opts": ["米饭和啤酒", "馒头和茶", "饺子和鸡蛋汤", "包子和水"], "ans": 2}, {"q": "玛丽买苹果一共花了多少钱？", "opts": ["四块钱", "六块钱", "八块钱", "十块钱"], "ans": 2}]}, {"title": "第二段（第9–15课）", "audio": "我叫大卫，在北京语言大学学习汉语。我觉得汉语语法不太难，但是汉字很难。昨天上午我去银行用五百欧元换人民币。我住在留学生宿舍八楼二〇六号房间。我有一个大黑箱子，里面有三件新衣服、一本汉越词典和两盒茶叶。今天我看了一张照片，是我同屋林娜全家的照片，她姐姐在一家外贸公司做经理。", "q": [{"q": "大卫觉得汉语什么很难？", "opts": ["发音", "语法", "汉字", "听和说"], "ans": 2}, {"q": "昨天上午大卫用什么钱换人民币？", "opts": ["美元", "欧元", "日元", "港币"], "ans": 1}, {"q": "大卫住几楼几号房间？", "opts": ["八楼二〇六号", "六楼二〇八号", "八楼三〇六号", "十楼二〇六号"], "ans": 0}, {"q": "大卫的黑箱子里有几件新衣服？", "opts": ["一件", "两件", "三件", "四件"], "ans": 2}, {"q": "林娜的姐姐做什么工作？", "opts": ["医生", "经理", "教授", "律师"], "ans": 1}]}]};
+
+    (function () {
+      const STORAGE_KEY = "han_ngu_1_nghe_b1_15_70q_hanzi_v3";
+      const THEME_KEY = "han_ngu_1_nghe_b1_15_theme_v3";
+      const mem = {};
+      const LETTERS = ["A", "B", "C", "D"];
+
+      const store = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } },
+        del(k) { try { window.localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+      };
+
+      const flatP4 = [];
+      D.p4.forEach((grp, gIdx) => {
+        grp.q.forEach((item, qIdx) => {
+          flatP4.push({ gIdx, qIdx, q: item.q, opts: item.opts, ans: item.ans });
+        });
+      });
+
+      const totalQ = D.p1.length + D.p2.length + D.p3.length + flatP4.length;
+
+      function defState() {
+        return {
+          name: "",
+          cls: "",
+          p1: Array(D.p1.length).fill(-1),
+          p2: Array(D.p2.length).fill(-1),
+          p3: Array(D.p3.length).fill(-1),
+          p4: Array(flatP4.length).fill(-1),
+          submitted: false,
+          result: null
+        };
+      }
+
+      let state = (function () {
+        const raw = store.get(STORAGE_KEY);
+        if (!raw) return defState();
+        try {
+          const p = JSON.parse(raw);
+          const d = defState();
+          return {
+            name: typeof p.name === "string" ? p.name : "",
+            cls: typeof p.cls === "string" ? p.cls : "",
+            p1: Array.isArray(p.p1) && p.p1.length === d.p1.length ? p.p1 : d.p1,
+            p2: Array.isArray(p.p2) && p.p2.length === d.p2.length ? p.p2 : d.p2,
+            p3: Array.isArray(p.p3) && p.p3.length === d.p3.length ? p.p3 : d.p3,
+            p4: Array.isArray(p.p4) && p.p4.length === d.p4.length ? p.p4 : d.p4,
+            submitted: Boolean(p.submitted),
+            result: p.result || null
+          };
+        } catch (e) {
+          return defState();
+        }
+      })();
+
+      function save() {
+        store.set(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      /* Theme */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+        themeLabel.textContent = t === "dark" ? "Sáng" : "Tối";
+      }
+
+      const savedTheme = store.get(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else {
+        const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(sysDark ? "dark" : "light");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const nxt = cur === "dark" ? "light" : "dark";
+        applyTheme(nxt);
+        store.set(THEME_KEY, nxt);
+      });
+
+      /* Chinese Speech Engine */
+      let zhVoice = null;
+      let activeBtn = null;
+      let playSessionId = 0;
+
+      function pickChineseVoice() {
+        if (!("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        zhVoice =
+          voices.find(v => v.lang && v.lang.toLowerCase() === "zh-cn") ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh")) ||
+          null;
+      }
+
+      if ("speechSynthesis" in window) {
+        pickChineseVoice();
+        window.speechSynthesis.onvoiceschanged = pickChineseVoice;
+      }
+
+      function clearPlayingBtn() {
+        if (activeBtn) {
+          activeBtn.classList.remove("playing");
+          activeBtn = null;
+        }
+      }
+
+      function stopAudio() {
+        playSessionId++;
+        clearPlayingBtn();
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+
+      function speakSequence(segments, rate, btnEl) {
+        if (!("speechSynthesis" in window)) {
+          document.getElementById("voiceStatusText").textContent = "Trình duyệt chưa hỗ trợ đọc tự động. Hãy mở bằng Chrome hoặc Cốc Cốc.";
+          return;
+        }
+        stopAudio();
+        const mySession = ++playSessionId;
+        if (btnEl) {
+          activeBtn = btnEl;
+          btnEl.classList.add("playing");
+        }
+
+        function playStep(idx) {
+          if (mySession !== playSessionId) return;
+          if (idx >= segments.length) {
+            clearPlayingBtn();
+            return;
+          }
+          const seg = segments[idx];
+          const u = new SpeechSynthesisUtterance(seg.text);
+          u.lang = "zh-CN";
+          if (zhVoice) u.voice = zhVoice;
+          u.rate = rate;
+          u.pitch = seg.pitch || 1.0;
+
+          u.onend = () => {
+            if (mySession !== playSessionId) return;
+            setTimeout(() => playStep(idx + 1), seg.pauseAfter || 250);
+          };
+          u.onerror = () => {
+            if (mySession === playSessionId) clearPlayingBtn();
+          };
+
+          window.speechSynthesis.speak(u);
+        }
+
+        setTimeout(() => playStep(0), 60);
+      }
+
+      document.getElementById("testAudioBtn").addEventListener("click", function () {
+        speakSequence(
+          [{ text: "你好！请开始做听力练习。", pitch: 1.02 }],
+          0.95,
+          this
+        );
+      });
+
+      document.getElementById("stopAudioBtn").addEventListener("click", stopAudio);
+
+      /* Student Info */
+      const nameInput = document.getElementById("studentName");
+      const classInput = document.getElementById("studentClass");
+      const nameError = document.getElementById("nameError");
+
+      function validName() {
+        const ok = nameInput.value.trim().split(/\s+/).filter(Boolean).length >= 2;
+        if (ok) {
+          nameInput.classList.remove("input-error");
+          nameError.classList.remove("visible");
+        }
+        return ok;
+      }
+
+      nameInput.addEventListener("input", () => {
+        state.name = nameInput.value;
+        validName();
+        save();
+      });
+
+      classInput.addEventListener("input", () => {
+        state.cls = classInput.value;
+        save();
+      });
+
+      /* Render Pure-Hanzi Options */
+      function renderOptionsHtml(partKey, qIdx, opts, chosenIdx) {
+        return `<div class="options-grid">` + opts.map((opt, oIdx) => {
+          const sel = chosenIdx === oIdx ? "selected" : "";
+          return `
+            <button type="button" class="opt-btn ${sel}" data-part="${partKey}" data-q="${qIdx}" data-opt="${oIdx}" ${state.submitted ? "disabled" : ""}>
+              <span class="opt-letter">${LETTERS[oIdx]}</span>
+              <span class="zh">${esc(opt)}</span>
+            </button>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      /* Render Part 1 (20 questions) */
+      function renderP1() {
+        const box = document.getElementById("p1Container");
+        box.innerHTML = D.p1.map((item, idx) => `
+          <div class="q-block" id="p1-q-${idx}">
+            <div class="q-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="q-num-badge">Câu ${idx + 1}</span>
+                <button type="button" class="audio-btn normal" data-play="p1" data-idx="${idx}" data-rate="0.95" style="min-height:40px;padding:6px 12px;">🔊 Nghe</button>
+                <button type="button" class="audio-btn" data-play="p1" data-idx="${idx}" data-rate="0.68" style="min-height:40px;padding:6px 12px;">🐢 Chậm</button>
+              </div>
+              <span class="lesson-tag">${esc(item.tag)}</span>
+            </div>
+            ${renderOptionsHtml("p1", idx, item.opts, state.p1[idx])}
+            <div id="p1-tr-${idx}"></div>
+          </div>
+        `).join("");
+      }
+
+      /* Render Part 2 (20 questions) */
+      function renderP2() {
+        const box = document.getElementById("p2Container");
+        box.innerHTML = D.p2.map((item, idx) => `
+          <div class="q-block" id="p2-q-${idx}">
+            <div class="q-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="q-num-badge">Câu ${idx + 1}</span>
+                <button type="button" class="audio-btn normal" data-play="p2" data-idx="${idx}" data-rate="0.95" style="min-height:40px;padding:6px 12px;">🔊 Nghe</button>
+                <button type="button" class="audio-btn" data-play="p2" data-idx="${idx}" data-rate="0.68" style="min-height:40px;padding:6px 12px;">🐢 Chậm</button>
+              </div>
+              <span class="lesson-tag">${esc(item.tag)}</span>
+            </div>
+            ${renderOptionsHtml("p2", idx, item.opts, state.p2[idx])}
+            <div id="p2-tr-${idx}"></div>
+          </div>
+        `).join("");
+      }
+
+      /* Render Part 3 (20 questions) */
+      function renderP3() {
+        const box = document.getElementById("p3Container");
+        box.innerHTML = D.p3.map((item, idx) => `
+          <div class="q-block" id="p3-q-${idx}">
+            <div class="q-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="q-num-badge">Câu ${idx + 1}</span>
+                <button type="button" class="audio-btn normal" data-play="p3" data-idx="${idx}" data-rate="0.95" style="min-height:40px;padding:6px 12px;">🔊 Nghe</button>
+                <button type="button" class="audio-btn" data-play="p3" data-idx="${idx}" data-rate="0.68" style="min-height:40px;padding:6px 12px;">🐢 Chậm</button>
+              </div>
+              <span class="lesson-tag">${esc(item.tag)}</span>
+            </div>
+            <div class="q-zh-prompt zh">${esc(item.q)}</div>
+            ${renderOptionsHtml("p3", idx, item.opts, state.p3[idx])}
+            <div id="p3-tr-${idx}"></div>
+          </div>
+        `).join("");
+      }
+
+      /* Render Part 4 (10 questions across 2 passages) */
+      function renderP4() {
+        const box = document.getElementById("p4Container");
+        let globalIdx = 0;
+        box.innerHTML = D.p4.map((grp, gIdx) => {
+          const qHtml = grp.q.map(item => {
+            const idx = globalIdx++;
+            return `
+              <div class="q-block" id="p4-q-${idx}">
+                <div class="q-zh-prompt zh">${idx + 1}. ${esc(item.q)}</div>
+                ${renderOptionsHtml("p4", idx, item.opts, state.p4[idx])}
+                <div id="p4-tr-${idx}"></div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="passage-group">
+              <div class="passage-player-box">
+                <div class="passage-title">${esc(grp.title)}</div>
+                <div class="audio-bar" style="margin-bottom:0;">
+                  <button type="button" class="audio-btn normal" data-play="p4" data-idx="${gIdx}" data-rate="0.94">🔊 Nghe</button>
+                  <button type="button" class="audio-btn" data-play="p4" data-idx="${gIdx}" data-rate="0.68">🐢 Chậm</button>
+                </div>
+                <div id="p4-passage-tr-${gIdx}"></div>
+              </div>
+              ${qHtml}
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* Bind Option Clicks & Audio Buttons */
+      document.addEventListener("click", (e) => {
+        const optBtn = e.target.closest(".opt-btn");
+        if (optBtn && !state.submitted) {
+          const part = optBtn.dataset.part;
+          const q = Number(optBtn.dataset.q);
+          const opt = Number(optBtn.dataset.opt);
+          state[part][q] = opt;
+          save();
+
+          const parent = optBtn.parentElement;
+          parent.querySelectorAll(".opt-btn").forEach((b, i) => {
+            b.classList.toggle("selected", i === opt);
+          });
+          updateProgress();
+          return;
+        }
+
+        const playBtn = e.target.closest("button[data-play]");
+        if (playBtn) {
+          const kind = playBtn.dataset.play;
+          const idx = Number(playBtn.dataset.idx);
+          const rate = Number(playBtn.dataset.rate) || 0.95;
+
+          if (kind === "p1") {
+            speakSequence([{ text: D.p1[idx].audio, pitch: 1.0 }], rate, playBtn);
+          } else if (kind === "p2") {
+            speakSequence([{ text: D.p2[idx].audio, pitch: 1.02 }], rate, playBtn);
+          } else if (kind === "p3") {
+            const segs = D.p3[idx].lines.map(ln => ({
+              text: ln.zh,
+              pitch: ln.spk === "男" ? 0.90 : 1.12,
+              pauseAfter: 420
+            }));
+            speakSequence(segs, rate, playBtn);
+          } else if (kind === "p4") {
+            speakSequence([{ text: D.p4[idx].audio, pitch: 1.0 }], rate, playBtn);
+          }
+        }
+      });
+
+      /* Progress Bar */
+      function updateProgress() {
+        let done = 0;
+        state.p1.forEach(v => { if (v >= 0) done++; });
+        state.p2.forEach(v => { if (v >= 0) done++; });
+        state.p3.forEach(v => { if (v >= 0) done++; });
+        state.p4.forEach(v => { if (v >= 0) done++; });
+
+        const pct = totalQ ? Math.round((done / totalQ) * 100) : 0;
+        document.getElementById("progressText").textContent = `Đã làm ${done}/${totalQ} câu`;
+        const bar = document.getElementById("progressBar");
+        bar.setAttribute("aria-valuemax", String(totalQ));
+        bar.setAttribute("aria-valuenow", String(done));
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      /* Grading */
+      function r1(n) { return Math.round((n + Number.EPSILON) * 10) / 10; }
+
+      function hash36(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+      }
+
+      function nowStr() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, "0");
+        return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      function grade() {
+        const w1 = 2.0 / D.p1.length;
+        let s1 = 0;
+        D.p1.forEach((item, i) => { if (state.p1[i] === item.ans) s1 += w1; });
+
+        const w2 = 3.0 / D.p2.length;
+        let s2 = 0;
+        D.p2.forEach((item, i) => { if (state.p2[i] === item.ans) s2 += w2; });
+
+        const w3 = 3.0 / D.p3.length;
+        let s3 = 0;
+        D.p3.forEach((item, i) => { if (state.p3[i] === item.ans) s3 += w3; });
+
+        const w4 = 2.0 / flatP4.length;
+        let s4 = 0;
+        flatP4.forEach((item, i) => { if (state.p4[i] === item.ans) s4 += w4; });
+
+        const parts = [r1(s1), r1(s2), r1(s3), r1(s4)];
+        const total = Math.min(10, r1(s1 + s2 + s3 + s4));
+        const t = nowStr();
+        const nm = state.name.trim();
+        const cl = state.cls.trim() || "Không ghi";
+        const nn = String(Math.round(total * 10)).padStart(2, "0");
+        const code = `HN1-NGHE-${hash36(`${nm}|${cl}|${total.toFixed(1)}|${t}`)}-${nn}`;
+
+        return { total, parts, time: t, code };
+      }
+
+      function revealQuestionFeedback(partKey, qIdx, userChoice, correctIdx, hanziScriptHtml) {
+        const block = document.getElementById(`${partKey}-q-${qIdx}`);
+        if (!block) return;
+        const btns = block.querySelectorAll(".opt-btn");
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("selected");
+          if (idx === correctIdx) btn.classList.add("correct-ans");
+          else if (idx === userChoice && userChoice !== correctIdx) btn.classList.add("wrong-ans");
+        });
+
+        const ok = userChoice === correctIdx;
+        const trBox = document.getElementById(`${partKey}-tr-${qIdx}`);
+        if (trBox) {
+          trBox.innerHTML = `
+            <div class="transcript-box ${ok ? "ok" : "err"}">
+              <div class="tr-status ${ok ? "ok" : "err"}">
+                ${ok ? "✓" : `✗ (${LETTERS[correctIdx]})`}
+              </div>
+              ${hanziScriptHtml}
+            </div>
+          `;
+        }
+      }
+
+      function showResult(res) {
+        if (!res) return;
+        nameInput.disabled = true;
+        classInput.disabled = true;
+        const subBtn = document.getElementById("submitBtn");
+        subBtn.disabled = true;
+        subBtn.textContent = "Đã nộp bài";
+
+        const maxParts = ["2,0", "3,0", "3,0", "2,0"];
+        res.parts.forEach((sc, i) => {
+          document.getElementById(`scoreP${i + 1}`).textContent = `${sc.toFixed(1).replace(".", ",")} / ${maxParts[i]} đ`;
+        });
+
+        document.getElementById("resultCard").classList.add("visible");
+        document.getElementById("totalScoreDisplay").textContent = `${res.total.toFixed(1).replace(".", ",")} / 10`;
+        document.getElementById("partsBreakdown").innerHTML = res.parts.map((sc, i) => `
+          <div class="part-stat">
+            Phần ${i + 1}
+            <strong>${sc.toFixed(1).replace(".", ",")} / ${maxParts[i]}</strong>
+          </div>
+        `).join("");
+
+        document.getElementById("certName").textContent = state.name.trim();
+        document.getElementById("certClass").textContent = state.cls.trim() || "—";
+        document.getElementById("certScore").textContent = `${res.total.toFixed(1).replace(".", ",")} / 10`;
+        document.getElementById("certTime").textContent = res.time;
+        document.getElementById("certCode").textContent = res.code;
+
+        D.p1.forEach((item, i) => {
+          revealQuestionFeedback("p1", i, state.p1[i], item.ans, `
+            <div class="tr-zh zh">${esc(item.audio)}</div>
+          `);
+        });
+
+        D.p2.forEach((item, i) => {
+          revealQuestionFeedback("p2", i, state.p2[i], item.ans, `
+            <div class="tr-zh zh">${esc(item.audio)}</div>
+          `);
+        });
+
+        D.p3.forEach((item, i) => {
+          const linesHtml = item.lines.map(ln => `
+            <div class="tr-zh zh"><strong>${esc(ln.spk)}：</strong>${esc(ln.zh)}</div>
+          `).join("");
+          revealQuestionFeedback("p3", i, state.p3[i], item.ans, linesHtml);
+        });
+
+        D.p4.forEach((grp, gIdx) => {
+          const pBox = document.getElementById(`p4-passage-tr-${gIdx}`);
+          if (pBox) {
+            pBox.innerHTML = `
+              <div class="transcript-box" style="margin-top:10px;background:var(--bg-card);">
+                <div class="tr-zh zh">${esc(grp.audio)}</div>
+              </div>
+            `;
+          }
+        });
+
+        flatP4.forEach((item, i) => {
+          revealQuestionFeedback("p4", i, state.p4[i], item.ans, `
+            <div class="tr-zh zh">${esc(item.opts[item.ans])}</div>
+          `);
+        });
+      }
+
+      /* Modal */
+      const modalBg = document.getElementById("modalBackdrop");
+      let modalCb = null;
+
+      function askModal(title, msg, btnTxt, cb) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalMessage").textContent = msg;
+        document.getElementById("modalConfirm").textContent = btnTxt;
+        modalCb = cb;
+        modalBg.classList.add("open");
+      }
+
+      function hideModal() {
+        modalBg.classList.remove("open");
+        modalCb = null;
+      }
+
+      document.getElementById("modalCancel").addEventListener("click", hideModal);
+      modalBg.addEventListener("click", (e) => { if (e.target === modalBg) hideModal(); });
+      document.getElementById("modalConfirm").addEventListener("click", () => {
+        const fn = modalCb;
+        hideModal();
+        if (fn) fn();
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        if (state.submitted) return;
+        if (!validName()) {
+          nameInput.classList.add("input-error");
+          nameError.classList.add("visible");
+          nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          nameInput.focus();
+          return;
+        }
+        askModal("Xác nhận nộp bài", "Sau khi nộp bài, hệ thống sẽ chấm điểm và hiển thị toàn bộ nội dung chữ Hán của bài nghe.", "Nộp bài", () => {
+          stopAudio();
+          const res = grade();
+          state.submitted = true;
+          state.result = res;
+          save();
+          showResult(res);
+          if (SHEET_WEBHOOK_URL && SHEET_WEBHOOK_URL.trim()) {
+            try {
+              fetch(SHEET_WEBHOOK_URL.trim(), {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain" },
+                body: JSON.stringify({ name: state.name.trim(), cls: state.cls.trim(), total: res.total, parts: res.parts, code: res.code, time: res.time })
+              }).catch(() => {});
+            } catch (e) {}
+          }
+          document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        askModal("Xác nhận làm lại", "Toàn bộ đáp án và điểm hiện tại sẽ bị xóa để làm lại từ đầu.", "Xóa & Làm lại", () => {
+          stopAudio();
+          store.del(STORAGE_KEY);
+          state = defState();
+          nameInput.value = "";
+          classInput.value = "";
+          nameInput.disabled = false;
+          classInput.disabled = false;
+          nameInput.classList.remove("input-error");
+          nameError.classList.remove("visible");
+          document.getElementById("submitBtn").disabled = false;
+          document.getElementById("submitBtn").textContent = "Nộp bài & Chấm điểm";
+          document.getElementById("resultCard").classList.remove("visible");
+          document.getElementById("scoreP1").textContent = "2,0 đ";
+          document.getElementById("scoreP2").textContent = "3,0 đ";
+          document.getElementById("scoreP3").textContent = "3,0 đ";
+          document.getElementById("scoreP4").textContent = "2,0 đ";
+          init();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      function init() {
+        nameInput.value = state.name;
+        classInput.value = state.cls;
+        renderP1();
+        renderP2();
+        renderP3();
+        renderP4();
+        updateProgress();
+        if (state.submitted && state.result) showResult(state.result);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
