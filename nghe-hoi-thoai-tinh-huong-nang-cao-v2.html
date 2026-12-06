@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Luyện Nghe Hội Thoại &amp; Tình Huống Nâng Cao Bài 1–15 (60 câu)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fdf8ef;
+      --bg-card: #ffffff;
+      --bg-subtle: #f6ede0;
+      --bg-opt: #fffcf5;
+      --text-main: #231917;
+      --text-muted: #5c4d49;
+      --primary: #b3141b;
+      --primary-dark: #880d13;
+      --primary-soft: rgba(179, 20, 27, 0.08);
+      --gold: #d9a521;
+      --gold-text: #7c5800;
+      --border: #e4d5be;
+      --shadow: 0 4px 16px rgba(60, 30, 15, 0.08);
+      --ok-bg: #e8f5e9;
+      --ok-text: #1b5e20;
+      --ok-border: #81c784;
+      --err-bg: #ffebee;
+      --err-text: #b71c1c;
+      --err-border: #e57373;
+      --male-bg: #e3f2fd;
+      --male-text: #0d47a1;
+      --male-border: #64b5f6;
+      --female-bg: #fce4ec;
+      --female-text: #880e4f;
+      --female-border: #f06292;
+      --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Noto Serif SC", Georgia, "Times New Roman", serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #151110;
+      --bg-card: #211b19;
+      --bg-subtle: #2c2320;
+      --bg-opt: #28201d;
+      --text-main: #f5ede6;
+      --text-muted: #c2b2aa;
+      --primary: #df3b42;
+      --primary-dark: #b3141b;
+      --primary-soft: rgba(223, 59, 66, 0.16);
+      --gold: #e8b838;
+      --gold-text: #f3ca56;
+      --border: #3d302c;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --ok-bg: #142b1a;
+      --ok-text: #81c784;
+      --ok-border: #2e7d32;
+      --err-bg: #351618;
+      --err-text: #ef9a9a;
+      --err-border: #c62828;
+      --male-bg: #10253a;
+      --male-text: #90caf9;
+      --male-border: #1e88e5;
+      --female-bg: #361423;
+      --female-text: #f48fb1;
+      --female-border: #d81b60;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: clip;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .zh {
+      font-family: var(--font-serif);
+      font-size: 1.18em;
+      letter-spacing: 0.04em;
+    }
+
+    /* Header & Pure CSS Lanterns */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #9c0f15 0%, #b3141b 55%, #8a0c12 100%);
+      color: #fff9ef;
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left));
+      border-bottom: 4px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .lanterns {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 92px;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4%;
+      z-index: 1;
+    }
+
+    .lantern-group { display: flex; gap: 14px; }
+    .lantern {
+      position: relative;
+      width: 34px; height: 44px;
+      margin-top: 14px;
+      background: radial-gradient(circle at 35% 35%, #ff5252, #b3141b 70%, #7a090e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(217, 165, 33, 0.35), inset 0 0 8px rgba(255, 215, 0, 0.35);
+      transform-origin: 50% -14px;
+      animation: sway 3.4s ease-in-out infinite;
+    }
+
+    .lantern:nth-child(2) {
+      width: 28px; height: 36px;
+      margin-top: 18px;
+      animation-duration: 2.9s;
+      animation-delay: -1.1s;
+    }
+
+    .lantern-group:last-child .lantern:nth-child(1) { animation-delay: -0.6s; }
+    .lantern-group:last-child .lantern:nth-child(2) { animation-delay: -1.9s; }
+
+    .lantern::before {
+      content: "";
+      position: absolute;
+      top: -15px; left: 50%;
+      width: 2px; height: 15px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern::after {
+      content: "";
+      position: absolute;
+      top: -4px; left: 50%;
+      width: 16px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      box-shadow: 0 46px 0 var(--gold);
+    }
+
+    .lantern:nth-child(2)::after { width: 14px; box-shadow: 0 38px 0 var(--gold); }
+    .lantern-tassel {
+      position: absolute;
+      bottom: -14px; left: 50%;
+      width: 2px; height: 12px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern-tassel::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: -2px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4.5deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lantern { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 38px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 165, 33, 0.22);
+      border: 1px solid var(--gold);
+      color: #ffe699;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 4.4vw, 1.95rem);
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #fbe9d0;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .live-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--gold);
+      color: var(--gold-text);
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .theme-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover, .nav-links a:focus-visible {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 860px;
+      margin: 16px auto 0;
+      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 112px;
+    }
+
+    @media (min-width: 600px) {
+      .card { padding: 22px 24px; }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--bg-subtle);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .part-score-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--gold-text);
+      border: 1px solid var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Sound Check Banner */
+    .sound-check-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    /* Live Speaker Pill during playback */
+    .spk-live-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      animation: pulseSpk 1s ease-in-out infinite;
+    }
+
+    .spk-live-badge.active { display: inline-flex; }
+    .spk-live-badge.male { background: var(--male-bg); color: var(--male-text); border: 1px solid var(--male-border); }
+    .spk-live-badge.female { background: var(--female-bg); color: var(--female-text); border: 1px solid var(--female-border); }
+    .spk-live-badge.ask { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
+
+    @keyframes pulseSpk {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spk-live-badge { animation: none; }
+    }
+
+    /* Student Info */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .student-grid { grid-template-columns: 2fr 1fr; }
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-group label { font-size: 0.9rem; font-weight: 700; }
+    .req { color: var(--primary); }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    input:disabled { opacity: 0.82; cursor: not-allowed; background: var(--bg-subtle); }
+    .input-error { border-color: var(--err-border) !important; background: var(--err-bg) !important; }
+    .error-msg { color: var(--err-text); font-size: 0.85rem; font-weight: 600; display: none; }
+    .error-msg.visible { display: block; }
+
+    /* Audio Play Controls */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+
+    .audio-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .audio-btn:hover { border-color: var(--primary); }
+
+    .audio-btn.normal {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .audio-btn.playing {
+      box-shadow: 0 0 0 3px rgba(217, 165, 33, 0.45);
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    /* Question Blocks & Pure-Hanzi Options */
+    .q-block {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .q-block:first-of-type { padding-top: 0; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-num-badge {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .lesson-tag {
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: 5px;
+    }
+
+    .q-zh-prompt {
+      font-weight: 700;
+      font-size: 1.18rem;
+      margin: 6px 0 10px;
+      color: var(--text-main);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .opt-btn {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-opt);
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--bg-subtle);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct-ans {
+      background: var(--ok-bg) !important;
+      color: var(--ok-text) !important;
+      border-color: var(--ok-border) !important;
+    }
+
+    .opt-btn.correct-ans .opt-letter {
+      background: #2e7d32;
+      color: #ffffff;
+      border-color: #2e7d32;
+    }
+
+    .opt-btn.wrong-ans {
+      background: var(--err-bg) !important;
+      color: var(--err-text) !important;
+      border-color: var(--err-border) !important;
+    }
+
+    .opt-btn.wrong-ans .opt-letter {
+      background: #c62828;
+      color: #ffffff;
+      border-color: #c62828;
+    }
+
+    .opt-btn:disabled { cursor: not-allowed; }
+
+    /* Situational Group Box */
+    .passage-group {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .passage-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .passage-player-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .passage-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-text);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Post-Submit Pure-Hanzi Transcript Box */
+    .transcript-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .transcript-box.ok { border-left: 4px solid var(--ok-border); }
+    .transcript-box.err { border-left: 4px solid var(--err-border); }
+
+    .tr-status {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tr-status.ok { color: var(--ok-text); }
+    .tr-status.err { color: var(--err-text); }
+
+    .tr-zh {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    .spk-tag-male {
+      color: var(--male-text);
+      font-weight: 700;
+    }
+
+    .spk-tag-female {
+      color: var(--female-text);
+      font-weight: 700;
+    }
+
+    /* Action Bar */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .btn {
+      min-height: 48px;
+      min-width: 140px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(179, 20, 27, 0.3);
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+    .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1.5px solid var(--border); }
+
+    /* Result Card */
+    .result-card {
+      display: none;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-subtle) 100%);
+    }
+    .result-card.visible { display: block; }
+    .score-hero { text-align: center; padding: 12px 0 16px; border-bottom: 1px dashed var(--border); }
+    .total-score { font-size: 2.5rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .duration-banner {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-text);
+    }
+
+    .parts-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .part-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .part-stat strong { display: block; font-size: 1.05rem; color: var(--primary); }
+
+    .cert-box {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .cert-header {
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cert-grid { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 0.95rem; }
+    @media (min-width: 520px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
+
+    .cert-code {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      border: 1px solid var(--gold);
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .modal-dialog h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.15rem; }
+    .modal-dialog p { margin: 0 0 18px; font-size: 0.95rem; color: var(--text-muted); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .modal-actions .btn { min-width: 100px; min-height: 44px; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="lanterns" aria-hidden="true">
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+    </div>
+    <div class="hero-inner">
+      <span class="hero-badge">GIÁO TRÌNH HÁN NGỮ 1 • BÀI 1–15 (NÂNG CAO)</span>
+      <h1>Luyện Nghe Hội Thoại &amp; Tình Huống (60 Câu)</h1>
+      <p>Phân biệt giọng Nam – Nữ rõ ràng • Tính giờ tự động • 100% mặt chữ Hán</p>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Điều hướng bài nghe">
+    <div class="nav-inner">
+      <div class="nav-top">
+        <div class="progress-wrap">
+          <div class="progress-meta-row">
+            <span class="progress-label" id="progressText">Đã làm 0/60 câu</span>
+            <span class="live-timer-pill" id="liveTimerDisplay" title="Thời gian làm bài">⏱️ 00:00</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Chuyển chế độ sáng tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Tối</span>
+        </button>
+      </div>
+      <div class="nav-links">
+        <a href="#sec-p1">Phần 1 (25)</a>
+        <a href="#sec-p2">Phần 2 (20)</a>
+        <a href="#sec-p3">Phần 3 (15)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Kiểm tra âm thanh & Thông tin sinh viên -->
+    <section class="card" id="sec-info">
+      <div class="sound-check-bar" style="margin-bottom:14px;">
+        <div style="font-size:0.9rem;">
+          <strong>🎧 Thử phân biệt giọng Nam – Nữ:</strong>
+          <div style="font-size:0.84rem;color:var(--text-muted);" id="voiceStatusText">Bấm nghe thử để kiểm tra giọng trầm (Nam) và giọng cao (Nữ).</div>
+          <span class="spk-live-badge" id="testSpkBadge" style="margin-top:4px;"></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="audio-btn normal" id="testAudioBtn">🔊 Thử giọng Nam – Nữ</button>
+          <button type="button" class="audio-btn" id="stopAudioBtn">⏹ Dừng</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Thông tin sinh viên</h2>
+      </div>
+      <div class="student-grid">
+        <div class="field-group">
+          <label for="studentName">Họ và tên <span class="req">*</span></label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+          <span class="error-msg" id="nameError">Vui lòng nhập đầy đủ họ và tên (tối thiểu 2 từ).</span>
+        </div>
+        <div class="field-group">
+          <label for="studentClass">Lớp</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: Cao đẳng Tiếng Trung K26B" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Kết quả sau khi nộp -->
+    <section class="card result-card" id="resultCard" aria-live="polite">
+      <div class="score-hero">
+        <div>Tổng điểm bài nghe nâng cao (60 câu)</div>
+        <div class="total-score" id="totalScoreDisplay">0,0 / 10</div>
+        <div class="duration-banner" id="heroDurationDisplay">⏱️ Thời gian đã làm bài: 00 phút 00 giây</div>
+      </div>
+      <div class="parts-breakdown" id="partsBreakdown"></div>
+      <div class="cert-box">
+        <div class="cert-header">
+          <span>Phiếu xác nhận kết quả</span>
+          <span>HÁN NGỮ 1 • BÀI 1–15</span>
+        </div>
+        <div class="cert-grid">
+          <div><strong>Họ và tên:</strong> <span id="certName"></span></div>
+          <div><strong>Lớp:</strong> <span id="certClass"></span></div>
+          <div><strong>Điểm số:</strong> <span id="certScore"></span></div>
+          <div><strong>Thời gian làm bài:</strong> <span id="certDuration"></span></div>
+          <div style="grid-column:1 / -1;"><strong>Thời điểm nộp bài:</strong> <span id="certTime"></span></div>
+        </div>
+        <div class="cert-code" id="certCode">HN1-NGHE2-000000-00</div>
+        <p style="margin:10px 0 0;text-align:center;font-weight:700;color:var(--gold-text);font-size:0.92rem;">📸 Chụp màn hình gửi giáo viên</p>
+      </div>
+    </section>
+
+    <!-- Phần 1: 25 câu (4,0 điểm) -->
+    <section class="card" id="sec-p1">
+      <div class="section-head">
+        <h2 class="section-title"><span class="part-badge">Phần 1</span> Nghe hội thoại &amp; câu hỏi trong âm thanh (25 câu • 4,0 điểm)</h2>
+        <span class="part-score-pill" id="scoreP1">4,0 đ</span>
+      </div>
+      <div id="p1Container"></div>
+    </section>
+
+    <!-- Phần 2: 20 câu (3,0 điểm) -->
+    <section class="card" id="sec-p2">
+      <div class="section-head">
+        <h2 class="section-title"><span class="part-badge">Phần 2</span> Nghe hội thoại tình huống dài (10 bài • 20 câu • 3,0 điểm)</h2>
+        <span class="part-score-pill" id="scoreP2">3,0 đ</span>
+      </div>
+      <div id="p2Container"></div>
+    </section>
+
+    <!-- Phần 3: 15 câu (3,0 điểm) -->
+    <section class="card" id="sec-p3">
+      <div class="section-head">
+        <h2 class="section-title"><span class="part-badge">Phần 3</span> Nghe tình huống tổng hợp suy luận (3 bài • 15 câu • 3,0 điểm)</h2>
+        <span class="part-score-pill" id="scoreP3">3,0 đ</span>
+      </div>
+      <div id="p3Container"></div>
+    </section>
+
+    <!-- Nút thao tác -->
+    <div class="actions-bar">
+      <button type="button" class="btn btn-primary" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+      <button type="button" class="btn btn-secondary" id="resetBtn">Làm lại</button>
+    </div>
+  </main>
+
+  <!-- Modal xác nhận -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalMessage">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="modalConfirm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_WEBHOOK_URL = "";
+    const D = {"p1": [{"tag": "第2课", "lines": [{"spk": "男", "zh": "你爸爸妈妈工作都忙吗？"}, {"spk": "女", "zh": "我爸爸很忙，我妈妈不太忙。"}, {"spk": "问", "zh": "谁工作不太忙？"}], "opts": ["爸爸", "妈妈", "哥哥", "妹妹"], "ans": 1}, {"tag": "第3课", "lines": [{"spk": "女", "zh": "明天你去银行取钱吗？"}, {"spk": "男", "zh": "明天我不去银行，我去邮局寄信，星期五再去银行。"}, {"spk": "问", "zh": "男的明天去哪儿？"}], "opts": ["去银行", "去邮局", "去学校", "去商店"], "ans": 1}, {"tag": "第4课", "lines": [{"spk": "男", "zh": "今天是星期四吗？"}, {"spk": "女", "zh": "不对，昨天星期四，今天星期五。"}, {"spk": "问", "zh": "明天星期几？"}], "opts": ["星期四", "星期五", "星期六", "星期天"], "ans": 2}, {"tag": "第4课", "lines": [{"spk": "女", "zh": "你现在回学校吗？"}, {"spk": "男", "zh": "我现在先去图书馆看书，下午五点再回学校。"}, {"spk": "问", "zh": "男的现在去哪儿？"}], "opts": ["回学校", "去图书馆", "去邮局", "去银行"], "ans": 1}, {"tag": "第5课", "lines": [{"spk": "女", "zh": "李老师，请进，请坐！您喝茶还是喝咖啡？"}, {"spk": "男", "zh": "谢谢，我不喝茶，也不喝咖啡，给我一杯水吧。"}, {"spk": "问", "zh": "李老师要喝什么？"}], "opts": ["中国茶", "黑咖啡", "水", "啤酒"], "ans": 2}, {"tag": "第6课", "lines": [{"spk": "男", "zh": "请问，你们班的山田是哪国人？"}, {"spk": "女", "zh": "山田是日本人，他同屋大卫是法国人。"}, {"spk": "问", "zh": "大卫是哪国人？"}], "opts": ["日本人", "法国人", "英国人", "美国人"], "ans": 1}, {"tag": "第6课", "lines": [{"spk": "女", "zh": "这是你的英文杂志吗？"}, {"spk": "男", "zh": "这不是我的，我的在宿舍呢，这本是王老师的。"}, {"spk": "问", "zh": "这本英文杂志是谁的？"}], "opts": ["男的的", "女的的", "王老师的", "同屋的"], "ans": 2}, {"tag": "第7课", "lines": [{"spk": "男", "zh": "中午你在食堂吃什么？"}, {"spk": "女", "zh": "我吃两个包子，喝一碗鸡蛋汤，不吃米饭。"}, {"spk": "问", "zh": "中午女的喝什么？"}], "opts": ["啤酒", "鸡蛋汤", "中国茶", "咖啡"], "ans": 1}, {"tag": "第7课", "lines": [{"spk": "女", "zh": "你要十个饺子吗？"}, {"spk": "男", "zh": "十个太多了，我要六个饺子和一碗面条儿。"}, {"spk": "问", "zh": "男的要几个饺子？"}], "opts": ["六个", "八个", "十个", "十二个"], "ans": 0}, {"tag": "第8课", "lines": [{"spk": "男", "zh": "请问，苹果怎么卖？"}, {"spk": "女", "zh": "四块五一斤。你要几斤？"}, {"spk": "男", "zh": "我买两斤。"}, {"spk": "问", "zh": "男的买苹果一共多少钱？"}], "opts": ["四块五", "八块钱", "九块钱", "十块钱"], "ans": 2}, {"tag": "第8课", "lines": [{"spk": "男", "zh": "橘子三块钱一斤，我买三斤，给你十块钱。"}, {"spk": "女", "zh": "好，找您一块钱。"}, {"spk": "问", "zh": "橘子三斤一共多少钱？"}], "opts": ["三块钱", "六块钱", "九块钱", "十块钱"], "ans": 2}, {"tag": "第8课", "lines": [{"spk": "女", "zh": "苹果四块一斤，橘子两块五一斤。"}, {"spk": "男", "zh": "我买一斤苹果和两斤橘子。"}, {"spk": "问", "zh": "男的一共要给多少钱？"}], "opts": ["六块五", "八块钱", "九块钱", "十块五"], "ans": 2}, {"tag": "第9课", "lines": [{"spk": "男", "zh": "小姐，我换钱，这是四百美元。"}, {"spk": "女", "zh": "对不起，这儿只换人民币，不换美元。请去那边的银行。"}, {"spk": "问", "zh": "男的现在在哪儿？"}], "opts": ["在银行", "不在银行", "在邮局", "在商店"], "ans": 1}, {"tag": "第9课", "lines": [{"spk": "女", "zh": "先生，您用五百欧元换人民币，请数一数，一共四千块。"}, {"spk": "男", "zh": "谢谢，数目对了。"}, {"spk": "问", "zh": "男的换了多少人民币？"}], "opts": ["五百块", "三千块", "四千块", "五千块"], "ans": 2}, {"tag": "第10课", "lines": [{"spk": "男", "zh": "请问，马教授在办公室吗？"}, {"spk": "女", "zh": "他不在，他去图书馆了。他的办公室在八楼三〇二号。"}, {"spk": "问", "zh": "马教授现在在哪儿？"}], "opts": ["在办公室", "在图书馆", "在家", "在宿舍"], "ans": 1}, {"tag": "第10课", "lines": [{"spk": "女", "zh": "你知道李老师的电话号码吗？"}, {"spk": "男", "zh": "我知道他办公室的电话，不知道他的手机号码。"}, {"spk": "问", "zh": "男的知道什么？"}], "opts": ["李老师住几楼", "李老师的手机号码", "李老师办公室的电话", "李老师家的电话"], "ans": 2}, {"tag": "第11课", "lines": [{"spk": "男", "zh": "我先介绍一下，这位是王经理，这位是李秘书。"}, {"spk": "女", "zh": "王经理，李秘书，你们好！我是新来的职员。"}, {"spk": "问", "zh": "女的是做什么的？"}], "opts": ["经理", "秘书", "职员", "教授"], "ans": 2}, {"tag": "第11课", "lines": [{"spk": "女", "zh": "你和麦克都是美国留学生吗？"}, {"spk": "男", "zh": "麦克是美国人，我是英国人，我们俩都是语言大学的学生。"}, {"spk": "问", "zh": "男的是哪国人？"}], "opts": ["美国人", "英国人", "法国人", "德国人"], "ans": 1}, {"tag": "第12课", "lines": [{"spk": "男", "zh": "你觉得汉语的语法和汉字怎么样？"}, {"spk": "女", "zh": "我觉得语法不太难，但是汉字太难写了。"}, {"spk": "问", "zh": "女的觉得什么很难？"}], "opts": ["汉语发音", "汉语语法", "写汉字", "听和说"], "ans": 2}, {"tag": "第12课", "lines": [{"spk": "女", "zh": "林老师教你们什么课？"}, {"spk": "男", "zh": "林老师教我们语法，王老师教我们听和说。"}, {"spk": "问", "zh": "谁教听和说？"}], "opts": ["林老师", "王老师", "李老师", "马教授"], "ans": 1}, {"tag": "第13课", "lines": [{"spk": "男", "zh": "这个大黑箱子是你的吗？怎么这么重？"}, {"spk": "女", "zh": "不是我的，我的是那个小红箱子，很轻。"}, {"spk": "问", "zh": "女的的箱子是什么样的？"}], "opts": ["大黑箱子", "小黑箱子", "小红箱子", "大红箱子"], "ans": 2}, {"tag": "第13课", "lines": [{"spk": "女", "zh": "你箱子里装的是中药还是茶叶？"}, {"spk": "男", "zh": "都不是，是我给朋友买的香水和两张光盘。"}, {"spk": "问", "zh": "箱子里面有什么？"}], "opts": ["中药和茶叶", "衣服和雨伞", "香水和光盘", "词典和笔"], "ans": 2}, {"tag": "第14课", "lines": [{"spk": "男", "zh": "你的自行车是新的还是旧的？"}, {"spk": "女", "zh": "我的是旧的，我同屋刚买了一辆新的。"}, {"spk": "问", "zh": "谁的自行车是新的？"}], "opts": ["男的的", "女的的", "女的同屋的", "男的同屋的"], "ans": 2}, {"tag": "第14课", "lines": [{"spk": "女", "zh": "外面那辆蓝颜色的汽车是张经理的吗？"}, {"spk": "男", "zh": "不是，张经理的是黑颜色的，那辆蓝的是王校长的。"}, {"spk": "问", "zh": "王校长的汽车是什么颜色的？"}], "opts": ["黑颜色", "蓝颜色", "红颜色", "白颜色"], "ans": 1}, {"tag": "第15课", "lines": [{"spk": "男", "zh": "你们外贸公司大概有多少职员？"}, {"spk": "女", "zh": "一共有八十多个职员，其中有十个外国职员。"}, {"spk": "问", "zh": "公司里有多少外国职员？"}], "opts": ["八十多个", "七十多个", "十个", "没有外国职员"], "ans": 2}], "p2": [{"title": "对话一（第2–4课）", "lines": [{"spk": "男", "zh": "今天星期四，下午你有汉语课吗？"}, {"spk": "女", "zh": "今天下午我没有课，我去图书馆看中文杂志。"}, {"spk": "男", "zh": "明天星期五呢？明天上午你去哪儿？"}, {"spk": "女", "zh": "明天上午我去邮局给爸爸妈妈寄信，下午回学校。"}], "q": [{"q": "今天下午女的去哪儿？", "opts": ["去上课", "去图书馆", "去邮局", "回学校"], "ans": 1}, {"q": "女的星期五上午做什么？", "opts": ["看中文杂志", "去银行取钱", "去邮局寄信", "学习汉语"], "ans": 2}]}, {"title": "对话二（第5–6课）", "lines": [{"spk": "女", "zh": "请问，您贵姓？是哪国留学生？"}, {"spk": "男", "zh": "我姓李，叫李昌浩，是韩国留学生。你呢？"}, {"spk": "女", "zh": "我叫玛丽，是英国人。你看，这是我的英文书，那是你的中文词典吗？"}, {"spk": "男", "zh": "不是，那本词典是我同屋大卫的，他是法国人。"}], "q": [{"q": "李昌浩是哪国人？", "opts": ["英国人", "韩国人", "法国人", "日本人"], "ans": 1}, {"q": "那本中文词典是谁的？", "opts": ["李昌浩的", "玛丽的", "大卫的", "老师的"], "ans": 2}]}, {"title": "对话三（第7课）", "lines": [{"spk": "男", "zh": "中午我们去食堂吃饭吧。你吃米饭还是吃馒头？"}, {"spk": "女", "zh": "我不吃米饭，我要两个馒头和一碗鸡蛋汤。你呢？"}, {"spk": "男", "zh": "我要十五个饺子和一瓶啤酒。"}, {"spk": "女", "zh": "食堂的饺子很好吃，我也再要五个饺子吧。"}], "q": [{"q": "中午女的一共要了几个饺子？", "opts": ["没有要饺子", "五个", "十五个", "二十个"], "ans": 1}, {"q": "谁要了一瓶啤酒？", "opts": ["女的", "男的", "他们俩都要了", "都没要"], "ans": 1}]}, {"title": "对话四（第8课）", "lines": [{"spk": "男", "zh": "请问，苹果和橘子怎么卖？"}, {"spk": "女", "zh": "苹果四块五一斤，橘子三块钱一斤。"}, {"spk": "男", "zh": "我买两斤苹果和两斤橘子。给你二十块钱。"}, {"spk": "女", "zh": "一共十五块钱，找您五块钱。"}], "q": [{"q": "两斤苹果多少钱？", "opts": ["六块钱", "八块钱", "九块钱", "十五块钱"], "ans": 2}, {"q": "营业员找给男的多少钱？", "opts": ["三块钱", "五块钱", "六块钱", "十五块钱"], "ans": 1}]}, {"title": "对话五（第9课）", "lines": [{"spk": "男", "zh": "小姐，我换钱。今天美元换人民币怎么换？"}, {"spk": "女", "zh": "一百美元换七百块人民币。您换多少？"}, {"spk": "男", "zh": "我用三百美元换人民币。"}, {"spk": "女", "zh": "好，这是两千一百块人民币，请数一数。"}], "q": [{"q": "男的用多少美元换人民币？", "opts": ["一百美元", "两百美元", "三百美元", "七百美元"], "ans": 2}, {"q": "男的一共换了多少人民币？", "opts": ["七百块", "一千四百块", "两千一百块", "三千块"], "ans": 2}]}, {"title": "对话六（第10课）", "lines": [{"spk": "女", "zh": "请问，王老师在办公室吗？"}, {"spk": "男", "zh": "王老师不在，他在家呢。"}, {"spk": "女", "zh": "你知道王老师住几楼几号吗？"}, {"spk": "男", "zh": "他住九楼四〇八号房间，他的手机号码是六五四三二一〇九。"}], "q": [{"q": "王老师住几楼几号？", "opts": ["八楼四〇九号", "九楼四〇八号", "九楼三〇八号", "四楼九〇八号"], "ans": 1}, {"q": "王老师的手机号码最后两位是什么？", "opts": ["二一", "一〇", "〇九", "九〇"], "ans": 2}]}, {"title": "对话七（第11–12课）", "lines": [{"spk": "男", "zh": "我先介绍一下，这位是汉语系的林教授，他是我的老师。"}, {"spk": "女", "zh": "林教授，您好！我是新来的越南留学生，在三班学习。"}, {"spk": "男", "zh": "你觉得三班的语法课难不难？"}, {"spk": "女", "zh": "我觉得语法比较容易，但是听和说有点儿难。"}], "q": [{"q": "女的在哪个班学习？", "opts": ["一班", "二班", "三班", "四班"], "ans": 2}, {"q": "女的觉得什么有点儿难？", "opts": ["语法", "听和说", "读和写", "汉字"], "ans": 1}]}, {"title": "对话八（第13课）", "lines": [{"spk": "男", "zh": "你的黑箱子这么重，里面都是书吗？"}, {"spk": "女", "zh": "只有两本词典，里面还有三件新衣服、两盒中国茶叶和一瓶香水。"}, {"spk": "男", "zh": "里面有中药吗？"}, {"spk": "女", "zh": "没有中药，中药在那个小红箱子里呢。"}], "q": [{"q": "黑箱子里面有几本词典？", "opts": ["一本", "两本", "三本", "没有词典"], "ans": 1}, {"q": "中药在哪个箱子里？", "opts": ["大黑箱子", "小红箱子", "蓝箱子", "两个箱子都没有"], "ans": 1}]}, {"title": "对话九（第14课）", "lines": [{"spk": "女", "zh": "好久不见，最近学习忙不忙？"}, {"spk": "男", "zh": "我们大学刚开学，有点儿忙。你每天怎么去上课？"}, {"spk": "女", "zh": "我刚买了一辆蓝颜色的自行车，每天骑车去学校。你呢？"}, {"spk": "男", "zh": "我每天坐出租车去，因为我的摩托车旧了。"}], "q": [{"q": "女的每天怎么去学校？", "opts": ["坐出租车", "骑摩托车", "骑自行车", "坐汽车"], "ans": 2}, {"q": "男的为什么坐出租车去上课？", "opts": ["他没有自行车", "他的摩托车旧了", "学校太远了", "他刚买新车"], "ans": 1}]}, {"title": "对话十（第15课）", "lines": [{"spk": "男", "zh": "你看，这是我们全家的照片。"}, {"spk": "女", "zh": "你家有几口人？"}, {"spk": "男", "zh": "我家有五口人：爸爸、妈妈、哥哥、姐姐和我。我爸爸是医院的大夫，哥哥是律师，姐姐在一家外贸公司做经理。"}, {"spk": "女", "zh": "你哥哥和姐姐工作都很好！"}], "q": [{"q": "男的家里有几口人？", "opts": ["三口人", "四口人", "五口人", "六口人"], "ans": 2}, {"q": "男的的姐姐做什么工作？", "opts": ["医院大夫", "公司律师", "外贸公司经理", "大学老师"], "ans": 2}]}], "p3": [{"title": "情景一（第1–8课）", "audio": "我叫田芳，是北京语言大学的学生。昨天星期六，上午我不上课，和同屋玛丽一起去商店买水果。苹果四块钱一斤，橘子两块五一斤。我买了两斤苹果，玛丽买了两斤橘子，我们一共花了十三块钱。中午我们在食堂吃饭，我吃米饭、喝鸡蛋汤，玛丽要了十二个饺子和一瓶啤酒。下午我回宿舍看英文杂志，玛丽去邮局给她英国的爸爸妈妈寄信。", "q": [{"q": "昨天是星期几？", "opts": ["星期五", "星期六", "星期天", "星期一"], "ans": 1}, {"q": "田芳买了什么水果？花了多少钱？", "opts": ["两斤苹果，八块钱", "两斤橘子，五块钱", "两斤苹果，四块钱", "两斤橘子，十三块钱"], "ans": 0}, {"q": "中午谁喝了啤酒？", "opts": ["田芳", "玛丽", "她们俩都喝了", "都没喝"], "ans": 1}, {"q": "昨天下午田芳在哪儿做什么？", "opts": ["在图书馆看中文书", "在宿舍看英文杂志", "去邮局寄信", "去银行取钱"], "ans": 1}, {"q": "玛丽是哪国人？", "opts": ["美国人", "法国人", "英国人", "德国人"], "ans": 2}]}, {"title": "情景二（第9–13课）", "audio": "今天上午，日本留学生山本去中国银行换钱。他用五万日元换人民币，营业员小姐请他等一会儿，然后给了他两千五百块人民币。下午山本去办公室找林老师，林老师的秘书说林老师不在，他在家呢。林老师住十楼三门四〇六号房间。山本给林老师打电话，林老师请他去家里喝茶。山本还带了一个小黑箱子，箱子不太重，里面有两盒日本茶叶和一本汉日词典。", "q": [{"q": "山本今天上午用多少日元换人民币？", "opts": ["两千五百日元", "五千日元", "五万日元", "一万日元"], "ans": 2}, {"q": "山本换了多少人民币？", "opts": ["五百块", "两千块", "两千五百块", "五千块"], "ans": 2}, {"q": "下午山本在办公室见到林老师了吗？", "opts": ["见到了", "没见到，林老师在家", "没见到，林老师在图书馆", "没见到，林老师去银行了"], "ans": 1}, {"q": "林老师住几楼几门几号？", "opts": ["十楼三门四〇六号", "十楼四门三〇六号", "三楼十门四〇六号", "四楼三门十〇六号"], "ans": 0}, {"q": "山本带的小黑箱子里有什么？", "opts": ["衣服和雨伞", "中药和香水", "茶叶和词典", "光盘和笔"], "ans": 2}]}, {"title": "情景三（第11–15课）", "audio": "好久不见，最近我们大学刚开学，学习有点儿忙。我叫阮文南，是越南留学生，我在汉语系二班学习。我觉得汉语的语法不太难，但是听和说比较难。昨天我刚买了一辆新自行车，是红颜色的，每天我骑车去上课。我同屋叫张东，他家有四口人：爸爸、妈妈、姐姐和他。他爸爸在医院做大夫，妈妈是大学教授，姐姐在一家外贸公司做秘书，公司大概有两百多个职员，没有外国职员。", "q": [{"q": "阮文南在哪个班学习？", "opts": ["一班", "二班", "三班", "四班"], "ans": 1}, {"q": "阮文南觉得汉语哪部分比较难？", "opts": ["语法", "读和写", "听和说", "发音"], "ans": 2}, {"q": "阮文南的新自行车是什么颜色的？", "opts": ["蓝颜色", "黑颜色", "红颜色", "白颜色"], "ans": 2}, {"q": "张东的妈妈做什么工作？", "opts": ["医院大夫", "大学教授", "公司秘书", "外贸经理"], "ans": 1}, {"q": "张东姐姐的外贸公司大概有多少职员？", "opts": ["一百多个", "两百多个", "三百多个", "五十多个"], "ans": 1}]}]};
+
+    (function () {
+      const STORAGE_KEY = "han_ngu_1_nghe_nang_cao_b1_15_60q_v2";
+      const THEME_KEY = "han_ngu_1_nghe_nang_cao_theme_v2";
+      const mem = {};
+      const LETTERS = ["A", "B", "C", "D"];
+
+      const store = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } },
+        del(k) { try { window.localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+      };
+
+      const flatP2 = [];
+      D.p2.forEach((grp, gIdx) => {
+        grp.q.forEach((item, qIdx) => {
+          flatP2.push({ gIdx, qIdx, q: item.q, opts: item.opts, ans: item.ans });
+        });
+      });
+
+      const flatP3 = [];
+      D.p3.forEach((grp, gIdx) => {
+        grp.q.forEach((item, qIdx) => {
+          flatP3.push({ gIdx, qIdx, q: item.q, opts: item.opts, ans: item.ans });
+        });
+      });
+
+      const totalQ = D.p1.length + flatP2.length + flatP3.length;
+
+      function defState() {
+        return {
+          name: "",
+          cls: "",
+          p1: Array(D.p1.length).fill(-1),
+          p2: Array(flatP2.length).fill(-1),
+          p3: Array(flatP3.length).fill(-1),
+          elapsedSeconds: 0,
+          submitted: false,
+          result: null
+        };
+      }
+
+      let state = (function () {
+        const raw = store.get(STORAGE_KEY);
+        if (!raw) return defState();
+        try {
+          const p = JSON.parse(raw);
+          const d = defState();
+          return {
+            name: typeof p.name === "string" ? p.name : "",
+            cls: typeof p.cls === "string" ? p.cls : "",
+            p1: Array.isArray(p.p1) && p.p1.length === d.p1.length ? p.p1 : d.p1,
+            p2: Array.isArray(p.p2) && p.p2.length === d.p2.length ? p.p2 : d.p2,
+            p3: Array.isArray(p.p3) && p.p3.length === d.p3.length ? p.p3 : d.p3,
+            elapsedSeconds: typeof p.elapsedSeconds === "number" && p.elapsedSeconds >= 0 ? Math.floor(p.elapsedSeconds) : 0,
+            submitted: Boolean(p.submitted),
+            result: p.result || null
+          };
+        } catch (e) {
+          return defState();
+        }
+      })();
+
+      function save() {
+        store.set(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      /* Timer Engine */
+      const liveTimerEl = document.getElementById("liveTimerDisplay");
+      let timerHandle = null;
+
+      function formatClock(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        const p = n => String(n).padStart(2, "0");
+        return hrs > 0 ? `${p(hrs)}:${p(mins)}:${p(rem)}` : `${p(mins)}:${p(rem)}`;
+      }
+
+      function formatDurationText(sec) {
+        const s = Math.max(1, Math.floor(sec));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        if (hrs > 0) {
+          return `${hrs} giờ ${String(mins).padStart(2, "0")} phút ${String(rem).padStart(2, "0")} giây`;
+        }
+        return `${mins} phút ${String(rem).padStart(2, "0")} giây`;
+      }
+
+      function updateTimerUI() {
+        liveTimerEl.textContent = `⏱️ ${formatClock(state.elapsedSeconds)}`;
+      }
+
+      function startTimer() {
+        stopTimer();
+        updateTimerUI();
+        if (state.submitted) return;
+        timerHandle = setInterval(() => {
+          if (state.submitted) {
+            stopTimer();
+            return;
+          }
+          state.elapsedSeconds += 1;
+          updateTimerUI();
+          if (state.elapsedSeconds % 5 === 0) save();
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+      }
+
+      /* Theme */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+        themeLabel.textContent = t === "dark" ? "Sáng" : "Tối";
+      }
+
+      const savedTheme = store.get(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else {
+        const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(sysDark ? "dark" : "light");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const nxt = cur === "dark" ? "light" : "dark";
+        applyTheme(nxt);
+        store.set(THEME_KEY, nxt);
+      });
+
+      /* Distinct Male / Female Chinese Speech Engine */
+      let maleVoice = null;
+      let femaleVoice = null;
+      let activeBtn = null;
+      let activeSpkBadge = null;
+      let playSessionId = 0;
+
+      function pickChineseVoices() {
+        if (!("speechSynthesis" in window)) return;
+        const allVoices = window.speechSynthesis.getVoices() || [];
+        const zhVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("zh"));
+        if (!zhVoices.length) return;
+
+        const maleKeywords = ["kangkang", "yunxi", "yunyang", "yunjian", "male", "nan", "男", "danny", "sin-ji"];
+        const femaleKeywords = ["yaoyao", "huihui", "xiaoxiao", "xiaoyi", "ting-ting", "tingting", "female", "nv", "女", "mei-jia", "meijia"];
+
+        maleVoice = zhVoices.find(v => maleKeywords.some(k => v.name.toLowerCase().includes(k))) || null;
+        femaleVoice = zhVoices.find(v => femaleKeywords.some(k => v.name.toLowerCase().includes(k))) || null;
+
+        if (!femaleVoice) {
+          femaleVoice = zhVoices.find(v => v !== maleVoice) || zhVoices[0];
+        }
+        if (!maleVoice) {
+          maleVoice = zhVoices.find(v => v !== femaleVoice) || zhVoices[0];
+        }
+      }
+
+      if ("speechSynthesis" in window) {
+        pickChineseVoices();
+        window.speechSynthesis.onvoiceschanged = pickChineseVoices;
+      }
+
+      function clearPlayingIndicators() {
+        if (activeBtn) {
+          activeBtn.classList.remove("playing");
+          activeBtn = null;
+        }
+        if (activeSpkBadge) {
+          activeSpkBadge.className = "spk-live-badge";
+          activeSpkBadge.textContent = "";
+          activeSpkBadge = null;
+        }
+      }
+
+      function stopAudio() {
+        playSessionId++;
+        clearPlayingIndicators();
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+
+      function setLiveSpeakerBadge(badgeEl, spk) {
+        if (!badgeEl) return;
+        if (spk === "男") {
+          badgeEl.className = "spk-live-badge active male";
+          badgeEl.textContent = "👨 男";
+        } else if (spk === "女") {
+          badgeEl.className = "spk-live-badge active female";
+          badgeEl.textContent = "👩 女";
+        } else if (spk === "问") {
+          badgeEl.className = "spk-live-badge active ask";
+          badgeEl.textContent = "❓ 问";
+        } else {
+          badgeEl.className = "spk-live-badge";
+          badgeEl.textContent = "";
+        }
+      }
+
+      function speakSequence(segments, baseRate, btnEl, badgeEl) {
+        if (!("speechSynthesis" in window)) {
+          document.getElementById("voiceStatusText").textContent = "Trình duyệt chưa hỗ trợ đọc tự động. Hãy mở bằng Chrome hoặc Cốc Cốc.";
+          return;
+        }
+        stopAudio();
+        pickChineseVoices();
+        const mySession = ++playSessionId;
+        if (btnEl) {
+          activeBtn = btnEl;
+          btnEl.classList.add("playing");
+        }
+        if (badgeEl) {
+          activeSpkBadge = badgeEl;
+        }
+
+        const hasDistinctVoices = maleVoice && femaleVoice && maleVoice.name !== femaleVoice.name;
+
+        function playStep(idx) {
+          if (mySession !== playSessionId) return;
+          if (idx >= segments.length) {
+            clearPlayingIndicators();
+            return;
+          }
+          const seg = segments[idx];
+          setLiveSpeakerBadge(badgeEl, seg.spk || "");
+
+          const u = new SpeechSynthesisUtterance(seg.text);
+          u.lang = "zh-CN";
+
+          if (seg.spk === "男") {
+            if (maleVoice) u.voice = maleVoice;
+            // Deep male voice pitch & slightly measured cadence
+            u.pitch = hasDistinctVoices ? 0.85 : 0.60;
+            u.rate = Math.max(0.55, baseRate * 0.93);
+          } else if (seg.spk === "女") {
+            if (femaleVoice) u.voice = femaleVoice;
+            // Clear higher female voice pitch & lively cadence
+            u.pitch = hasDistinctVoices ? 1.15 : 1.42;
+            u.rate = Math.min(1.35, baseRate * 1.04);
+          } else {
+            if (femaleVoice) u.voice = femaleVoice;
+            u.pitch = 1.0;
+            u.rate = baseRate;
+          }
+
+          u.onend = () => {
+            if (mySession !== playSessionId) return;
+            setTimeout(() => playStep(idx + 1), seg.pauseAfter || 320);
+          };
+          u.onerror = () => {
+            if (mySession === playSessionId) clearPlayingIndicators();
+          };
+
+          window.speechSynthesis.speak(u);
+        }
+
+        setTimeout(() => playStep(0), 60);
+      }
+
+      document.getElementById("testAudioBtn").addEventListener("click", function () {
+        speakSequence(
+          [
+            { spk: "男", text: "你好，我是男声。", pauseAfter: 480 },
+            { spk: "女", text: "你好，我是女声。", pauseAfter: 250 }
+          ],
+          0.95,
+          this,
+          document.getElementById("testSpkBadge")
+        );
+      });
+
+      document.getElementById("stopAudioBtn").addEventListener("click", stopAudio);
+
+      /* Student Info */
+      const nameInput = document.getElementById("studentName");
+      const classInput = document.getElementById("studentClass");
+      const nameError = document.getElementById("nameError");
+
+      function validName() {
+        const ok = nameInput.value.trim().split(/\s+/).filter(Boolean).length >= 2;
+        if (ok) {
+          nameInput.classList.remove("input-error");
+          nameError.classList.remove("visible");
+        }
+        return ok;
+      }
+
+      nameInput.addEventListener("input", () => {
+        state.name = nameInput.value;
+        validName();
+        save();
+      });
+
+      classInput.addEventListener("input", () => {
+        state.cls = classInput.value;
+        save();
+      });
+
+      /* Render Pure-Hanzi Options */
+      function renderOptionsHtml(partKey, qIdx, opts, chosenIdx) {
+        return `<div class="options-grid">` + opts.map((opt, oIdx) => {
+          const sel = chosenIdx === oIdx ? "selected" : "";
+          return `
+            <button type="button" class="opt-btn ${sel}" data-part="${partKey}" data-q="${qIdx}" data-opt="${oIdx}" ${state.submitted ? "disabled" : ""}>
+              <span class="opt-letter">${LETTERS[oIdx]}</span>
+              <span class="zh">${esc(opt)}</span>
+            </button>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      /* Render Part 1 (25 questions: dialogue + spoken question) */
+      function renderP1() {
+        const box = document.getElementById("p1Container");
+        box.innerHTML = D.p1.map((item, idx) => `
+          <div class="q-block" id="p1-q-${idx}">
+            <div class="q-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="q-num-badge">Câu ${idx + 1}</span>
+                <button type="button" class="audio-btn normal" data-play="p1" data-idx="${idx}" data-rate="0.96" style="min-height:40px;padding:6px 12px;">🔊 Nghe</button>
+                <button type="button" class="audio-btn" data-play="p1" data-idx="${idx}" data-rate="0.68" style="min-height:40px;padding:6px 12px;">🐢 Chậm</button>
+                <span class="spk-live-badge" id="p1-spk-${idx}"></span>
+              </div>
+              <span class="lesson-tag">${esc(item.tag)}</span>
+            </div>
+            ${renderOptionsHtml("p1", idx, item.opts, state.p1[idx])}
+            <div id="p1-tr-${idx}"></div>
+          </div>
+        `).join("");
+      }
+
+      /* Render Part 2 (10 longer dialogues x 2 questions = 20 questions) */
+      function renderP2() {
+        const box = document.getElementById("p2Container");
+        let globalIdx = 0;
+        box.innerHTML = D.p2.map((grp, gIdx) => {
+          const qHtml = grp.q.map(item => {
+            const idx = globalIdx++;
+            return `
+              <div class="q-block" id="p2-q-${idx}">
+                <div class="q-zh-prompt zh">${idx + 1}. ${esc(item.q)}</div>
+                ${renderOptionsHtml("p2", idx, item.opts, state.p2[idx])}
+                <div id="p2-tr-${idx}"></div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="passage-group">
+              <div class="passage-player-box">
+                <div class="passage-title">${esc(grp.title)}</div>
+                <div class="audio-bar" style="margin-bottom:0;">
+                  <button type="button" class="audio-btn normal" data-play="p2" data-idx="${gIdx}" data-rate="0.96">🔊 Nghe hội thoại</button>
+                  <button type="button" class="audio-btn" data-play="p2" data-idx="${gIdx}" data-rate="0.68">🐢 Chậm</button>
+                  <span class="spk-live-badge" id="p2-spk-${gIdx}"></span>
+                </div>
+                <div id="p2-passage-tr-${gIdx}"></div>
+              </div>
+              ${qHtml}
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* Render Part 3 (3 situational passages x 5 questions = 15 questions) */
+      function renderP3() {
+        const box = document.getElementById("p3Container");
+        let globalIdx = 0;
+        box.innerHTML = D.p3.map((grp, gIdx) => {
+          const qHtml = grp.q.map(item => {
+            const idx = globalIdx++;
+            return `
+              <div class="q-block" id="p3-q-${idx}">
+                <div class="q-zh-prompt zh">${idx + 1}. ${esc(item.q)}</div>
+                ${renderOptionsHtml("p3", idx, item.opts, state.p3[idx])}
+                <div id="p3-tr-${idx}"></div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="passage-group">
+              <div class="passage-player-box">
+                <div class="passage-title">${esc(grp.title)}</div>
+                <div class="audio-bar" style="margin-bottom:0;">
+                  <button type="button" class="audio-btn normal" data-play="p3" data-idx="${gIdx}" data-rate="0.95">🔊 Nghe tình huống</button>
+                  <button type="button" class="audio-btn" data-play="p3" data-idx="${gIdx}" data-rate="0.68">🐢 Chậm</button>
+                </div>
+                <div id="p3-passage-tr-${gIdx}"></div>
+              </div>
+              ${qHtml}
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* Bind Option Clicks & Audio Buttons */
+      document.addEventListener("click", (e) => {
+        const optBtn = e.target.closest(".opt-btn");
+        if (optBtn && !state.submitted) {
+          const part = optBtn.dataset.part;
+          const q = Number(optBtn.dataset.q);
+          const opt = Number(optBtn.dataset.opt);
+          state[part][q] = opt;
+          save();
+
+          const parent = optBtn.parentElement;
+          parent.querySelectorAll(".opt-btn").forEach((b, i) => {
+            b.classList.toggle("selected", i === opt);
+          });
+          updateProgress();
+          return;
+        }
+
+        const playBtn = e.target.closest("button[data-play]");
+        if (playBtn) {
+          const kind = playBtn.dataset.play;
+          const idx = Number(playBtn.dataset.idx);
+          const rate = Number(playBtn.dataset.rate) || 0.95;
+
+          if (kind === "p1") {
+            const segs = D.p1[idx].lines.map(ln => ({
+              spk: ln.spk,
+              text: ln.zh,
+              pauseAfter: ln.spk === "问" ? 200 : 550
+            }));
+            speakSequence(segs, rate, playBtn, document.getElementById(`p1-spk-${idx}`));
+          } else if (kind === "p2") {
+            const segs = D.p2[idx].lines.map(ln => ({
+              spk: ln.spk,
+              text: ln.zh,
+              pauseAfter: 480
+            }));
+            speakSequence(segs, rate, playBtn, document.getElementById(`p2-spk-${idx}`));
+          } else if (kind === "p3") {
+            const spkRole = idx === 0 ? "女" : "男";
+            speakSequence([{ spk: spkRole, text: D.p3[idx].audio }], rate, playBtn, null);
+          }
+        }
+      });
+
+      /* Progress Bar */
+      function updateProgress() {
+        let done = 0;
+        state.p1.forEach(v => { if (v >= 0) done++; });
+        state.p2.forEach(v => { if (v >= 0) done++; });
+        state.p3.forEach(v => { if (v >= 0) done++; });
+
+        const pct = totalQ ? Math.round((done / totalQ) * 100) : 0;
+        document.getElementById("progressText").textContent = `Đã làm ${done}/${totalQ} câu`;
+        const bar = document.getElementById("progressBar");
+        bar.setAttribute("aria-valuemax", String(totalQ));
+        bar.setAttribute("aria-valuenow", String(done));
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      /* Grading */
+      function r1(n) { return Math.round((n + Number.EPSILON) * 10) / 10; }
+
+      function hash36(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+      }
+
+      function nowStr() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, "0");
+        return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      function grade() {
+        const w1 = 4.0 / D.p1.length;
+        let s1 = 0;
+        D.p1.forEach((item, i) => { if (state.p1[i] === item.ans) s1 += w1; });
+
+        const w2 = 3.0 / flatP2.length;
+        let s2 = 0;
+        flatP2.forEach((item, i) => { if (state.p2[i] === item.ans) s2 += w2; });
+
+        const w3 = 3.0 / flatP3.length;
+        let s3 = 0;
+        flatP3.forEach((item, i) => { if (state.p3[i] === item.ans) s3 += w3; });
+
+        const parts = [r1(s1), r1(s2), r1(s3)];
+        const total = Math.min(10, r1(s1 + s2 + s3));
+        const t = nowStr();
+        const durText = formatDurationText(state.elapsedSeconds);
+        const nm = state.name.trim();
+        const cl = state.cls.trim() || "Không ghi";
+        const nn = String(Math.round(total * 10)).padStart(2, "0");
+        const code = `HN1-NGHE2-${hash36(`${nm}|${cl}|${total.toFixed(1)}|${t}`)}-${nn}`;
+
+        return { total, parts, time: t, duration: durText, code };
+      }
+
+      function revealQuestionFeedback(partKey, qIdx, userChoice, correctIdx, hanziScriptHtml) {
+        const block = document.getElementById(`${partKey}-q-${qIdx}`);
+        if (!block) return;
+        const btns = block.querySelectorAll(".opt-btn");
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("selected");
+          if (idx === correctIdx) btn.classList.add("correct-ans");
+          else if (idx === userChoice && userChoice !== correctIdx) btn.classList.add("wrong-ans");
+        });
+
+        const ok = userChoice === correctIdx;
+        const trBox = document.getElementById(`${partKey}-tr-${qIdx}`);
+        if (trBox) {
+          trBox.innerHTML = `
+            <div class="transcript-box ${ok ? "ok" : "err"}">
+              <div class="tr-status ${ok ? "ok" : "err"}">
+                ${ok ? "✓" : `✗ (${LETTERS[correctIdx]})`}
+              </div>
+              ${hanziScriptHtml}
+            </div>
+          `;
+        }
+      }
+
+      function formatDialogueLines(lines) {
+        return lines.map(ln => {
+          const cls = ln.spk === "男" ? "spk-tag-male" : (ln.spk === "女" ? "spk-tag-female" : "");
+          return `<div class="tr-zh zh"><span class="${cls}">${esc(ln.spk)}：</span>${esc(ln.zh)}</div>`;
+        }).join("");
+      }
+
+      function showResult(res) {
+        if (!res) return;
+        stopTimer();
+        updateTimerUI();
+
+        nameInput.disabled = true;
+        classInput.disabled = true;
+        const subBtn = document.getElementById("submitBtn");
+        subBtn.disabled = true;
+        subBtn.textContent = "Đã nộp bài";
+
+        const maxParts = ["4,0", "3,0", "3,0"];
+        res.parts.forEach((sc, i) => {
+          document.getElementById(`scoreP${i + 1}`).textContent = `${sc.toFixed(1).replace(".", ",")} / ${maxParts[i]} đ`;
+        });
+
+        const durLabel = res.duration || formatDurationText(state.elapsedSeconds);
+        document.getElementById("resultCard").classList.add("visible");
+        document.getElementById("totalScoreDisplay").textContent = `${res.total.toFixed(1).replace(".", ",")} / 10`;
+        document.getElementById("heroDurationDisplay").textContent = `⏱️ Thời gian đã làm bài: ${durLabel}`;
+
+        document.getElementById("partsBreakdown").innerHTML = res.parts.map((sc, i) => `
+          <div class="part-stat">
+            Phần ${i + 1}
+            <strong>${sc.toFixed(1).replace(".", ",")} / ${maxParts[i]}</strong>
+          </div>
+        `).join("");
+
+        document.getElementById("certName").textContent = state.name.trim();
+        document.getElementById("certClass").textContent = state.cls.trim() || "—";
+        document.getElementById("certScore").textContent = `${res.total.toFixed(1).replace(".", ",")} / 10`;
+        document.getElementById("certDuration").textContent = durLabel;
+        document.getElementById("certTime").textContent = res.time;
+        document.getElementById("certCode").textContent = res.code;
+
+        // Part 1 transcripts
+        D.p1.forEach((item, i) => {
+          revealQuestionFeedback("p1", i, state.p1[i], item.ans, formatDialogueLines(item.lines));
+        });
+
+        // Part 2 transcripts
+        D.p2.forEach((grp, gIdx) => {
+          const pBox = document.getElementById(`p2-passage-tr-${gIdx}`);
+          if (pBox) {
+            pBox.innerHTML = `<div class="transcript-box" style="margin-top:10px;background:var(--bg-card);">${formatDialogueLines(grp.lines)}</div>`;
+          }
+        });
+
+        flatP2.forEach((item, i) => {
+          revealQuestionFeedback("p2", i, state.p2[i], item.ans, `
+            <div class="tr-zh zh">${esc(item.opts[item.ans])}</div>
+          `);
+        });
+
+        // Part 3 transcripts
+        D.p3.forEach((grp, gIdx) => {
+          const pBox = document.getElementById(`p3-passage-tr-${gIdx}`);
+          if (pBox) {
+            pBox.innerHTML = `
+              <div class="transcript-box" style="margin-top:10px;background:var(--bg-card);">
+                <div class="tr-zh zh">${esc(grp.audio)}</div>
+              </div>
+            `;
+          }
+        });
+
+        flatP3.forEach((item, i) => {
+          revealQuestionFeedback("p3", i, state.p3[i], item.ans, `
+            <div class="tr-zh zh">${esc(item.opts[item.ans])}</div>
+          `);
+        });
+      }
+
+      /* Modal */
+      const modalBg = document.getElementById("modalBackdrop");
+      let modalCb = null;
+
+      function askModal(title, msg, btnTxt, cb) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalMessage").textContent = msg;
+        document.getElementById("modalConfirm").textContent = btnTxt;
+        modalCb = cb;
+        modalBg.classList.add("open");
+      }
+
+      function hideModal() {
+        modalBg.classList.remove("open");
+        modalCb = null;
+      }
+
+      document.getElementById("modalCancel").addEventListener("click", hideModal);
+      modalBg.addEventListener("click", (e) => { if (e.target === modalBg) hideModal(); });
+      document.getElementById("modalConfirm").addEventListener("click", () => {
+        const fn = modalCb;
+        hideModal();
+        if (fn) fn();
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        if (state.submitted) return;
+        if (!validName()) {
+          nameInput.classList.add("input-error");
+          nameError.classList.add("visible");
+          nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          nameInput.focus();
+          return;
+        }
+        askModal("Xác nhận nộp bài", "Sau khi nộp bài, đồng hồ tính giờ sẽ dừng và hệ thống sẽ chấm điểm ngay.", "Nộp bài", () => {
+          stopAudio();
+          stopTimer();
+          const res = grade();
+          state.submitted = true;
+          state.result = res;
+          save();
+          showResult(res);
+          if (SHEET_WEBHOOK_URL && SHEET_WEBHOOK_URL.trim()) {
+            try {
+              fetch(SHEET_WEBHOOK_URL.trim(), {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain" },
+                body: JSON.stringify({ name: state.name.trim(), cls: state.cls.trim(), total: res.total, parts: res.parts, duration: res.duration, code: res.code, time: res.time })
+              }).catch(() => {});
+            } catch (e) {}
+          }
+          document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        askModal("Xác nhận làm lại", "Toàn bộ đáp án, điểm và thời gian làm bài sẽ đặt lại từ đầu.", "Xóa & Làm lại", () => {
+          stopAudio();
+          stopTimer();
+          store.del(STORAGE_KEY);
+          state = defState();
+          nameInput.value = "";
+          classInput.value = "";
+          nameInput.disabled = false;
+          classInput.disabled = false;
+          nameInput.classList.remove("input-error");
+          nameError.classList.remove("visible");
+          document.getElementById("submitBtn").disabled = false;
+          document.getElementById("submitBtn").textContent = "Nộp bài & Chấm điểm";
+          document.getElementById("resultCard").classList.remove("visible");
+          document.getElementById("scoreP1").textContent = "4,0 đ";
+          document.getElementById("scoreP2").textContent = "3,0 đ";
+          document.getElementById("scoreP3").textContent = "3,0 đ";
+          init();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      function init() {
+        nameInput.value = state.name;
+        classInput.value = state.cls;
+        renderP1();
+        renderP2();
+        renderP3();
+        updateProgress();
+        if (state.submitted && state.result) {
+          showResult(state.result);
+        } else {
+          startTimer();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
