@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flashcard Từ vựng Bài 1–15 — Giáo trình Hán ngữ 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fdf8ef;
+      --bg-card: #ffffff;
+      --bg-card-back: #fffaf0;
+      --bg-subtle: #f6ede0;
+      --text-main: #231917;
+      --text-muted: #5c4d49;
+      --primary: #b3141b;
+      --primary-dark: #880d13;
+      --primary-soft: rgba(179, 20, 27, 0.08);
+      --gold: #d9a521;
+      --gold-text: #7c5800;
+      --border: #e4d5be;
+      --shadow: 0 8px 24px rgba(60, 30, 15, 0.1);
+      --ok-bg: #e8f5e9;
+      --ok-text: #1b5e20;
+      --ok-border: #81c784;
+      --warn-bg: #fff8e1;
+      --warn-text: #8d6e00;
+      --warn-border: #ffd54f;
+      --err-bg: #ffebee;
+      --err-text: #b71c1c;
+      --err-border: #e57373;
+      --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Noto Serif SC", Georgia, "Times New Roman", serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #151110;
+      --bg-card: #211b19;
+      --bg-card-back: #28201d;
+      --bg-subtle: #2c2320;
+      --text-main: #f5ede6;
+      --text-muted: #c2b2aa;
+      --primary: #df3b42;
+      --primary-dark: #b3141b;
+      --primary-soft: rgba(223, 59, 66, 0.16);
+      --gold: #e8b838;
+      --gold-text: #f3ca56;
+      --border: #3d302c;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+      --ok-bg: #142b1a;
+      --ok-text: #81c784;
+      --ok-border: #2e7d32;
+      --warn-bg: #332912;
+      --warn-text: #ffe082;
+      --warn-border: #ffb300;
+      --err-bg: #351618;
+      --err-text: #ef9a9a;
+      --err-border: #c62828;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: clip;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .zh {
+      font-family: var(--font-serif);
+      letter-spacing: 0.04em;
+    }
+
+    /* Header & CSS Lanterns */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #9c0f15 0%, #b3141b 55%, #8a0c12 100%);
+      color: #fff9ef;
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 22px max(16px, env(safe-area-inset-left));
+      border-bottom: 4px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .lanterns {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 88px;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4%;
+      z-index: 1;
+    }
+
+    .lantern-group { display: flex; gap: 14px; }
+    .lantern {
+      position: relative;
+      width: 32px; height: 42px;
+      margin-top: 12px;
+      background: radial-gradient(circle at 35% 35%, #ff5252, #b3141b 70%, #7a090e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(217, 165, 33, 0.35), inset 0 0 8px rgba(255, 215, 0, 0.35);
+      transform-origin: 50% -12px;
+      animation: sway 3.4s ease-in-out infinite;
+    }
+
+    .lantern:nth-child(2) {
+      width: 26px; height: 34px;
+      margin-top: 16px;
+      animation-duration: 2.9s;
+      animation-delay: -1.1s;
+    }
+
+    .lantern-group:last-child .lantern:nth-child(1) { animation-delay: -0.6s; }
+    .lantern-group:last-child .lantern:nth-child(2) { animation-delay: -1.9s; }
+
+    .lantern::before {
+      content: "";
+      position: absolute;
+      top: -13px; left: 50%;
+      width: 2px; height: 13px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern::after {
+      content: "";
+      position: absolute;
+      top: -4px; left: 50%;
+      width: 14px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      box-shadow: 0 44px 0 var(--gold);
+    }
+
+    .lantern:nth-child(2)::after { width: 12px; box-shadow: 0 36px 0 var(--gold); }
+    .lantern-tassel {
+      position: absolute;
+      bottom: -13px; left: 50%;
+      width: 2px; height: 11px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .lantern-tassel::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: -2px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4.5deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lantern { animation: none; }
+      .flashcard-inner { transition: none !important; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 32px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 165, 33, 0.22);
+      border: 1px solid var(--gold);
+      color: #ffe699;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 4px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 4.5vw, 1.95rem);
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #fbe9d0;
+    }
+
+    /* Sticky Top Bar */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    }
+
+    .sticky-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stats-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .theme-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      margin: 14px auto 0;
+      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Controls Panel */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(60, 30, 15, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .filter-row {
+        grid-template-columns: 1.4fr 1fr auto;
+      }
+    }
+
+    select, input[type="search"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+
+    select:focus, input[type="search"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .icon-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .icon-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Visibility Toggles Bar */
+    .toggle-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .toggle-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-pill .badge-state {
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .toggle-pill.is-on {
+      border-color: var(--gold);
+      background: var(--primary-soft);
+    }
+
+    .toggle-pill.is-on .badge-state {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      min-height: 40px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 3D Flashcard Stage */
+    .stage {
+      perspective: 1200px;
+      width: 100%;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 340px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    @media (min-width: 600px) {
+      .flashcard {
+        min-height: 370px;
+      }
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    @media (min-width: 600px) {
+      .flashcard-inner {
+        min-height: 370px;
+      }
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-back {
+      background: var(--bg-card-back);
+      border-color: var(--gold);
+      transform: rotateY(180deg);
+    }
+
+    .face-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lesson-pill {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.known {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .speak-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speak-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Front Center */
+    .front-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 0;
+      gap: 10px;
+    }
+
+    .hanzi-main {
+      font-size: clamp(2.8rem, 11vw, 4.4rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .front-pinyin {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .front-meaning {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      max-width: 90%;
+    }
+
+    .hidden-slot {
+      display: none !important;
+    }
+
+    .face-bottom {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    /* Back Content */
+    .back-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .back-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .back-hanzi {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .back-pinyin {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hanviet-box {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .back-meaning {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      padding: 4px 8px;
+    }
+
+    .example-box {
+      background: var(--bg-page);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    .example-zh {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .example-py {
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin: 2px 0;
+    }
+
+    .example-vi {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Card Navigation & Mark Controls */
+    .card-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .counter-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .btn-mark-known {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1.5px solid var(--ok-border);
+    }
+
+    .btn-mark-review {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid var(--warn-border);
+    }
+
+    /* Vocabulary Table List View */
+    .list-view {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-view.active {
+      display: flex;
+    }
+
+    .vocab-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vocab-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vocab-top-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vocab-zh {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .vocab-py {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .vocab-hv {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-text);
+      background: var(--bg-subtle);
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+
+    .vocab-vi {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* Mini Quiz View */
+    .quiz-view {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-view.active {
+      display: flex;
+    }
+
+    .quiz-prompt {
+      text-align: center;
+      padding: 14px;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      border: 1px dashed var(--gold);
+    }
+
+    .quiz-word {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .quiz-sub {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .quiz-options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .quiz-opt {
+      min-height: 48px;
+      padding: 10px 14px;
+      text-align: left;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="lanterns" aria-hidden="true">
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+      <div class="lantern-group">
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+        <div class="lantern"><span class="lantern-tassel"></span></div>
+      </div>
+    </div>
+    <div class="hero-inner">
+      <span class="hero-badge">GIÁO TRÌNH HÁN NGỮ 1 • BÀI 1–15</span>
+      <h1>Flashcard Từ Vựng Toàn Tập</h1>
+      <p>Mặt trước tùy chỉnh Ẩn/Hiện Pinyin &amp; Nghĩa • Mặt sau đầy đủ Pinyin, Hán Việt &amp; Nghĩa</p>
+    </div>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="stats-wrap">
+        <div class="stats-text">
+          <span id="knownCountText">Đã thuộc: 0/0 từ</span>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Chuyển chế độ sáng tối">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Tối</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Bộ lọc & Nút Ẩn/Hiện -->
+    <section class="panel" aria-label="Bảng điều khiển Flashcard">
+      <div class="filter-row">
+        <select id="lessonFilter" aria-label="Chọn bài học">
+          <option value="all">Tất cả (Bài 1 – Bài 15)</option>
+        </select>
+        <select id="statusFilter" aria-label="Lọc theo trạng thái">
+          <option value="all">Tất cả thẻ</option>
+          <option value="unlearned">Chưa thuộc / Cần ôn</option>
+          <option value="known">Đã thuộc</option>
+        </select>
+        <button type="button" class="icon-btn" id="shuffleBtn">🔀 Xáo trộn</button>
+      </div>
+
+      <div class="toggle-bar">
+        <button type="button" class="toggle-pill" id="togglePinyinBtn">
+          <span>Pinyin mặt trước</span>
+          <span class="badge-state" id="pinyinBadge">Đang ẩn</span>
+        </button>
+        <button type="button" class="toggle-pill" id="toggleMeaningBtn">
+          <span>Nghĩa Việt mặt trước</span>
+          <span class="badge-state" id="meaningBadge">Đang ẩn</span>
+        </button>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="card">🗂️ Thẻ lật</button>
+        <button type="button" class="mode-tab" data-mode="quiz">🎯 Trắc nghiệm</button>
+        <button type="button" class="mode-tab" data-mode="list">📋 Danh sách từ</button>
+      </div>
+    </section>
+
+    <!-- CHẾ ĐỘ 1: THẺ LẬT FLASHCARD -->
+    <section id="flashcardView">
+      <div class="stage" id="cardStage">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Chạm để lật thẻ">
+          <div class="flashcard-inner">
+            <!-- MẶT TRƯỚC -->
+            <div class="card-face card-front">
+              <div class="face-top">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span class="lesson-pill" id="frontLesson">Bài 1</span>
+                  <span class="status-pill" id="frontStatus">Chưa thuộc</span>
+                </div>
+                <button type="button" class="speak-btn" id="frontSpeakBtn" aria-label="Nghe phát âm">🔊 Nghe</button>
+              </div>
+
+              <div class="front-center">
+                <div class="hanzi-main zh" id="frontHanzi">你好</div>
+                <div class="front-pinyin hidden-slot" id="frontPinyin">nǐ hǎo</div>
+                <div class="front-meaning hidden-slot" id="frontMeaning">xin chào</div>
+              </div>
+
+              <div class="face-bottom">
+                Chạm vào thẻ để xem đầy đủ Pinyin, Hán Việt &amp; Nghĩa • Vuốt trái/phải để chuyển thẻ
+              </div>
+            </div>
+
+            <!-- MẶT SAU (LUÔN HIỆN ĐẦY ĐỦ PINYIN + HÁN VIỆT + NGHĨA) -->
+            <div class="card-face card-back">
+              <div class="face-top">
+                <span class="lesson-pill" id="backLesson">Bài 1</span>
+                <button type="button" class="speak-btn" id="backSpeakBtn" aria-label="Nghe phát âm">🔊 Nghe</button>
+              </div>
+
+              <div class="back-body">
+                <div class="back-header-row">
+                  <span class="back-hanzi zh" id="backHanzi">你好</span>
+                  <span class="back-pinyin" id="backPinyin">nǐ hǎo</span>
+                </div>
+                <div class="hanviet-box">
+                  <span>Hán Việt:</span>
+                  <span id="backHanViet">nhĩ hảo</span>
+                </div>
+                <div class="back-meaning" id="backMeaning">xin chào</div>
+                <div class="example-box">
+                  <div class="example-zh zh" id="backExZh">你好！</div>
+                  <div class="example-py" id="backExPy">Nǐ hǎo!</div>
+                  <div class="example-vi" id="backExVi">Xin chào!</div>
+                </div>
+              </div>
+
+              <div class="face-bottom">
+                Chạm lại để quay về mặt trước
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="emptyCardState" class="empty-state" style="display:none;">
+        Không có thẻ nào khớp bộ lọc hiện tại. Hãy chọn bài học khác hoặc chuyển trạng thái sang <strong>Tất cả thẻ</strong>.
+      </div>
+
+      <div class="card-controls" id="markControls" style="margin-top:12px;">
+        <button type="button" class="icon-btn btn-mark-review" id="markReviewBtn">🔄 Cần ôn lại</button>
+        <button type="button" class="icon-btn btn-mark-known" id="markKnownBtn">✓ Đã thuộc</button>
+      </div>
+
+      <div class="nav-row" id="navControls" style="margin-top:8px;">
+        <button type="button" class="icon-btn" id="prevBtn">← Thẻ trước</button>
+        <div class="counter-badge" id="cardCounter">1 / 215</div>
+        <button type="button" class="icon-btn" id="nextBtn">Thẻ sau →</button>
+      </div>
+    </section>
+
+    <!-- CHẾ ĐỘ 2: TRẮC NGHIỆM NHANH TỪ BỘ THẺ -->
+    <section class="quiz-view" id="quizView">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="color:var(--primary);" id="quizScoreLabel">Điểm luyện tập: 0/0 câu đúng</strong>
+        <button type="button" class="icon-btn" id="nextQuizBtn">Câu tiếp theo →</button>
+      </div>
+      <div class="quiz-prompt">
+        <div style="font-size:0.82rem;color:var(--text-muted);" id="quizLessonTag">Bài 1</div>
+        <div class="quiz-word zh" id="quizWord">你好</div>
+        <div class="quiz-sub" id="quizPinyin">nǐ hǎo</div>
+        <button type="button" class="speak-btn" id="quizSpeakBtn" style="margin-top:6px;">🔊 Nghe phát âm</button>
+      </div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div id="quizFeedback" style="font-size:0.92rem;font-weight:600;text-align:center;"></div>
+    </section>
+
+    <!-- CHẾ ĐỘ 3: DANH SÁCH TRA CỨU NHANH -->
+    <section class="list-view" id="listView"></section>
+  </main>
+
+  <script>
+    const RAW_VOCAB = [[1, "你", "nǐ", "nhĩ", "bạn, anh, chị (ngôi thứ 2 số ít)", "你好！", "Nǐ hǎo!", "Xin chào!"], [1, "好", "hǎo", "hảo", "tốt, khỏe, đẹp", "我很好。", "Wǒ hěn hǎo.", "Tôi rất khỏe."], [1, "您好", "nín hǎo", "nâm hảo", "chào ngài, chào ông/bà (kính trọng)", "老师，您好！", "Lǎoshī, nín hǎo!", "Em chào thầy/cô ạ!"], [1, "你们", "nǐmen", "nhĩ môn", "các bạn, các anh, các chị", "你们好！", "Nǐmen hǎo!", "Chào các bạn!"], [1, "对不起", "duìbuqǐ", "đối bất khởi", "xin lỗi", "对不起，我来晚了。", "Duìbuqǐ, wǒ lái wǎn le.", "Xin lỗi, tôi đến muộn rồi."], [1, "没关系", "méi guānxi", "một quan hệ", "không sao, không có gì", "没关系，请进。", "Méi guānxi, qǐng jìn.", "Không sao đâu, mời vào."], [2, "忙", "máng", "mang", "bận, bận rộn", "你工作忙吗？", "Nǐ gōngzuò máng ma?", "Công việc của bạn có bận không?"], [2, "吗", "ma", "ma", "không (trợ từ nghi vấn đặt cuối câu)", "你忙吗？", "Nǐ máng ma?", "Bạn có bận không?"], [2, "很", "hěn", "ngận", "rất", "我很忙。", "Wǒ hěn máng.", "Tôi rất bận."], [2, "汉语", "Hànyǔ", "Hán ngữ", "tiếng Hán, tiếng Trung Quốc", "我学习汉语。", "Wǒ xuéxí Hànyǔ.", "Tôi học tiếng Hán."], [2, "难", "nán", "nan", "khó", "汉字很难。", "Hànzì hěn nán.", "Chữ Hán rất khó."], [2, "太", "tài", "thái", "quá, lắm", "汉语不太难。", "Hànyǔ bú tài nán.", "Tiếng Hán không khó lắm."], [2, "爸爸", "bàba", "ba ba", "bố, cha", "我爸爸很忙。", "Wǒ bàba hěn máng.", "Bố tôi rất bận."], [2, "妈妈", "māma", "ma ma", "mẹ, má", "妈妈身体很好。", "Māma shēntǐ hěn hǎo.", "Sức khỏe của mẹ rất tốt."], [2, "他", "tā", "tha", "anh ấy, ông ấy (nam)", "他是我哥哥。", "Tā shì wǒ gēge.", "Anh ấy là anh trai tôi."], [2, "她", "tā", "tha", "cô ấy, bà ấy (nữ)", "她是我妹妹。", "Tā shì wǒ mèimei.", "Cô ấy là em gái tôi."], [2, "男", "nán", "nam", "nam, con trai, đàn ông", "他是男同学。", "Tā shì nán tóngxué.", "Cậu ấy là bạn học nam."], [2, "哥哥", "gēge", "ca ca", "anh trai", "哥哥在银行工作。", "Gēge zài yínháng gōngzuò.", "Anh trai làm việc ở ngân hàng."], [2, "弟弟", "dìdi", "đệ đệ", "em trai", "我有一个弟弟。", "Wǒ yǒu yí ge dìdi.", "Tôi có một người em trai."], [2, "妹妹", "mèimei", "muội muội", "em gái", "妹妹学习英语。", "Mèimei xuéxí Yīngyǔ.", "Em gái học tiếng Anh."], [3, "学", "xué", "học", "học", "你学什么？", "Nǐ xué shénme?", "Bạn học gì?"], [3, "英语", "Yīngyǔ", "Anh ngữ", "tiếng Anh", "他学英语。", "Tā xué Yīngyǔ.", "Anh ấy học tiếng Anh."], [3, "阿拉伯语", "Ālābóyǔ", "A Lạp Bá ngữ", "tiếng Ả Rập", "她学阿拉伯语。", "Tā xué Ālābóyǔ.", "Cô ấy học tiếng Ả Rập."], [3, "德语", "Déyǔ", "Đức ngữ", "tiếng Đức", "德语不太容易。", "Déyǔ bú tài róngyì.", "Tiếng Đức không dễ lắm."], [3, "俄语", "Éyǔ", "Nga ngữ", "tiếng Nga", "我哥哥学俄语。", "Wǒ gēge xué Éyǔ.", "Anh trai tôi học tiếng Nga."], [3, "法语", "Fǎyǔ", "Pháp ngữ", "tiếng Pháp", "法语很好听。", "Fǎyǔ hěn hǎotīng.", "Tiếng Pháp nghe rất hay."], [3, "韩国语", "Hánguóyǔ", "Hàn Quốc ngữ", "tiếng Hàn Quốc", "她喜欢韩国语。", "Tā xǐhuan Hánguóyǔ.", "Cô ấy thích tiếng Hàn."], [3, "日语", "Rìyǔ", "Nhật ngữ", "tiếng Nhật", "山田学日语。", "Shāntián xué Rìyǔ.", "Yamada học tiếng Nhật."], [3, "西班牙语", "Xībānyáyǔ", "Tây Ban Nha ngữ", "tiếng Tây Ban Nha", "他会说西班牙语。", "Tā huì shuō Xībānyáyǔ.", "Anh ấy biết nói tiếng Tây Ban Nha."], [3, "对", "duì", "đối", "đúng", "对，我学汉语。", "Duì, wǒ xué Hànyǔ.", "Đúng vậy, tôi học tiếng Hán."], [3, "明天", "míngtiān", "minh thiên", "ngày mai", "明天我去学校。", "Míngtiān wǒ qù xuéxiào.", "Ngày mai tôi đi học."], [3, "见", "jiàn", "kiến", "gặp, thấy", "明天见！", "Míngtiān jiàn!", "Ngày mai gặp lại!"], [3, "去", "qù", "khứ", "đi", "你去哪儿？", "Nǐ qù nǎr?", "Bạn đi đâu vậy?"], [3, "邮局", "yóujú", "bưu cục", "bưu điện", "我去邮局寄信。", "Wǒ qù yóujú jì xìn.", "Tôi đi bưu điện gửi thư."], [3, "寄", "jì", "ký", "gửi", "我给爸爸寄信。", "Wǒ gěi bàba jì xìn.", "Tôi gửi thư cho bố."], [3, "信", "xìn", "tín", "thư, tín", "这是我的信。", "Zhè shì wǒ de xìn.", "Đây là thư của tôi."], [3, "银行", "yínháng", "ngân hàng", "ngân hàng", "明天我去银行。", "Míngtiān wǒ qù yínháng.", "Ngày mai tôi đi ngân hàng."], [3, "取", "qǔ", "thủ", "rút, lấy", "我去银行取钱。", "Wǒ qù yínháng qǔ qián.", "Tôi đi ngân hàng rút tiền."], [3, "钱", "qián", "tiền", "tiền", "你有多少钱？", "Nǐ yǒu duōshao qián?", "Bạn có bao nhiêu tiền?"], [3, "北京", "Běijīng", "Bắc Kinh", "Bắc Kinh", "我在北京学习。", "Wǒ zài Běijīng xuéxí.", "Tôi học tập ở Bắc Kinh."], [4, "今天", "jīntiān", "kim thiên", "hôm nay", "今天星期几？", "Jīntiān xīngqī jǐ?", "Hôm nay là thứ mấy?"], [4, "昨天", "zuótiān", "tạc thiên", "hôm qua", "昨天星期日。", "Zuótiān xīngqīrì.", "Hôm qua là Chủ nhật."], [4, "星期", "xīngqī", "tinh kỳ", "tuần, thứ", "今天星期一。", "Jīntiān xīngqīyī.", "Hôm nay là thứ Hai."], [4, "星期一", "xīngqīyī", "tinh kỳ nhất", "thứ Hai", "星期一我有汉语课。", "Xīngqīyī wǒ yǒu Hànyǔ kè.", "Thứ Hai tôi có tiết tiếng Hán."], [4, "星期二", "xīngqī'èr", "tinh kỳ nhị", "thứ Ba", "星期二我去图书馆。", "Xīngqī'èr wǒ qù túshūguǎn.", "Thứ Ba tôi đi thư viện."], [4, "星期三", "xīngqīsān", "tinh kỳ tam", "thứ Tư", "今天是星期三。", "Jīntiān shì xīngqīsān.", "Hôm nay là thứ Tư."], [4, "星期四", "xīngqīsì", "tinh kỳ tứ", "thứ Năm", "明天星期四。", "Míngtiān xīngqīsì.", "Ngày mai là thứ Năm."], [4, "星期五", "xīngqīwǔ", "tinh kỳ ngũ", "thứ Sáu", "星期五下午我不忙。", "Xīngqīwǔ xiàwǔ wǒ bù máng.", "Chiều thứ Sáu tôi không bận."], [4, "星期六", "xīngqīliù", "tinh kỳ lục", "thứ Bảy", "星期六我去买水果。", "Xīngqīliù wǒ qù mǎi shuǐguǒ.", "Thứ Bảy tôi đi mua hoa quả."], [4, "星期天", "xīngqītiān", "tinh kỳ thiên", "Chủ nhật (còn gọi 星期日)", "星期天我在宿舍休息。", "Xīngqītiān wǒ zài sùshè xiūxi.", "Chủ nhật tôi nghỉ ngơi ở ký túc xá."], [4, "几", "jǐ", "kỷ", "mấy (hỏi số lượng dưới 10)", "你家有几口人？", "Nǐ jiā yǒu jǐ kǒu rén?", "Nhà bạn có mấy người?"], [4, "哪儿", "nǎr", "ná nhi", "đâu, ở đâu", "你去哪儿？", "Nǐ qù nǎr?", "Bạn đi đâu thế?"], [4, "那儿", "nàr", "na nhi", "ở đó, chỗ kia", "我去那儿看书。", "Wǒ qù nàr kàn shū.", "Tôi đến chỗ kia đọc sách."], [4, "我", "wǒ", "ngã", "tôi, ta, mình", "我是越南人。", "Wǒ shì Yuènán rén.", "Tôi là người Việt Nam."], [4, "回", "huí", "hồi", "về, quay về", "我回学校。", "Wǒ huí xuéxiào.", "Tôi quay về trường học."], [4, "学校", "xuéxiào", "học hiệu", "trường học", "我们的学校很大。", "Wǒmen de xuéxiào hěn dà.", "Trường học của chúng tôi rất lớn."], [4, "再见", "zàijiàn", "tái kiến", "tạm biệt", "老师，再见！", "Lǎoshī, zàijiàn!", "Em chào thầy/cô ạ!"], [4, "天安门", "Tiān'ānmén", "Thiên An Môn", "Thiên An Môn", "我去天安门。", "Wǒ qù Tiān'ānmén.", "Tôi đi Thiên An Môn."], [5, "这", "zhè", "giá", "đây, này", "这是王老师。", "Zhè shì Wáng lǎoshī.", "Đây là thầy giáo Vương."], [5, "是", "shì", "thị", "là", "我是留学生。", "Wǒ shì liúxuéshēng.", "Tôi là lưu học sinh."], [5, "老师", "lǎoshī", "lão sư", "thầy giáo, cô giáo", "老师好！", "Lǎoshī hǎo!", "Em chào thầy/cô!"], [5, "请", "qǐng", "thỉnh", "mời, xin", "请进！请坐！", "Qǐng jìn! Qǐng zuò!", "Mời vào! Mời ngồi!"], [5, "进", "jìn", "tiến", "vào", "请进吧。", "Qǐng jìn ba.", "Mời vào đi."], [5, "坐", "zuò", "tọa", "ngồi", "请坐，请喝茶。", "Qǐng zuò, qǐng hē chá.", "Mời ngồi, mời uống trà."], [5, "喝", "hē", "hát", "uống", "你喝什么？", "Nǐ hē shénme?", "Bạn uống gì?"], [5, "茶", "chá", "trà", "trà, chè", "我喜欢喝中国茶。", "Wǒ xǐhuan hē Zhōngguó chá.", "Tôi thích uống trà Trung Quốc."], [5, "谢谢", "xièxie", "tạ tạ", "cảm ơn", "谢谢你！", "Xièxie nǐ!", "Cảm ơn bạn!"], [5, "不客气", "bú kèqi", "bất khách khí", "đừng khách sáo, không có gì", "不客气，请喝茶。", "Bú kèqi, qǐng hē chá.", "Đừng khách sáo, mời uống trà."], [5, "客气", "kèqi", "khách khí", "khách sáo, lịch sự", "你太客气了。", "Nǐ tài kèqi le.", "Bạn khách sáo quá rồi."], [5, "工作", "gōngzuò", "công tác", "làm việc, công việc", "你在哪儿工作？", "Nǐ zài nǎr gōngzuò?", "Bạn làm việc ở đâu?"], [5, "身体", "shēntǐ", "thân thể", "sức khỏe, cơ thể", "您身体好吗？", "Nín shēntǐ hǎo ma?", "Sức khỏe của ngài có tốt không?"], [6, "请问", "qǐngwèn", "thỉnh vấn", "xin hỏi", "请问，您贵姓？", "Qǐngwèn, nín guìxìng?", "Xin hỏi, quý danh của ngài là gì?"], [6, "贵姓", "guìxìng", "quý tính", "quý danh, họ (cách hỏi lịch sự)", "请问您贵姓？", "Qǐngwèn nín guìxìng?", "Xin hỏi ngài họ gì ạ?"], [6, "姓", "xìng", "tính", "họ (mang họ...)", "我姓林。", "Wǒ xìng Lín.", "Tôi họ Lâm."], [6, "叫", "jiào", "khiếu", "tên là, gọi là", "你叫什么名字？", "Nǐ jiào shénme míngzi?", "Bạn tên là gì?"], [6, "名字", "míngzi", "danh tự", "tên", "我的名字叫大卫。", "Wǒ de míngzi jiào Dàwèi.", "Tên của tôi là David."], [6, "哪", "nǎ", "ná", "nào", "你是哪国人？", "Nǐ shì nǎ guó rén?", "Bạn là người nước nào?"], [6, "国", "guó", "quốc", "nước, quốc gia", "中国是一个大国。", "Zhōngguó shì yí ge dà guó.", "Trung Quốc là một nước lớn."], [6, "中国", "Zhōngguó", "Trung Quốc", "Trung Quốc", "我去中国留学。", "Wǒ qù Zhōngguó liúxué.", "Tôi đi Trung Quốc du học."], [6, "德国", "Déguó", "Đức Quốc", "nước Đức", "他是德国留学生。", "Tā shì Déguó liúxuéshēng.", "Anh ấy là lưu học sinh Đức."], [6, "俄国", "Éguó", "Nga Quốc", "nước Nga", "她去俄国工作。", "Tā qù Éguó gōngzuò.", "Cô ấy sang Nga làm việc."], [6, "法国", "Fǎguó", "Pháp Quốc", "nước Pháp", "大卫是法国人。", "Dàwèi shì Fǎguó rén.", "David là người Pháp."], [6, "韩国", "Hánguó", "Hàn Quốc", "Hàn Quốc", "李昌浩是韩国人。", "Lǐ Chānghào shì Hánguó rén.", "Lee Chang-ho là người Hàn Quốc."], [6, "美国", "Měiguó", "Mỹ Quốc", "nước Mỹ", "麦克是美国人。", "Màikè shì Měiguó rén.", "Mike là người Mỹ."], [6, "日本", "Rìběn", "Nhật Bản", "Nhật Bản", "山本是日本人。", "Shāntián shì Rìběn rén.", "Yamada là người Nhật Bản."], [6, "英国", "Yīngguó", "Anh Quốc", "nước Anh", "玛丽是英国人。", "Mǎlì shì Yīngguó rén.", "Mary là người Anh."], [6, "人", "rén", "nhân", "người", "我是越南人。", "Wǒ shì Yuènán rén.", "Tôi là người Việt Nam."], [6, "学习", "xuéxí", "học tập", "học tập", "我学习汉语。", "Wǒ xuéxí Hànyǔ.", "Tôi học tập tiếng Hán."], [6, "汉字", "Hànzì", "Hán tự", "chữ Hán", "我会写汉字。", "Wǒ huì xiě Hànzì.", "Tôi biết viết chữ Hán."], [6, "发音", "fāyīn", "phát âm", "phát âm", "汉语的发音不太难。", "Hànyǔ de fāyīn bú tài nán.", "Phát âm của tiếng Hán không khó lắm."], [6, "什么", "shénme", "thập ma", "cái gì, gì", "这是什么书？", "Zhè shì shénme shū?", "Đây là sách gì?"], [6, "书", "shū", "thư", "sách", "这是中文书。", "Zhè shì Zhōngwén shū.", "Đây là sách tiếng Trung."], [6, "谁", "shéi", "thùy", "ai", "他是谁？", "Tā shì shéi?", "Anh ấy là ai?"], [6, "的", "de", "đích", "của (trợ từ kết cấu)", "这是我的书。", "Zhè shì wǒ de shū.", "Đây là sách của tôi."], [6, "那", "nà", "na", "đó, kia", "那是什么杂志？", "Nà shì shénme zázhì?", "Đó là tạp chí gì?"], [6, "杂志", "zázhì", "tạp chí", "tạp chí", "这是英文杂志。", "Zhè shì Yīngwén zázhì.", "Đây là tạp chí tiếng Anh."], [6, "中文", "Zhōngwén", "Trung văn", "tiếng Trung, văn tự Trung Quốc", "我喜欢看中文书。", "Wǒ xǐhuan kàn Zhōngwén shū.", "Tôi thích đọc sách tiếng Trung."], [6, "英文", "Yīngwén", "Anh văn", "tiếng Anh (văn viết)", "那是英文杂志。", "Nà shì Yīngwén zázhì.", "Kia là tạp chí tiếng Anh."], [6, "朋友", "péngyou", "bằng hữu", "bạn bè, bạn", "他是我的中国朋友。", "Tā shì wǒ de Zhōngguó péngyou.", "Anh ấy là bạn người Trung Quốc của tôi."], [7, "中午", "zhōngwǔ", "trung ngọ", "buổi trưa", "中午你去哪儿吃饭？", "Zhōngwǔ nǐ qù nǎr chī fàn?", "Buổi trưa bạn đi đâu ăn cơm?"], [7, "吃", "chī", "ngật", "ăn", "你吃什么？", "Nǐ chī shénme?", "Bạn ăn gì?"], [7, "饭", "fàn", "phạn", "cơm, bữa ăn", "我去食堂吃饭。", "Wǒ qù shítáng chī fàn.", "Tôi đi nhà ăn ăn cơm."], [7, "食堂", "shítáng", "thực đường", "nhà ăn, căng-tin", "学校食堂很大。", "Xuéxiào shítáng hěn dà.", "Nhà ăn của trường rất rộng."], [7, "馒头", "mántou", "màn đầu", "bánh màn thầu", "我吃两个馒头。", "Wǒ chī liǎng ge mántou.", "Tôi ăn hai cái bánh màn thầu."], [7, "米饭", "mǐfàn", "mễ phạn", "cơm (gạo nấu chín)", "我不吃馒头，我吃米饭。", "Wǒ bù chī mántou, wǒ chī mǐfàn.", "Tôi không ăn màn thầu, tôi ăn cơm."], [7, "要", "yào", "yếu", "muốn, cần, gọi (món)", "你要什么？", "Nǐ yào shénme?", "Bạn muốn gọi món gì?"], [7, "个", "gè", "cá", "cái, chiếc, người (lượng từ phổ biến)", "我要五个包子。", "Wǒ yào wǔ ge bāozi.", "Tôi muốn năm cái bánh bao."], [7, "碗", "wǎn", "oản", "bát, chén", "我要一碗鸡蛋汤。", "Wǒ yào yì wǎn jīdàn tāng.", "Tôi muốn một bát canh trứng gà."], [7, "鸡蛋", "jīdàn", "kê đản", "trứng gà", "鸡蛋汤很好喝。", "Jīdàn tāng hěn hǎohē.", "Canh trứng gà rất ngon."], [7, "汤", "tāng", "thang", "canh, súp", "你喝什么汤？", "Nǐ hē shénme tāng?", "Bạn uống canh gì?"], [7, "啤酒", "píjiǔ", "tì tửu", "bia", "我不喝啤酒，我喝茶。", "Wǒ bù hē píjiǔ, wǒ hē chá.", "Tôi không uống bia, tôi uống trà."], [7, "这些", "zhèxiē", "giá ta", "những cái này", "这些是什么？", "Zhèxiē shì shénme?", "Những thứ này là gì?"], [7, "些", "xiē", "ta", "một ít, vài, những", "我要买一些水果。", "Wǒ yào mǎi yìxiē shuǐguǒ.", "Tôi muốn mua một ít hoa quả."], [7, "那些", "nàxiē", "na ta", "những cái kia", "那些是饺子。", "Nàxiē shì jiǎozi.", "Những cái kia là bánh sủi cảo."], [7, "饺子", "jiǎozi", "giáo tử", "bánh sủi cảo", "中国人喜欢吃饺子。", "Zhōngguórén xǐhuan chī jiǎozi.", "Người Trung Quốc thích ăn sủi cảo."], [7, "包子", "bāozi", "bao tử", "bánh bao", "早饭我吃两个包子。", "Zǎofàn wǒ chī liǎng ge bāozi.", "Bữa sáng tôi ăn hai cái bánh bao."], [7, "面条儿", "miàntiáor", "miến điều nhi", "mì sợi", "他喜欢吃面条儿。", "Tā xǐhuan chī miàntiáor.", "Anh ấy thích ăn mì sợi."], [8, "买", "mǎi", "mãi", "mua", "下午我去买水果。", "Xiàwǔ wǒ qù mǎi shuǐguǒ.", "Buổi chiều tôi đi mua hoa quả."], [8, "水果", "shuǐguǒ", "thủy quả", "hoa quả, trái cây", "我每天都吃水果。", "Wǒ měitiān dōu chī shuǐguǒ.", "Ngày nào tôi cũng ăn hoa quả."], [8, "苹果", "píngguǒ", "bình quả", "quả táo", "苹果一斤多少钱？", "Píngguǒ yì jīn duōshao qián?", "Táo một cân bao nhiêu tiền?"], [8, "斤", "jīn", "cân", "cân Trung Quốc (= 0,5 kg)", "我要买两斤苹果。", "Wǒ yào mǎi liǎng jīn píngguǒ.", "Tôi muốn mua hai cân táo."], [8, "公斤", "gōngjīn", "công cân", "ki-lô-gam (kg)", "一公斤是两斤。", "Yì gōngjīn shì liǎng jīn.", "Một ki-lô-gam là hai cân Trung Quốc."], [8, "贵", "guì", "quý", "đắt", "苹果太贵了！", "Píngguǒ tài guì le!", "Táo đắt quá!"], [8, "了", "le", "liễu", "rồi (trợ từ ngữ khí/động thái)", "太贵了，便宜一点儿吧。", "Tài guì le, piányi yìdiǎnr ba.", "Đắt quá rồi, rẻ một chút đi."], [8, "吧", "ba", "ba", "nhé, đi, nhỉ (trợ từ ngữ khí)", "我们走吧。", "Wǒmen zǒu ba.", "Chúng ta đi thôi."], [8, "多少", "duōshao", "đa thiểu", "bao nhiêu", "一共多少钱？", "Yígòng duōshao qián?", "Tổng cộng bao nhiêu tiền?"], [8, "块", "kuài", "khối", "đồng, tệ (đơn vị tiền khẩu ngữ)", "苹果三块五一斤。", "Píngguǒ sān kuài wǔ yì jīn.", "Táo ba tệ rưỡi một cân."], [8, "角", "jiǎo", "giác", "hào (1/10 tệ - văn viết)", "一角就是一毛。", "Yì jiǎo jiùshì yì máo.", "Một giác chính là một hào."], [8, "毛", "máo", "mao", "hào (1/10 tệ - khẩu ngữ)", "三块五毛。", "Sān kuài wǔ máo.", "Ba đồng năm hào."], [8, "分", "fēn", "phân", "xu (1/100 tệ)", "一毛是十分。", "Yì máo shì shí fēn.", "Một hào là mười xu."], [8, "还", "hái", "hoàn", "còn, vẫn", "你还要别的吗？", "Nǐ hái yào biéde ma?", "Bạn còn muốn mua gì khác không?"], [8, "别的", "biéde", "biệt đích", "cái khác, thứ khác", "不要别的了。", "Bú yào biéde le.", "Không cần thứ khác nữa đâu."], [8, "橘子", "júzi", "quất tử", "quả quýt", "橘子一斤两块五。", "Júzi yì jīn liǎng kuài wǔ.", "Quýt một cân hai tệ rưỡi."], [8, "怎么", "zěnme", "chẩm ma", "như thế nào, ra sao", "橘子怎么卖？", "Júzi zěnme mài?", "Quýt bán thế nào vậy?"], [8, "卖", "mài", "mại", "bán", "这个商店卖水果。", "Zhège shāngdiàn mài shuǐguǒ.", "Cửa hàng này bán hoa quả."], [8, "两", "liǎng", "lưỡng", "hai (dùng trước lượng từ)", "我买两斤橘子。", "Wǒ mǎi liǎng jīn júzi.", "Tôi mua hai cân quýt."], [8, "一共", "yígòng", "nhất cộng", "tổng cộng", "一共十块钱。", "Yígòng shí kuài qián.", "Tổng cộng mười đồng."], [8, "给", "gěi", "cấp", "cho, đưa cho", "给你钱。", "Gěi nǐ qián.", "Gửi tiền cho bạn."], [8, "找", "zhǎo", "trảo", "thối lại (tiền thừa), tìm", "找您两块钱。", "Zhǎo nín liǎng kuài qián.", "Gửi lại ngài hai đồng tiền thừa."], [9, "下午", "xiàwǔ", "hạ ngọ", "buổi chiều", "下午我去图书馆。", "Xiàwǔ wǒ qù túshūguǎn.", "Buổi chiều tôi đi thư viện."], [9, "上午", "shàngwǔ", "thượng ngọ", "buổi sáng", "上午我有汉语课。", "Shàngwǔ wǒ yǒu Hànyǔ kè.", "Buổi sáng tôi có tiết tiếng Hán."], [9, "图书馆", "túshūguǎn", "đồ thư quán", "thư viện", "我在图书馆看书。", "Wǒ zài túshūguǎn kàn shū.", "Tôi đọc sách ở thư viện."], [9, "换", "huàn", "hoán", "đổi, thay", "我想换人民币。", "Wǒ xiǎng huàn Rénmínbì.", "Tôi muốn đổi Nhân dân tệ."], [9, "小姐", "xiǎojiě", "tiểu thư", "cô, tiểu thư", "小姐，我换钱。", "Xiǎojiě, wǒ huàn qián.", "Cô ơi, tôi muốn đổi tiền."], [9, "营业员", "yíngyèyuán", "doanh nghiệp viên", "nhân viên giao dịch / bán hàng", "营业员请他等一会儿。", "Yíngyèyuán qǐng tā děng yíhuìr.", "Nhân viên giao dịch mời anh ấy đợi một lát."], [9, "人民币", "Rénmínbì", "Nhân dân tệ", "đồng Nhân dân tệ", "美元换人民币。", "Měiyuán huàn Rénmínbì.", "Đổi đô la Mỹ sang Nhân dân tệ."], [9, "人民", "rénmín", "nhân dân", "nhân dân", "中国人民很热情。", "Zhōngguó rénmín hěn rèqíng.", "Nhân dân Trung Quốc rất nhiệt tình."], [9, "百", "bǎi", "bách", "trăm (100)", "五百美元。", "Wǔbǎi Měiyuán.", "Năm trăm đô la Mỹ."], [9, "千", "qiān", "thiên", "nghìn (1.000)", "三千块钱。", "Sānqiān kuài qián.", "Ba nghìn đồng."], [9, "万", "wàn", "vạn", "vạn (10.000)", "一万块钱。", "Yíwàn kuài qián.", "Một vạn đồng (mười nghìn)."], [9, "美元", "Měiyuán", "Mỹ nguyên", "đô la Mỹ (USD)", "我用美元换人民币。", "Wǒ yòng Měiyuán huàn Rénmínbì.", "Tôi dùng đô la Mỹ đổi Nhân dân tệ."], [9, "港币", "Gǎngbì", "Cảng tệ", "đô la Hồng Kông (HKD)", "他换两千港币。", "Tā huàn liǎngqiān Gǎngbì.", "Anh ấy đổi hai nghìn đô la Hồng Kông."], [9, "日元", "Rìyuán", "Nhật nguyên", "đồng Yên Nhật (JPY)", "一万日元换多少人民币？", "Yíwàn Rìyuán huàn duōshao Rénmínbì?", "Một vạn yên Nhật đổi được bao nhiêu Nhân dân tệ?"], [9, "欧元", "Ōuyuán", "Âu nguyên", "đồng Euro (EUR)", "她有五百欧元。", "Tā yǒu wǔbǎi Ōuyuán.", "Cô ấy có năm trăm Euro."], [9, "等", "děng", "đẳng", "đợi, chờ", "请等一会儿。", "Qǐng děng yíhuìr.", "Xin vui lòng đợi một lát."], [9, "一会儿", "yíhuìr", "nhất hội nhi", "một lát, một chút", "等一会儿我们一起去。", "Děng yíhuìr wǒmen yìqǐ qù.", "Đợi một lát chúng ta cùng đi."], [9, "先生", "xiānsheng", "tiên sinh", "ông, ngài, anh", "先生，给您钱。", "Xiānsheng, gěi nín qián.", "Thưa ngài, gửi tiền cho ngài ạ."], [9, "数", "shǔ", "sổ", "đếm", "请数一数。", "Qǐng shǔ yi shǔ.", "Xin mời đếm lại một chút."], [10, "办公室", "bàn'gōngshì", "biện công thất", "văn phòng", "这是王老师的办公室。", "Zhè shì Wáng lǎoshī de bàn'gōngshì.", "Đây là văn phòng của thầy Vương."], [10, "办公", "bàn'gōng", "biện công", "làm việc công", "老师在办公室办公。", "Lǎoshī zài bàn'gōngshì bàn'gōng.", "Thầy giáo làm việc ở văn phòng."], [10, "职员", "zhíyuán", "chức viên", "nhân viên", "他是公司职员。", "Tā shì gōngsī zhíyuán.", "Anh ấy là nhân viên công ty."], [10, "找", "zhǎo", "trảo", "tìm", "请问，你找谁？", "Qǐngwèn, nǐ zhǎo shéi?", "Xin hỏi, bạn tìm ai?"], [10, "在", "zài", "tại", "ở, tại, đang ở", "王老师在办公室吗？", "Wáng lǎoshī zài bàn'gōngshì ma?", "Thầy Vương có ở văn phòng không?"], [10, "家", "jiā", "gia", "nhà, gia đình", "王老师不在，他在家。", "Wáng lǎoshī bú zài, tā zài jiā.", "Thầy Vương không ở đây, thầy ở nhà."], [10, "呢", "ne", "ni", "đâu, nhỉ (trợ từ nghi vấn tỉnh lược)", "王老师呢？", "Wáng lǎoshī ne?", "Thầy Vương đâu rồi?"], [10, "住", "zhù", "trụ", "ở, cư trú", "他住哪儿？", "Tā zhù nǎr?", "Ông ấy sống ở đâu?"], [10, "楼", "lóu", "lâu", "tòa nhà, tầng", "他住八楼。", "Tā zhù bā lóu.", "Ông ấy ở tòa nhà số 8 / tầng 8."], [10, "门", "mén", "môn", "cửa, cổng", "三门二〇一号。", "Sān mén èr líng yī hào.", "Cổng số 3 phòng 201."], [10, "房间", "fángjiān", "phòng gian", "căn phòng", "我的房间很干净。", "Wǒ de fángjiān hěn gānjìng.", "Căn phòng của tôi rất sạch sẽ."], [10, "号", "hào", "hiệu", "số, ngày", "我住三〇五号房间。", "Wǒ zhù sān líng wǔ hào fángjiān.", "Tôi ở phòng số 305."], [10, "知道", "zhīdào", "tri đạo", "biết", "你知道他的电话吗？", "Nǐ zhīdào tā de diànhuà ma?", "Bạn có biết số điện thoại của anh ấy không?"], [10, "电话", "diànhuà", "điện thoại", "điện thoại", "我给妈妈打电话。", "Wǒ gěi māma dǎ diànhuà.", "Tôi gọi điện thoại cho mẹ."], [10, "号码", "hàomǎ", "hiệu mã", "mã số, số", "你的电话号码是多少？", "Nǐ de diànhuà hàomǎ shì duōshao?", "Số điện thoại của bạn là bao nhiêu?"], [10, "零", "líng", "linh", "số không (0)", "二〇八号。", "Èr líng bā hào.", "Số 208."], [10, "手机", "shǒujī", "thủ cơ", "điện thoại di động", "这是我的新手机。", "Zhè shì wǒ de xīn shǒujī.", "Đây là điện thoại di động mới của tôi."], [11, "秘书", "mìshū", "bí thư", "thư ký", "她是王经理的秘书。", "Tā shì Wáng jīnglǐ de mìshū.", "Cô ấy là thư ký của giám đốc Vương."], [11, "先", "xiān", "tiên", "trước", "我先介绍一下。", "Wǒ xiān jièshào yíxià.", "Tôi xin giới thiệu trước một chút."], [11, "介绍", "jièshào", "giới thiệu", "giới thiệu", "我来介绍一下，这是马教授。", "Wǒ lái jièshào yíxià, zhè shì Mǎ jiàoshòu.", "Tôi xin giới thiệu, đây là giáo sư Mã."], [11, "一下", "yíxià", "nhất hạ", "một chút, một lát", "请等一下。", "Qǐng děng yíxià.", "Xin đợi một chút."], [11, "位", "wèi", "vị", "vị (lượng từ chỉ người kính trọng)", "这位是张教授。", "Zhè wèi shì Zhāng jiàoshòu.", "Vị này là giáo sư Trương."], [11, "教授", "jiàoshòu", "giáo thụ", "giáo sư", "他是我爸爸，是大学教授。", "Tā shì wǒ bàba, shì dàxué jiàoshòu.", "Ông ấy là bố tôi, là giáo sư đại học."], [11, "校长", "xiàozhǎng", "hiệu trưởng", "hiệu trưởng", "王校长工作很忙。", "Wáng xiàozhǎng gōngzuò hěn máng.", "Hiệu trưởng Vương công việc rất bận."], [11, "欢迎", "huānyíng", "hoan nghênh", "hoan nghênh, chào đón", "欢迎你来我们学校！", "Huānyíng nǐ lái wǒmen xuéxiào!", "Chào đón bạn đến trường chúng tôi!"], [11, "留学生", "liúxuéshēng", "lưu học sinh", "lưu học sinh, du học sinh", "我们都是越南留学生。", "Wǒmen dōu shì Yuènán liúxuéshēng.", "Chúng tôi đều là lưu học sinh Việt Nam."], [11, "留学", "liúxué", "lưu học", "du học", "他在北京留学。", "Tā zài Běijīng liúxué.", "Anh ấy du học ở Bắc Kinh."], [11, "也", "yě", "dã", "cũng", "他学习汉语，我也学习汉语。", "Tā xuéxí Hànyǔ, wǒ yě xuéxí Hànyǔ.", "Anh ấy học tiếng Hán, tôi cũng học tiếng Hán."], [11, "我们", "wǒmen", "ngã môn", "chúng tôi, chúng ta", "我们是好朋友。", "Wǒmen shì hǎo péngyou.", "Chúng tôi là bạn tốt."], [11, "他们", "tāmen", "tha môn", "bọn họ, các anh ấy", "他们都是美国人。", "Tāmen dōu shì Měiguó rén.", "Bọn họ đều là người Mỹ."], [11, "都", "dōu", "đô", "đều", "我们都喜欢学习汉语。", "Wǒmen dōu xǐhuan xuéxí Hànyǔ.", "Chúng tôi đều thích học tiếng Hán."], [11, "俩", "liǎ", "lưỡng", "hai người (bằng 两个)", "我们俩是同屋。", "Wǒmen liǎ shì tóngwū.", "Hai đứa chúng tôi là bạn cùng phòng."], [11, "学生", "xuéshēng", "học sinh", "học sinh, sinh viên", "她是汉语系的学生。", "Tā shì Hànyǔxì de xuéshēng.", "Cô ấy là sinh viên khoa tiếng Hán."], [11, "没什么", "méi shénme", "một thập ma", "không có gì", "没什么，这是我应该做的。", "Méi shénme, zhè shì wǒ yīnggāi zuò de.", "Không có gì đâu, đây là việc tôi nên làm."], [11, "院长", "yuànzhǎng", "viện trưởng", "viện trưởng, trưởng khoa", "他是学院的院长。", "Tā shì xuéyuàn de yuànzhǎng.", "Ông ấy là viện trưởng của học viện."], [11, "经理", "jīnglǐ", "kinh lý", "giám đốc", "张经理今天不在公司。", "Zhāng jīnglǐ jīntiān bú zài gōngsī.", "Giám đốc Trương hôm nay không ở công ty."], [11, "律师", "lǜshī", "luật sư", "luật sư", "我姐姐是律师。", "Wǒ jiějie shì lǜshī.", "Chị gái tôi là luật sư."], [11, "记者", "jìzhě", "ký giả", "phóng viên, nhà báo", "他是电视台的记者。", "Tā shì diànshìtái de jìzhě.", "Anh ấy là phóng viên của đài truyền hình."], [11, "护士", "hùshi", "hộ sĩ", "y tá, điều dưỡng", "她在医院当护士。", "Tā zài yīyuàn dāng hùshi.", "Cô ấy làm y tá ở bệnh viện."], [12, "语言", "yǔyán", "ngữ ngôn", "ngôn ngữ", "北京语言大学有很多留学生。", "Běijīng Yǔyán Dàxué yǒu hěn duō liúxuéshēng.", "Đại học Ngôn ngữ Bắc Kinh có rất nhiều lưu học sinh."], [12, "大学", "dàxué", "đại học", "trường đại học", "我在大学学习中文。", "Wǒ zài dàxué xuéxí Zhōngwén.", "Tôi học tiếng Trung ở trường đại học."], [12, "怎么样", "zěnmeyàng", "chẩm ma dạng", "thế nào, ra sao", "你觉得汉语怎么样？", "Nǐ juéde Hànyǔ zěnmeyàng?", "Bạn cảm thấy tiếng Hán thế nào?"], [12, "觉得", "juéde", "giác đắc", "cảm thấy, thấy rằng", "我觉得汉语语法不太难。", "Wǒ juéde Hànyǔ yǔfǎ bú tài nán.", "Tôi cảm thấy ngữ pháp tiếng Hán không khó lắm."], [12, "语法", "yǔfǎ", "ngữ pháp", "ngữ pháp", "林老师教我们语法。", "Lín lǎoshī jiāo wǒmen yǔfǎ.", "Thầy Lâm dạy chúng tôi ngữ pháp."], [12, "听", "tīng", "thính", "nghe", "听和说比较容易。", "Tīng hé shuō bǐjiào róngyì.", "Nghe và nói tương đối dễ."], [12, "说", "shuō", "thuyết", "nói", "我会说一点儿汉语。", "Wǒ huì shuō yìdiǎnr Hànyǔ.", "Tôi biết nói một chút tiếng Hán."], [12, "比较", "bǐjiào", "tỉ giảo", "tương đối, khá", "今天天气比较冷。", "Jīntiān tiānqì bǐjiào lěng.", "Thời tiết hôm nay tương đối lạnh."], [12, "容易", "róngyì", "dung dịch", "dễ, dễ dàng", "发音很容易，汉字很难。", "Fāyīn hěn róngyì, Hànzì hěn nán.", "Phát âm rất dễ, chữ Hán rất khó."], [12, "读", "dú", "độc", "đọc", "读和写不太容易。", "Dú hé xiě bú tài róngyì.", "Đọc và viết không dễ lắm."], [12, "写", "xiě", "tả", "viết", "这个汉字怎么写？", "Zhège Hànzì zěnme xiě?", "Chữ Hán này viết như thế nào?"], [12, "但是", "dànshì", "đản thị", "nhưng, nhưng mà", "汉语很难，但是很有意思。", "Hànyǔ hěn nán, dànshì hěn yǒuyìsi.", "Tiếng Hán rất khó, nhưng rất thú vị."], [12, "新", "xīn", "tân", "mới", "她是我们的新同学。", "Tā shì wǒmen de xīn tóngxué.", "Cô ấy là bạn học mới của chúng tôi."], [12, "同学", "tóngxué", "đồng học", "bạn học", "同学们好！", "Tóngxuémen hǎo!", "Chào các bạn học sinh!"], [12, "同屋", "tóngwū", "đồng ốc", "bạn cùng phòng", "我同屋是韩国人。", "Wǒ tóngwū shì Hánguó rén.", "Bạn cùng phòng của tôi là người Hàn Quốc."], [12, "班", "bān", "ban", "lớp học", "你在哪个班学习？", "Nǐ zài nǎge bān xuéxí?", "Bạn học ở lớp nào?"], [13, "没有", "méiyǒu", "một hữu", "không có", "我箱子里没有重东西。", "Wǒ xiāngzi lǐ méiyǒu zhòng dōngxi.", "Trong vali của tôi không có đồ nặng."], [13, "箱子", "xiāngzi", "tương tử", "cái rương, cái vali", "这个黑箱子是谁的？", "Zhège hēi xiāngzi shì shéi de?", "Cái vali màu đen này là của ai?"], [13, "有", "yǒu", "hữu", "có", "我有一本汉越词典。", "Wǒ yǒu yì běn Hàn-Yuè cídiǎn.", "Tôi có một cuốn từ điển Hán-Việt."], [13, "这儿", "zhèr", "giá nhi", "ở đây, chỗ này", "这儿有很多书。", "Zhèr yǒu hěn duō shū.", "Ở đây có rất nhiều sách."], [13, "重", "zhòng", "trọng", "nặng", "你的箱子重不重？", "Nǐ de xiāngzi zhòng bu zhòng?", "Vali của bạn có nặng không?"], [13, "轻", "qīng", "khinh", "nhẹ", "这个红箱子很轻。", "Zhège hóng xiāngzi hěn qīng.", "Cái vali màu đỏ này rất nhẹ."], [13, "黑", "hēi", "hắc", "đen, màu đen", "我喜欢黑颜色。", "Wǒ xǐhuan hēi yánsè.", "Tôi thích màu đen."], [13, "红", "hóng", "hồng", "đỏ, màu đỏ", "她穿一件红衣服。", "Tā chuān yí jiàn hóng yīfu.", "Cô ấy mặc một chiếc áo màu đỏ."], [13, "假", "jiǎ", "giả", "giả, không thật", "这不是假药。", "Zhè bú shì jiǎ yào.", "Đây không phải là thuốc giả."], [13, "药", "yào", "dược", "thuốc", "你吃药了吗？", "Nǐ chī yào le ma?", "Bạn đã uống thuốc chưa?"], [13, "中药", "zhōngyào", "trung dược", "thuốc Đông y, thuốc Bắc", "这是不是中药？", "Zhè shì bu shì zhōngyào?", "Đây có phải là thuốc Đông y không?"], [13, "西药", "xīyào", "tây dược", "thuốc Tây y", "医生给我开了西药。", "Yīshēng gěi wǒ kāi le xīyào.", "Bác sĩ kê thuốc Tây cho tôi."], [13, "茶叶", "cháyè", "trà diệp", "lá trà, chè khô", "箱子里有两盒茶叶。", "Xiāngzi lǐ yǒu liǎng hé cháyè.", "Trong vali có hai hộp chè khô."], [13, "里", "lǐ", "lý", "bên trong, trong", "房间里有人吗？", "Fángjiān lǐ yǒu rén ma?", "Trong phòng có người không?"], [13, "日用品", "rìyòngpǐn", "nhật dụng phẩm", "đồ dùng hằng ngày", "里面都是一些日用品。", "Lǐmiàn dōu shì yìxiē rìyòngpǐn.", "Bên trong toàn là một ít đồ dùng hằng ngày."], [13, "件", "jiàn", "kiện", "chiếc, bộ (lượng từ quần áo, sự việc)", "两件新衣服。", "Liǎng jiàn xīn yīfu.", "Hai bộ quần áo mới."], [13, "衣服", "yīfu", "y phục", "quần áo", "我去商店买衣服。", "Wǒ qù shāngdiàn mǎi yīfu.", "Tôi đi cửa hàng mua quần áo."], [13, "把", "bǎ", "bả", "chiếc, cái (lượng từ vật có tay cầm)", "一把雨伞。", "Yì bǎ yǔsǎn.", "Một chiếc ô."], [13, "雨伞", "yǔsǎn", "vũ tản", "cái ô, cái dù", "今天下雨，请带雨伞。", "Jīntiān xià yǔ, qǐng dài yǔsǎn.", "Hôm nay trời mưa, nhớ mang theo ô nhé."], [13, "瓶", "píng", "bình", "bình, lọ, chai", "一瓶香水。", "Yì píng xiāngshuǐ.", "Một lọ nước hoa."], [13, "香水", "xiāngshuǐ", "hương thủy", "nước hoa", "这瓶香水很香。", "Zhè píng xiāngshuǐ hěn xiāng.", "Lọ nước hoa này rất thơm."], [13, "本", "běn", "bản", "quyển, cuốn (lượng từ sách vở)", "三本中文书。", "Sān běn Zhōngwén shū.", "Ba cuốn sách tiếng Trung."], [13, "词典", "cídiǎn", "từ điển", "từ điển", "我有一本汉语词典。", "Wǒ yǒu yì běn Hànyǔ cídiǎn.", "Tôi có một cuốn từ điển tiếng Hán."], [13, "张", "zhāng", "trương", "tờ, tấm, chiếc (lượng từ giấy, đĩa, ảnh)", "两张光盘。", "Liǎng zhāng guāngpán.", "Hai chiếc đĩa CD."], [13, "光盘", "guāngpán", "quang bàn", "đĩa CD, đĩa VCD", "箱子里有很多光盘。", "Xiāngzi lǐ yǒu hěn duō guāngpán.", "Trong vali có rất nhiều đĩa CD."], [13, "支", "zhī", "chi", "chiếc, cây (lượng từ bút)", "三支笔。", "Sān zhī bǐ.", "Ba cây bút."], [13, "笔", "bǐ", "bút", "cây bút", "这是谁的笔？", "Zhè shì shéi de bǐ?", "Đây là bút của ai?"], [14, "好久", "hǎojiǔ", "hảo cửu", "lâu lắm rồi", "好久不见，你好吗？", "Hǎojiǔ bú jiàn, nǐ hǎo ma?", "Lâu lắm không gặp, bạn khỏe không?"], [14, "啊", "a", "a", "a, à (trợ từ ngữ khí cảm thán)", "是你啊，欢迎欢迎！", "Shì nǐ a, huānyíng huānyíng!", "Là bạn à, hoan nghênh hoan nghênh!"], [14, "马马虎虎", "mǎmahūhū", "mã mã hổ hổ", "tạm tạm, tàm tạm, qua loa", "最近工作怎么样？——马马虎虎。", "Zuìjìn gōngzuò zěnmeyàng? — Mǎmahūhū.", "Dạo này công việc thế nào? — Cũng tàm tạm."], [14, "最近", "zuìjìn", "tối cận", "dạo này, gần đây", "最近我身体挺好的。", "Zuìjìn wǒ shēntǐ tǐng hǎo de.", "Dạo này sức khỏe tôi khá tốt."], [14, "刚", "gāng", "cương", "vừa mới", "我们学校刚开学。", "Wǒmen xuéxiào gāng kāixué.", "Trường chúng tôi vừa mới khai giảng."], [14, "开学", "kāixué", "khai học", "khai giảng, bắt đầu kỳ học", "九月一日我们开学。", "Jiǔ yuè yī rì wǒmen kāixué.", "Ngày 1 tháng 9 chúng tôi khai giảng."], [14, "有点儿", "yǒudiǎnr", "hữu điểm nhi", "hơi, một chút (dùng trước tính từ)", "最近有点儿忙。", "Zuìjìn yǒudiǎnr máng.", "Dạo này hơi bận một chút."], [14, "还是", "háishi", "hoàn thị", "hay là (dùng trong câu hỏi lựa chọn)", "你喝茶还是喝咖啡？", "Nǐ hē chá háishi hē kāfēi?", "Bạn uống trà hay là uống cà phê?"], [14, "咖啡", "kāfēi", "ca phê", "cà phê", "我喜欢喝黑咖啡。", "Wǒ xǐhuan hē hēi kāfēi.", "Tôi thích uống cà phê đen."], [14, "杯", "bēi", "bôi", "cốc, ly", "我喝一杯茶。", "Wǒ hē yì bēi chá.", "Tôi uống một cốc trà."], [14, "车", "chē", "xa", "xe", "你的车在哪儿？", "Nǐ de chē zài nǎr?", "Xe của bạn ở đâu?"], [14, "自行车", "zìxíngchē", "tự hành xa", "xe đạp", "我每天骑自行车去学校。", "Wǒ měitiān qí zìxíngchē qù xuéxiào.", "Ngày nào tôi cũng đạp xe đến trường."], [14, "汽车", "qìchē", "khí xa", "xe ô tô", "爸爸买了一辆新汽车。", "Bàba mǎi le yí liàng xīn qìchē.", "Bố đã mua một chiếc ô tô mới."], [14, "摩托车", "mótuōchē", "ma thác xa", "xe máy, xe mô tô", "越南有很多摩托车。", "Yuènán yǒu hěn duō mótuōchē.", "Việt Nam có rất nhiều xe máy."], [14, "出租车", "chūzūchē", "xuất tô xa", "xe taxi", "我们坐出租车去吧。", "Wǒmen zuò chūzūchē qù ba.", "Chúng ta bắt taxi đi nhé."], [14, "颜色", "yánsè", "nhan sắc", "màu sắc", "你喜欢什么颜色？", "Nǐ xǐhuan shénme yánsè?", "Bạn thích màu sắc gì?"], [14, "蓝", "lán", "lam", "xanh lam, xanh da trời", "我的车是蓝颜色的。", "Wǒ de chē shì lán yánsè de.", "Xe của tôi màu xanh lam."], [14, "辆", "liàng", "lượng", "chiếc (lượng từ chỉ xe cộ)", "一辆蓝自行车。", "Yí liàng lán zìxíngchē.", "Một chiếc xe đạp màu xanh lam."], [14, "旧", "jiù", "cựu", "cũ", "你的车是新的还是旧的？", "Nǐ de chē shì xīn de háishi jiù de?", "Xe của bạn là xe mới hay xe cũ?"], [15, "全", "quán", "toàn", "toàn bộ, cả", "这是我们全家的照片。", "Zhè shì wǒmen quán jiā de zhàopiàn.", "Đây là ảnh chụp cả gia đình chúng tôi."], [15, "照片", "zhàopiàn", "chiếu phiến", "bức ảnh, tấm hình", "这张照片很漂亮。", "Zhè zhāng zhàopiàn hěn piàoliang.", "Bức ảnh này rất đẹp."], [15, "看", "kàn", "khán", "nhìn, xem, đọc", "你看，这是我姐姐。", "Nǐ kàn, zhè shì wǒ jiějie.", "Bạn xem, đây là chị gái tôi."], [15, "姐姐", "jiějie", "tỉ tỉ", "chị gái", "我姐姐是大学老师。", "Wǒ jiějie shì dàxué lǎoshī.", "Chị gái tôi là giảng viên đại học."], [15, "只", "zhǐ", "chỉ", "chỉ", "我家只有三口人。", "Wǒ jiā zhǐ yǒu sān kǒu rén.", "Nhà tôi chỉ có ba người."], [15, "做", "zuò", "tố", "làm", "你爸爸做什么工作？", "Nǐ bàba zuò shénme gōngzuò?", "Bố bạn làm công việc gì?"], [15, "大夫", "dàifu", "đại phu", "bác sĩ", "我爸爸是医院的大夫。", "Wǒ bàba shì yīyuàn de dàifu.", "Bố tôi là bác sĩ của bệnh viện."], [15, "医院", "yīyuàn", "y viện", "bệnh viện", "她在北京医院工作。", "Tā zài Běijīng Yīyuàn gōngzuò.", "Cô ấy làm việc ở Bệnh viện Bắc Kinh."], [15, "公司", "gōngsī", "công ty", "công ty", "你们公司有多少职员？", "Nǐmen gōngsī yǒu duōshao zhíyuán?", "Công ty các bạn có bao nhiêu nhân viên?"], [15, "商店", "shāngdiàn", "thương điếm", "cửa hàng", "我去商店买日用品。", "Wǒ qù shāngdiàn mǎi rìyòngpǐn.", "Tôi đi cửa hàng mua đồ dùng hằng ngày."], [15, "外贸", "wàimào", "ngoại mậu", "ngoại thương", "他是一家外贸公司的职员。", "Tā shì yì jiā wàimào gōngsī de zhíyuán.", "Anh ấy là nhân viên của một công ty ngoại thương."], [15, "小", "xiǎo", "tiểu", "nhỏ, bé", "这是一家小公司。", "Zhè shì yì jiā xiǎo gōngsī.", "Đây là một công ty nhỏ."], [15, "大概", "dàgài", "đại khái", "khoảng, đại khái, chắc là", "我们公司大概有一百多个职员。", "Wǒmen gōngsī dàgài yǒu yìbǎi duō ge zhíyuán.", "Công ty chúng tôi có khoảng hơn một trăm nhân viên."], [15, "多", "duō", "đa", "nhiều, hơn (số ước lượng)", "我们班有二十多个学生。", "Wǒmen bān yǒu èrshí duō ge xuéshēng.", "Lớp chúng tôi có hơn hai mươi sinh viên."], [15, "外国", "wàiguó", "ngoại quốc", "nước ngoài", "公司里没有外国职员。", "Gōngsī lǐ méiyǒu wàiguó zhíyuán.", "Trong công ty không có nhân viên người nước ngoài."]];
+
+    const CARDS = RAW_VOCAB.map((item, index) => ({
+      id: index,
+      lesson: item[0],
+      zh: item[1],
+      py: item[2],
+      hv: item[3],
+      vi: item[4],
+      exZh: item[5],
+      exPy: item[6],
+      exVi: item[7]
+    }));
+
+    (function () {
+      const STORAGE_KEY = "han_ngu_1_flashcard_b1_15_v1";
+      const THEME_KEY = "han_ngu_1_flashcard_theme_v1";
+      const mem = {};
+
+      const store = {
+        get(k) {
+          try { return window.localStorage.getItem(k); } catch (e) { return mem[k] || null; }
+        },
+        set(k, v) {
+          try { window.localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); }
+        }
+      };
+
+      let prefs = (function () {
+        const raw = store.get(STORAGE_KEY);
+        const def = { knownIds: [], showPinyin: false, showMeaning: false };
+        if (!raw) return def;
+        try {
+          const p = JSON.parse(raw);
+          return {
+            knownIds: Array.isArray(p.knownIds) ? p.knownIds : [],
+            showPinyin: Boolean(p.showPinyin),
+            showMeaning: Boolean(p.showMeaning)
+          };
+        } catch (e) {
+          return def;
+        }
+      })();
+
+      function savePrefs() {
+        store.set(STORAGE_KEY, JSON.stringify(prefs));
+      }
+
+      /* Theme */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+        themeLabel.textContent = t === "dark" ? "Sáng" : "Tối";
+      }
+
+      const savedTheme = store.get(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else {
+        const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(sysDark ? "dark" : "light");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const nxt = cur === "dark" ? "light" : "dark";
+        applyTheme(nxt);
+        store.set(THEME_KEY, nxt);
+      });
+
+      /* Populate Lesson Filter */
+      const lessonFilter = document.getElementById("lessonFilter");
+      const statusFilter = document.getElementById("statusFilter");
+      for (let l = 1; l <= 15; l++) {
+        const count = CARDS.filter(c => c.lesson === l).length;
+        const opt = document.createElement("option");
+        opt.value = String(l);
+        opt.textContent = `Bài ${l} (${count} từ)`;
+        lessonFilter.appendChild(opt);
+      }
+
+      /* State */
+      let deck = [...CARDS];
+      let currentIdx = 0;
+      let currentMode = "card";
+
+      function getFilteredCards(keepOrder) {
+        const lVal = lessonFilter.value;
+        const sVal = statusFilter.value;
+        const knownSet = new Set(prefs.knownIds);
+
+        let list = CARDS.filter(c => {
+          if (lVal !== "all" && c.lesson !== Number(lVal)) return false;
+          if (sVal === "known" && !knownSet.has(c.id)) return false;
+          if (sVal === "unlearned" && knownSet.has(c.id)) return false;
+          return true;
+        });
+
+        if (keepOrder && deck.length > 0) {
+          const orderMap = new Map(deck.map((item, idx) => [item.id, idx]));
+          list.sort((a, b) => (orderMap.has(a.id) ? orderMap.get(a.id) : 9999) - (orderMap.has(b.id) ? orderMap.get(b.id) : 9999));
+        }
+        return list;
+      }
+
+      function updateStats() {
+        const total = CARDS.length;
+        const known = prefs.knownIds.length;
+        const pct = total ? Math.round((known / total) * 100) : 0;
+        document.getElementById("knownCountText").textContent = `Đã thuộc: ${known}/${total} từ`;
+        document.getElementById("percentText").textContent = `${pct}%`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      /* Toggle Pinyin & Meaning on Front */
+      const togglePinyinBtn = document.getElementById("togglePinyinBtn");
+      const toggleMeaningBtn = document.getElementById("toggleMeaningBtn");
+      const pinyinBadge = document.getElementById("pinyinBadge");
+      const meaningBadge = document.getElementById("meaningBadge");
+
+      function updateToggleButtons() {
+        togglePinyinBtn.classList.toggle("is-on", prefs.showPinyin);
+        pinyinBadge.textContent = prefs.showPinyin ? "Đang hiện" : "Đang ẩn";
+
+        toggleMeaningBtn.classList.toggle("is-on", prefs.showMeaning);
+        meaningBadge.textContent = prefs.showMeaning ? "Đang hiện" : "Đang ẩn";
+
+        document.getElementById("frontPinyin").classList.toggle("hidden-slot", !prefs.showPinyin);
+        document.getElementById("frontMeaning").classList.toggle("hidden-slot", !prefs.showMeaning);
+
+        if (currentMode === "list") renderListView();
+        if (currentMode === "quiz") updateQuizVisibility();
+      }
+
+      togglePinyinBtn.addEventListener("click", () => {
+        prefs.showPinyin = !prefs.showPinyin;
+        savePrefs();
+        updateToggleButtons();
+      });
+
+      toggleMeaningBtn.addEventListener("click", () => {
+        prefs.showMeaning = !prefs.showMeaning;
+        savePrefs();
+        updateToggleButtons();
+      });
+
+      /* Text-to-Speech Chinese */
+      function speakZh(text) {
+        if (!("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "zh-CN";
+          utter.rate = 0.88;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      /* Render Flashcard */
+      const flashcard = document.getElementById("flashcard");
+
+      function renderCard() {
+        const stage = document.getElementById("cardStage");
+        const empty = document.getElementById("emptyCardState");
+        const markCtrl = document.getElementById("markControls");
+        const navCtrl = document.getElementById("navControls");
+
+        if (deck.length === 0) {
+          stage.style.display = "none";
+          markCtrl.style.display = "none";
+          navCtrl.style.display = "none";
+          empty.style.display = "block";
+          return;
+        }
+
+        stage.style.display = "block";
+        markCtrl.style.display = "grid";
+        navCtrl.style.display = "grid";
+        empty.style.display = "none";
+
+        if (currentIdx >= deck.length) currentIdx = 0;
+        if (currentIdx < 0) currentIdx = deck.length - 1;
+
+        const c = deck[currentIdx];
+        const isKnown = prefs.knownIds.includes(c.id);
+
+        flashcard.classList.remove("flipped");
+
+        document.getElementById("frontLesson").textContent = `Bài ${c.lesson}`;
+        const stEl = document.getElementById("frontStatus");
+        stEl.textContent = isKnown ? "✓ Đã thuộc" : "Chưa thuộc";
+        stEl.classList.toggle("known", isKnown);
+
+        document.getElementById("frontHanzi").textContent = c.zh;
+        document.getElementById("frontPinyin").textContent = c.py;
+        document.getElementById("frontMeaning").textContent = c.vi;
+
+        document.getElementById("backLesson").textContent = `Bài ${c.lesson}`;
+        document.getElementById("backHanzi").textContent = c.zh;
+        document.getElementById("backPinyin").textContent = c.py;
+        document.getElementById("backHanViet").textContent = c.hv;
+        document.getElementById("backMeaning").textContent = c.vi;
+        document.getElementById("backExZh").textContent = c.exZh;
+        document.getElementById("backExPy").textContent = c.exPy;
+        document.getElementById("backExVi").textContent = c.exVi;
+
+        document.getElementById("cardCounter").textContent = `${currentIdx + 1} / ${deck.length}`;
+      }
+
+      flashcard.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        flashcard.classList.toggle("flipped");
+      });
+
+      flashcard.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          flashcard.classList.toggle("flipped");
+        }
+      });
+
+      document.getElementById("frontSpeakBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (deck[currentIdx]) speakZh(deck[currentIdx].zh);
+      });
+
+      document.getElementById("backSpeakBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (deck[currentIdx]) speakZh(deck[currentIdx].zh);
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        currentIdx = (currentIdx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        currentIdx = (currentIdx + 1) % deck.length;
+        renderCard();
+      });
+
+      /* Touch Swipe for Mobile */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      flashcard.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      flashcard.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) {
+            currentIdx = (currentIdx + 1) % deck.length;
+          } else {
+            currentIdx = (currentIdx - 1 + deck.length) % deck.length;
+          }
+          renderCard();
+        }
+      }, { passive: true });
+
+      /* Mark Known / Review */
+      document.getElementById("markKnownBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        const id = deck[currentIdx].id;
+        if (!prefs.knownIds.includes(id)) {
+          prefs.knownIds.push(id);
+          savePrefs();
+          updateStats();
+        }
+        if (statusFilter.value === "unlearned") {
+          deck = getFilteredCards(true);
+        } else {
+          currentIdx = (currentIdx + 1) % deck.length;
+        }
+        renderCard();
+      });
+
+      document.getElementById("markReviewBtn").addEventListener("click", () => {
+        if (!deck.length) return;
+        const id = deck[currentIdx].id;
+        prefs.knownIds = prefs.knownIds.filter(x => x !== id);
+        savePrefs();
+        updateStats();
+        if (statusFilter.value === "known") {
+          deck = getFilteredCards(true);
+        } else {
+          currentIdx = (currentIdx + 1) % deck.length;
+        }
+        renderCard();
+      });
+
+      /* Filters & Shuffle */
+      function applyFilters(keepOrder) {
+        deck = getFilteredCards(keepOrder);
+        currentIdx = 0;
+        renderCard();
+        if (currentMode === "list") renderListView();
+        if (currentMode === "quiz") generateQuizQuestion();
+      }
+
+      lessonFilter.addEventListener("change", () => applyFilters(false));
+      statusFilter.addEventListener("change", () => applyFilters(false));
+
+      document.getElementById("shuffleBtn").addEventListener("click", () => {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        currentIdx = 0;
+        renderCard();
+        if (currentMode === "list") renderListView();
+        if (currentMode === "quiz") generateQuizQuestion();
+      });
+
+      /* Mode Switching */
+      document.querySelectorAll(".mode-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          currentMode = tab.dataset.mode;
+
+          document.getElementById("flashcardView").style.display = currentMode === "card" ? "block" : "none";
+          document.getElementById("quizView").classList.toggle("active", currentMode === "quiz");
+          document.getElementById("listView").classList.toggle("active", currentMode === "list");
+
+          if (currentMode === "list") renderListView();
+          if (currentMode === "quiz") generateQuizQuestion();
+        });
+      });
+
+      /* List View */
+      function renderListView() {
+        const listEl = document.getElementById("listView");
+        if (!deck.length) {
+          listEl.innerHTML = `<div class="empty-state">Không có từ vựng nào trong mục lọc này.</div>`;
+          return;
+        }
+        listEl.innerHTML = deck.map(c => `
+          <div class="vocab-item">
+            <div class="vocab-left">
+              <div class="vocab-top-line">
+                <span class="vocab-zh zh">${c.zh}</span>
+                ${prefs.showPinyin ? `<span class="vocab-py">${c.py}</span>` : ""}
+                <span class="vocab-hv">HV: ${c.hv}</span>
+                <span style="font-size:0.75rem;color:var(--text-muted);">• Bài ${c.lesson}</span>
+              </div>
+              ${prefs.showMeaning ? `<div class="vocab-vi">${c.vi}</div>` : `<div class="vocab-vi" style="color:var(--text-muted);font-style:italic;font-size:0.84rem;">(Đang ẩn nghĩa Việt — bật nút phía trên để hiện)</div>`}
+            </div>
+            <button type="button" class="speak-btn" onclick="window.__speak('${c.zh.replace(/'/g, "")}')">🔊</button>
+          </div>
+        `).join("");
+      }
+      window.__speak = speakZh;
+
+      /* Mini Quiz View */
+      let quizCorrect = 0;
+      let quizTotal = 0;
+      let currentQuizCard = null;
+      let quizAnswered = false;
+
+      function updateQuizVisibility() {
+        if (!currentQuizCard) return;
+        const pyEl = document.getElementById("quizPinyin");
+        pyEl.style.display = prefs.showPinyin ? "block" : "none";
+      }
+
+      function generateQuizQuestion() {
+        const pool = deck.length >= 4 ? deck : CARDS;
+        currentQuizCard = pool[Math.floor(Math.random() * pool.length)];
+        quizAnswered = false;
+
+        document.getElementById("quizLessonTag").textContent = `Bài ${currentQuizCard.lesson}`;
+        document.getElementById("quizWord").textContent = currentQuizCard.zh;
+        document.getElementById("quizPinyin").textContent = currentQuizCard.py;
+        document.getElementById("quizFeedback").textContent = "";
+        updateQuizVisibility();
+
+        const distractors = CARDS.filter(c => c.id !== currentQuizCard.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [currentQuizCard, ...distractors].sort(() => Math.random() - 0.5);
+
+        const optBox = document.getElementById("quizOptions");
+        optBox.innerHTML = options.map(opt => `
+          <button type="button" class="quiz-opt" data-id="${opt.id}">${opt.vi}</button>
+        `).join("");
+
+        optBox.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            quizTotal++;
+            const chosenId = Number(btn.dataset.id);
+            const isRight = chosenId === currentQuizCard.id;
+            if (isRight) {
+              quizCorrect++;
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("wrong");
+              optBox.querySelector(`.quiz-opt[data-id="${currentQuizCard.id}"]`).classList.add("correct");
+            }
+            document.getElementById("quizScoreLabel").textContent = `Điểm luyện tập: ${quizCorrect}/${quizTotal} câu đúng`;
+            document.getElementById("quizFeedback").innerHTML = `${isRight ? "✓ Chính xác!" : "✗ Chưa đúng!"} <span class="zh">${currentQuizCard.zh}</span> (${currentQuizCard.py} — HV: <strong>${currentQuizCard.hv}</strong>): ${currentQuizCard.vi}`;
+          });
+        });
+      }
+
+      document.getElementById("nextQuizBtn").addEventListener("click", generateQuizQuestion);
+      document.getElementById("quizSpeakBtn").addEventListener("click", () => {
+        if (currentQuizCard) speakZh(currentQuizCard.zh);
+      });
+
+      /* Keyboard Shortcuts */
+      document.addEventListener("keydown", (e) => {
+        if (currentMode !== "card" || e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+        if (e.key === "ArrowRight") {
+          currentIdx = (currentIdx + 1) % deck.length;
+          renderCard();
+        } else if (e.key === "ArrowLeft") {
+          currentIdx = (currentIdx - 1 + deck.length) % deck.length;
+          renderCard();
+        }
+      });
+
+      /* Init */
+      updateStats();
+      updateToggleButtons();
+      renderCard();
+    })();
+  </script>
+</body>
+</html>
