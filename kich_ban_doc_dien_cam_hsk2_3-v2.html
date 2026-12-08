@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kịch Bản Đọc Diễn Cảm Tiếng Trung - Lâm Mạnh Thiên (K26b)</title>
+<style>
+  :root {
+    --primary: #c62828;
+    --primary-light: #ffebee;
+    --accent: #1565c0;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 14px;
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin: 0 0 4px 0;
+  }
+  .subtitle {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .controls {
+    background: var(--card);
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    border: 1px solid var(--border);
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .control-row:last-child {
+    margin-bottom: 0;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  select, button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s;
+  }
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+  }
+  button.primary:active {
+    opacity: 0.85;
+  }
+  button.secondary {
+    background: #f3f4f6;
+    border: none;
+    color: #374151;
+    font-weight: 500;
+  }
+  button.secondary:hover {
+    background: #e5e7eb;
+  }
+  .section-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .btn-sec-play {
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: none;
+    font-weight: 600;
+    border-radius: 6px;
+  }
+  .line {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .line:last-child {
+    margin-bottom: 0;
+  }
+  .line:hover {
+    background: #f9fafb;
+  }
+  .line.active {
+    background: var(--primary-light);
+    border-left-color: var(--primary);
+  }
+  .hanzi {
+    font-size: 1.22rem;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+  }
+  .pinyin {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .meaning {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 3px;
+    font-style: italic;
+  }
+  .hide-pinyin .pinyin {
+    display: none;
+  }
+  .hide-meaning .meaning {
+    display: none;
+  }
+  .pause-mark {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 0 2px;
+  }
+  .tip {
+    font-size: 0.84rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Kịch Bản Đọc Diễn Cảm Tiếng Trung</h1>
+    <div class="subtitle">Lâm Mạnh Thiên — Lớp Tiếng Trung Quốc K26b (Trình độ HSK 2–3)</div>
+  </header>
+
+  <div class="controls">
+    <div class="control-row">
+      <div class="btn-group">
+        <button class="primary" onclick="playAll()">▶ Đọc cả kịch bản</button>
+        <button class="secondary" onclick="stopSpeech()">⏹ Dừng</button>
+      </div>
+      <div class="btn-group">
+        <button class="secondary" onclick="togglePinyin()">👁 Ẩn/Hiện Pinyin</button>
+        <button class="secondary" onclick="toggleMeaning()">📖 Nghĩa Việt</button>
+      </div>
+    </div>
+    <div class="control-row">
+      <label style="font-size:0.88rem;">Tốc độ: <strong id="rateVal">0.85</strong>x
+        <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85" oninput="document.getElementById('rateVal').innerText=this.value">
+      </label>
+      <select id="voiceSelect" style="max-width: 200px;"></select>
+    </div>
+  </div>
+
+  <div id="scriptContainer" class="hide-meaning"></div>
+  <div class="tip">Mẹo luyện tập: Chạm vào bất kỳ câu nào để nghe riêng câu đó. Ký hiệu <b>/</b> là nghỉ ngắn, <b>//</b> là nghỉ dài, chữ <b>in đậm</b> là nhấn giọng.</div>
+</div>
+
+<script>
+const sections = [
+  {
+    title: "1. Mở đầu & Giới thiệu",
+    lines: [
+      {
+        display: "各位老师，<span class='pause-mark'>/</span> 各位同学，<span class='pause-mark'>/</span> 大家好！<span class='pause-mark'>//</span>",
+        speak: "各位老师，各位同学，大家好！",
+        pinyin: "Gèwèi lǎoshī, / gèwèi tóngxué, / dàjiā hǎo! //",
+        meaning: "Kính chào các thầy cô, chào các bạn!"
+      },
+      {
+        display: "我是林孟天，<span class='pause-mark'>/</span> 来自汉语K26b班。<span class='pause-mark'>//</span>",
+        speak: "我是林孟天，来自汉语K26b班。",
+        pinyin: "Wǒ shì Lín Mèngtiān, / láizì Hànyǔ K26b bān. //",
+        meaning: "Mình là Lâm Mạnh Thiên, đến từ lớp Tiếng Trung K26b."
+      },
+      {
+        display: "今天很高兴能参加我们组织的活动。<span class='pause-mark'>//</span>",
+        speak: "今天很高兴能参加我们组织的活动。",
+        pinyin: "Jīntiān hěn gāoxìng néng cānjiā wǒmen zǔ de huódòng. //",
+        meaning: "Hôm nay rất vui vì được tham gia hoạt động của tổ mình."
+      },
+      {
+        display: "虽然我的汉语水平还在学习中，<span class='pause-mark'>/</span> 可是我非常喜欢说汉语。<span class='pause-mark'>//</span>",
+        speak: "虽然我的汉语水平还在学习中，可是我非常喜欢说汉语。",
+        pinyin: "Suīrán wǒ de Hànyǔ shuǐpíng hái zài xuéxí zhōng, / kěshì wǒ fēicháng xǐhuan shuō Hànyǔ. //",
+        meaning: "Tuy trình độ tiếng Trung của mình vẫn đang trong quá trình học, nhưng mình rất thích nói tiếng Trung."
+      },
+      {
+        display: "今天我想给大家分享一个小故事和一首小诗。<span class='pause-mark'>/</span> 希望大家喜欢！<span class='pause-mark'>//</span>",
+        speak: "今天我想给大家分享一个小故事和一首小诗。希望大家喜欢！",
+        pinyin: "Jīntiān wǒ xiǎng gěi dàjiā fēnxiǎng yí gè xiǎo gùshi hé yì shǒu xiǎo shī. / Xīwàng dàjiā xǐhuan! //",
+        meaning: "Hôm nay mình muốn chia sẻ với mọi người một câu chuyện nhỏ và một bài thơ nhỏ. Mong mọi người sẽ thích!"
+      }
+    ]
+  },
+  {
+    title: "2. Kể chuyện: 《第一句话》",
+    lines: [
+      {
+        display: "刚来学校的时候，<span class='pause-mark'>/</span> 我只会说 <span class='pause-mark'>/</span> “<b>你好</b>” <span class='pause-mark'>/</span> 和 “<b>谢谢</b>”。<span class='pause-mark'>//</span>",
+        speak: "刚来学校的时候，我只会说“你好”和“谢谢”。",
+        pinyin: "Gāng lái xuéxiào de shíhou, / wǒ zhǐ huì shuō / “nǐ hǎo” / hé “xièxie”. //",
+        meaning: "Lúc mới đến trường, mình chỉ biết nói 'Xin chào' và 'Cảm ơn'."
+      },
+      {
+        display: "每次老师问我问题，<span class='pause-mark'>/</span> 我的心都跳得<b>很快</b>，<span class='pause-mark'>/</span> 脸也<b>红了</b>。<span class='pause-mark'>//</span>",
+        speak: "每次老师问我问题，我的心都跳得很快，脸也红了。",
+        pinyin: "Měi cì lǎoshī wèn wǒ wèntí, / wǒ de xīn dōu tiào de hěn kuài, / liǎn yě hóng le. //",
+        meaning: "Mỗi lần thầy cô hỏi mình câu hỏi, tim mình đều đập rất nhanh, mặt cũng đỏ bừng."
+      },
+      {
+        display: "那天下午，<span class='pause-mark'>/</span> 我在路上遇到一位中国朋友，<span class='pause-mark'>/</span> 他问我 <span class='pause-mark'>/</span> 去图书馆<b>怎么走</b>。<span class='pause-mark'>//</span>",
+        speak: "那天下午，我在路上遇到一位中国朋友，他问我去图书馆怎么走。",
+        pinyin: "Nà tiān xiàwǔ, / wǒ zài lùshang yùdào yí wèi Zhōngguó péngyou, / tā wèn wǒ / qù túshūguǎn zěnme zǒu. //",
+        meaning: "Chiều hôm đó, mình gặp một người bạn Trung Quốc trên đường, bạn ấy hỏi mình đi thư viện đường nào."
+      },
+      {
+        display: "我有点儿<b>紧张</b>，<span class='pause-mark'>/</span> 想了一会儿，<span class='pause-mark'>/</span> 慢慢地说：<span class='pause-mark'>//</span> “往前走，<span class='pause-mark'>/</span> <b>左边</b>就是。”<span class='pause-mark'>//</span>",
+        speak: "我有点儿紧张，想了一会儿，慢慢地说：“往前走，左边就是。”",
+        pinyin: "Wǒ yǒudiǎnr jǐnzhāng, / xiǎng le yíhuìr, / mànman de shuō: // “Wǎng qián zǒu, / zuǒbian jiù shì.” //",
+        meaning: "Mình hơi căng thẳng, nghĩ một lúc rồi chậm rãi nói: 'Đi thẳng về phía trước, bên trái chính là nó.'"
+      },
+      {
+        display: "他笑着对我说：<span class='pause-mark'>//</span> “你的汉语说得<b>真好</b>！”<span class='pause-mark'>//</span>",
+        speak: "他笑着对我说：“你的汉语说得真好！”",
+        pinyin: "Tā xiào zhe duì wǒ shuō: // “Nǐ de Hànyǔ shuō de zhēn hǎo!” //",
+        meaning: "Bạn ấy mỉm cười nói với mình: 'Tiếng Trung của bạn nói hay thật đấy!'"
+      },
+      {
+        display: "从那天起，<span class='pause-mark'>/</span> 我不再<b>害怕说话</b>，<span class='pause-mark'>//</span> 因为我知道，<span class='pause-mark'>/</span> 只要<b>努力</b>，<span class='pause-mark'>/</span> 就一定会<b>更好</b>。<span class='pause-mark'>//</span>",
+        speak: "从那天起，我不再害怕说话，因为我知道，只要努力，就一定会更好。",
+        pinyin: "Cóng nà tiān qǐ, / wǒ bú zài hàipà shuōhuà, // yīnwèi wǒ zhīdào, / zhǐyào nǔlì, / jiù yídìng huì gèng hǎo. //",
+        meaning: "Từ ngày hôm đó, mình không còn sợ nói chuyện nữa, vì mình biết rằng chỉ cần nỗ lực thì nhất định sẽ tốt hơn."
+      }
+    ]
+  },
+  {
+    title: "3. Chuyển ý sang bài thơ",
+    lines: [
+      {
+        display: "接下来，<span class='pause-mark'>/</span> 我想把这份对汉语的喜欢，<span class='pause-mark'>/</span> 写成一首小诗送给大家：<span class='pause-mark'>//</span> 《<b>我的中文梦</b>》。<span class='pause-mark'>//</span>",
+        speak: "接下来，我想把这份对汉语的喜欢，写成一首小诗送给大家：《我的中文梦》。",
+        pinyin: "Jiē xiàlái, / wǒ xiǎng bǎ zhè fèn duì Hànyǔ de xǐhuan, / xiě chéng yì shǒu xiǎo shī sòng gěi dàjiā: // 《Wǒ de Zhōngwén Mèng》. //",
+        meaning: "Tiếp theo, mình muốn viết tình yêu dành cho tiếng Trung này thành một bài thơ nhỏ gửi tặng mọi người: 'Giấc mơ tiếng Trung của tôi'."
+      }
+    ]
+  },
+  {
+    title: "4. Bài thơ: 《我的中文梦》",
+    lines: [
+      {
+        display: "每天早上，<span class='pause-mark'>/</span> 我打开<b>书本</b>，<span class='pause-mark'>//</span>",
+        speak: "每天早上，我打开书本，",
+        pinyin: "Měitiān zǎoshang, / wǒ dǎkāi shūběn, //",
+        meaning: "Mỗi buổi sáng, mình mở trang sách ra,"
+      },
+      {
+        display: "一个一个汉字，<span class='pause-mark'>/</span> 像<b>新的朋友</b>。<span class='pause-mark'>//</span>",
+        speak: "一个一个汉字，像新的朋友。",
+        pinyin: "Yí gè yí gè Hànzì, / xiàng xīn de péngyou. //",
+        meaning: "Từng chữ Hán một, giống như những người bạn mới."
+      },
+      {
+        display: "刚开始的时候，<span class='pause-mark'>/</span> 我觉得<b>有点儿难</b>，<span class='pause-mark'>//</span>",
+        speak: "刚开始的时候，我觉得有点儿难，",
+        pinyin: "Gāng kāishǐ de shíhou, / wǒ juéde yǒudiǎnr nán, //",
+        meaning: "Lúc mới bắt đầu, mình cảm thấy hơi khó,"
+      },
+      {
+        display: "声调<b>不对</b>，<span class='pause-mark'>/</span> 句子也<b>不太长</b>。<span class='pause-mark'>//</span>",
+        speak: "声调不对，句子也不太长。",
+        pinyin: "Shēngdiào bú duì, / jùzi yě bú tài cháng. //",
+        meaning: "Thanh điệu chưa đúng, câu nói cũng chẳng dài."
+      },
+      {
+        display: "可是 <span class='pause-mark'>/</span> 我<b>不怕</b>，<span class='pause-mark'>/</span> 我每天都<b>练习</b>，<span class='pause-mark'>//</span>",
+        speak: "可是我不怕，我每天都练习，",
+        pinyin: "Kěshì / wǒ bú pà, / wǒ měitiān dōu liànxí, //",
+        meaning: "Nhưng mình không sợ, ngày nào mình cũng luyện tập,"
+      },
+      {
+        display: "听一听，<span class='pause-mark'>/</span> 读一读，<span class='pause-mark'>/</span> 慢慢<b>有进步</b>。<span class='pause-mark'>//</span>",
+        speak: "听一听，读一读，慢慢有进步。",
+        pinyin: "Tīng yi tīng, / dú yi dú, / mànman yǒu jìnbù. //",
+        meaning: "Nghe một chút, đọc một chút, dần dần có tiến bộ."
+      },
+      {
+        display: "<b>现在的我</b>，<span class='pause-mark'>/</span> 可以<b>大声</b>说出来：<span class='pause-mark'>//</span>",
+        speak: "现在的我，可以大声说出来：",
+        pinyin: "Xiànzài de wǒ, / kěyǐ dàshēng shuō chūlái: //",
+        meaning: "Mình của hiện tại, có thể lớn tiếng nói ra rằng:"
+      },
+      {
+        display: "我<b>喜欢</b>汉语，<span class='pause-mark'>/</span> 我想走得<b>更远</b>！<span class='pause-mark'>//</span>",
+        speak: "我喜欢汉语，我想走得更远！",
+        pinyin: "Wǒ xǐhuan Hànyǔ, / wǒ xiǎng zǒu de gèng yuǎn! //",
+        meaning: "Mình thích tiếng Trung, và mình muốn đi xa hơn nữa!"
+      }
+    ]
+  },
+  {
+    title: "5. Kết thúc",
+    lines: [
+      {
+        display: "我的分享到此结束，<span class='pause-mark'>/</span> <b>谢谢</b>大家的聆听！",
+        speak: "我的分享到此结束，谢谢大家的聆听！",
+        pinyin: "Wǒ de fēnxiǎng dàocǐ jiéshù, / xièxie dàjiā de língtīng!",
+        meaning: "Phần chia sẻ của mình đến đây là kết thúc, cảm ơn sự lắng nghe của mọi người!"
+      }
+    ]
+  }
+];
+
+let flatLines = [];
+let voices = [];
+let isPlayingSequence = false;
+
+function buildFlatLines() {
+  flatLines = [];
+  sections.forEach((sec, sIdx) => {
+    sec.lines.forEach((line, lIdx) => {
+      flatLines.push({ ...line, sIdx, lIdx, globalIdx: flatLines.length });
+    });
+  });
+}
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices().filter(v => v.lang.includes('zh') || v.lang.includes('CMN'));
+  const select = document.getElementById('voiceSelect');
+  select.innerHTML = '';
+  if (voices.length === 0) {
+    const opt = document.createElement('option');
+    opt.text = 'Giọng tiếng Trung mặc định';
+    select.add(opt);
+    return;
+  }
+  voices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.text = v.name.replace('Microsoft ', '').replace('Google ', '');
+    select.add(opt);
+  });
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function render() {
+  buildFlatLines();
+  const container = document.getElementById('scriptContainer');
+  let gIdx = 0;
+  container.innerHTML = sections.map((sec, sIdx) => {
+    const linesHtml = sec.lines.map(l => {
+      const currentIdx = gIdx++;
+      return `
+        <div class="line" id="line-${currentIdx}" onclick="speakSingle(${currentIdx})">
+          <div class="hanzi">${l.display}</div>
+          <div class="pinyin">${l.pinyin}</div>
+          <div class="meaning">${l.meaning}</div>
+        </div>
+      `;
+    }).join('');
+    return `
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">${sec.title}</div>
+          <button class="btn-sec-play" onclick="playSection(${sIdx})">▶ Đọc phần này</button>
+        </div>
+        ${linesHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function togglePinyin() {
+  document.getElementById('scriptContainer').classList.toggle('hide-pinyin');
+}
+
+function toggleMeaning() {
+  document.getElementById('scriptContainer').classList.toggle('hide-meaning');
+}
+
+function highlight(globalIdx) {
+  document.querySelectorAll('.line').forEach((el, i) => {
+    const active = i === globalIdx;
+    el.classList.toggle('active', active);
+    if (active) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+}
+
+function speakUtterance(globalIdx, onComplete) {
+  speechSynthesis.cancel();
+  highlight(globalIdx);
+  const utter = new SpeechSynthesisUtterance(flatLines[globalIdx].speak);
+  utter.lang = 'zh-CN';
+  utter.rate = parseFloat(document.getElementById('rate').value);
+  const vIdx = document.getElementById('voiceSelect').value;
+  if (voices[vIdx]) utter.voice = voices[vIdx];
+  utter.onend = () => {
+    if (onComplete) onComplete();
+    else highlight(-1);
+  };
+  speechSynthesis.speak(utter);
+}
+
+function speakSingle(globalIdx) {
+  isPlayingSequence = false;
+  speakUtterance(globalIdx, null);
+}
+
+function playRange(startIdx, endIdx) {
+  stopSpeech();
+  isPlayingSequence = true;
+  let current = startIdx;
+  function next() {
+    if (!isPlayingSequence || current > endIdx) {
+      isPlayingSequence = false;
+      highlight(-1);
+      return;
+    }
+    const prevSec = flatLines[current].sIdx;
+    speakUtterance(current, () => {
+      current++;
+      if (current <= endIdx && isPlayingSequence) {
+        const nextSec = flatLines[current].sIdx;
+        const delay = prevSec !== nextSec ? 1100 : 500;
+        setTimeout(next, delay);
+      } else {
+        isPlayingSequence = false;
+        highlight(-1);
+      }
+    });
+  }
+  next();
+}
+
+function playAll() {
+  playRange(0, flatLines.length - 1);
+}
+
+function playSection(sIdx) {
+  const indices = flatLines.filter(l => l.sIdx === sIdx).map(l => l.globalIdx);
+  if (indices.length > 0) {
+    playRange(indices[0], indices[indices.length - 1]);
+  }
+}
+
+function stopSpeech() {
+  isPlayingSequence = false;
+  speechSynthesis.cancel();
+  highlight(-1);
+}
+
+render();
+</script>
+</body>
+</html>
