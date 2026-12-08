@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện Đọc Diễn Cảm Tiếng Trung (HSK 2-3)</title>
+<style>
+  :root {
+    --primary: #d32f2f;
+    --primary-light: #ffebee;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #212529;
+    --muted: #6c757d;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 1.35rem;
+    color: var(--primary);
+    margin: 0 0 6px 0;
+  }
+  .controls {
+    background: var(--card);
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .control-row:last-child { margin-bottom: 0; }
+  select, button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 0.92rem;
+    cursor: pointer;
+    background: #fff;
+  }
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+  }
+  button.primary:active { opacity: 0.85; }
+  button.secondary {
+    background: #eef2f6;
+    border: none;
+    color: #333;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    background: #e9ecef;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  .card {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .line {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .line:hover {
+    background: #f1f3f5;
+  }
+  .line.active {
+    background: var(--primary-light);
+    border-left-color: var(--primary);
+  }
+  .hanzi {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .pinyin {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .hide-pinyin .pinyin {
+    display: none;
+  }
+  .pause-mark {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin: 0 2px;
+  }
+  .tip {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Luyện Đọc Diễn Cảm Tiếng Trung</h1>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(0)">1. Bài Thơ: 我的中文梦</div>
+    <div class="tab" onclick="switchTab(1)">2. Kể Chuyện: 第一句话</div>
+  </div>
+
+  <div class="controls">
+    <div class="control-row">
+      <div>
+        <button class="primary" onclick="playAll()">▶ Đọc cả bài</button>
+        <button class="secondary" onclick="stopSpeech()">⏹ Dừng</button>
+      </div>
+      <button class="secondary" onclick="togglePinyin()">👁 Ẩn/Hiện Pinyin</button>
+    </div>
+    <div class="control-row">
+      <label style="font-size:0.9rem;">Tốc độ: <strong id="rateVal">0.85</strong>x
+        <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85" oninput="document.getElementById('rateVal').innerText=this.value">
+      </label>
+      <select id="voiceSelect" style="max-width: 190px;"></select>
+    </div>
+  </div>
+
+  <div id="content" class="card"></div>
+  <div class="tip">Mẹo: Chạm vào bất kỳ câu nào để nghe riêng câu đó. Ký hiệu <b>/</b> là nghỉ ngắn, <b>//</b> là nghỉ dài.</div>
+</div>
+
+<script>
+const lessons = [
+  {
+    title: "我的中文梦",
+    lines: [
+      { display: "每天早上，<span class='pause-mark'>/</span> 我打开<b>书本</b>，<span class='pause-mark'>//</span>", speak: "每天早上，我打开书本，", pinyin: "Měitiān zǎoshang, / wǒ dǎkāi shūběn, //" },
+      { display: "一个一个汉字，<span class='pause-mark'>/</span> 像<b>新的朋友</b>。<span class='pause-mark'>//</span>", speak: "一个一个汉字，像新的朋友。", pinyin: "Yí gè yí gè Hànzì, / xiàng xīn de péngyou. //" },
+      { display: "刚开始的时候，<span class='pause-mark'>/</span> 我觉得<b>有点儿难</b>，<span class='pause-mark'>//</span>", speak: "刚开始的时候，我觉得有点儿难，", pinyin: "Gāng kāishǐ de shíhou, / wǒ juéde yǒudiǎnr nán, //" },
+      { display: "声调<b>不对</b>，<span class='pause-mark'>/</span> 句子也<b>不太长</b>。<span class='pause-mark'>//</span>", speak: "声调不对，句子也不太长。", pinyin: "Shēngdiào bú duì, / jùzi yě bú tài cháng. //" },
+      { display: "可是 <span class='pause-mark'>/</span> 我<b>不怕</b>，<span class='pause-mark'>/</span> 我每天都<b>练习</b>，<span class='pause-mark'>//</span>", speak: "可是我不怕，我每天都练习，", pinyin: "Kěshì / wǒ bú pà, / wǒ měitiān dōu liànxí, //" },
+      { display: "听一听，<span class='pause-mark'>/</span> 读一读，<span class='pause-mark'>/</span> 慢慢<b>有进步</b>。<span class='pause-mark'>//</span>", speak: "听一听，读一读，慢慢有进步。", pinyin: "Tīng yi tīng, / dú yi dú, / mànman yǒu jìnbù. //" },
+      { display: "<b>现在的我</b>，<span class='pause-mark'>/</span> 可以<b>大声</b>说出来：<span class='pause-mark'>//</span>", speak: "现在的我，可以大声说出来：", pinyin: "Xiànzài de wǒ, / kěyǐ dàshēng shuō chūlái: //" },
+      { display: "我<b>喜欢</b>汉语，<span class='pause-mark'>/</span> 我想走得<b>更远</b>！", speak: "我喜欢汉语，我想走得更远！", pinyin: "Wǒ xǐhuan Hànyǔ, / wǒ xiǎng zǒu de gèng yuǎn!" }
+    ]
+  },
+  {
+    title: "第一句话",
+    lines: [
+      { display: "刚来学校的时候，<span class='pause-mark'>/</span> 我只会说 <span class='pause-mark'>/</span> “<b>你好</b>” <span class='pause-mark'>/</span> 和 “<b>谢谢</b>”。<span class='pause-mark'>//</span>", speak: "刚来学校的时候，我只会说“你好”和“谢谢”。", pinyin: "Gāng lái xuéxiào de shíhou, / wǒ zhǐ huì shuō / “nǐ hǎo” / hé “xièxie”. //" },
+      { display: "每次老师问我问题，<span class='pause-mark'>/</span> 我的心都跳得<b>很快</b>，<span class='pause-mark'>/</span> 脸也<b>红了</b>。<span class='pause-mark'>//</span>", speak: "每次老师问我问题，我的心都跳得很快，脸也红了。", pinyin: "Měi cì lǎoshī wèn wǒ wèntí, / wǒ de xīn dōu tiào de hěn kuài, / liǎn yě hóng le. //" },
+      { display: "那天下午，<span class='pause-mark'>/</span> 我在路上遇到一位中国朋友，<span class='pause-mark'>/</span> 他问我 <span class='pause-mark'>/</span> 去图书馆<b>怎么走</b>。<span class='pause-mark'>//</span>", speak: "那天下午，我在路上遇到一位中国朋友，他问我去图书馆怎么走。", pinyin: "Nà tiān xiàwǔ, / wǒ zài lùshang yùdào yí wèi Zhōngguó péngyou, / tā wèn wǒ / qù túshūguǎn zěnme zǒu. //" },
+      { display: "我有点儿<b>紧张</b>，<span class='pause-mark'>/</span> 想了一会儿，<span class='pause-mark'>/</span> 慢慢地说：<span class='pause-mark'>//</span> “往前走，<span class='pause-mark'>/</span> <b>左边</b>就是。”<span class='pause-mark'>//</span>", speak: "我有点儿紧张，想了一会儿，慢慢地说：“往前走，左边就是。”", pinyin: "Wǒ yǒudiǎnr jǐnzhāng, / xiǎng le yíhuìr, / mànman de shuō: // “Wǎng qián zǒu, / zuǒbian jiù shì.” //" },
+      { display: "他笑着对我说：<span class='pause-mark'>//</span> “你的汉语说得<b>真好</b>！”<span class='pause-mark'>//</span>", speak: "他笑着对我说：“你的汉语说得真好！”", pinyin: "Tā xiào zhe duì wǒ shuō: // “Nǐ de Hànyǔ shuō de zhēn hǎo!” //" },
+      { display: "从那天起，<span class='pause-mark'>/</span> 我不再<b>害怕说话</b>，<span class='pause-mark'>//</span> 因为我知道，<span class='pause-mark'>/</span> 只要<b>努力</b>，<span class='pause-mark'>/</span> 就一定会<b>更好</b>。", speak: "从那天起，我不再害怕说话，因为我知道，只要努力，就一定会更好。", pinyin: "Cóng nà tiān qǐ, / wǒ bú zài hàipà shuōhuà, // yīnwèi wǒ zhīdào, / zhǐyào nǔlì, / jiù yídìng huì gèng hǎo." }
+    ]
+  }
+];
+
+let currentTab = 0;
+let voices = [];
+let isPlayingAll = false;
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices().filter(v => v.lang.includes('zh') || v.lang.includes('CMN'));
+  const select = document.getElementById('voiceSelect');
+  select.innerHTML = '';
+  if (voices.length === 0) {
+    const opt = document.createElement('option');
+    opt.text = 'Giọng tiếng Trung mặc định';
+    select.add(opt);
+    return;
+  }
+  voices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.text = v.name.replace('Microsoft ', '').replace('Google ', '');
+    select.add(opt);
+  });
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function render() {
+  const container = document.getElementById('content');
+  const lines = lessons[currentTab].lines;
+  container.innerHTML = lines.map((l, idx) => `
+    <div class="line" id="line-${idx}" onclick="speakLine(${idx})">
+      <div class="hanzi">${l.display}</div>
+      <div class="pinyin">${l.pinyin}</div>
+    </div>
+  `).join('');
+}
+
+function switchTab(idx) {
+  stopSpeech();
+  currentTab = idx;
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  render();
+}
+
+function togglePinyin() {
+  document.getElementById('content').classList.toggle('hide-pinyin');
+}
+
+function highlight(idx) {
+  document.querySelectorAll('.line').forEach((el, i) => el.classList.toggle('active', i === idx));
+}
+
+function speakLine(idx, callback) {
+  speechSynthesis.cancel();
+  highlight(idx);
+  const utter = new SpeechSynthesisUtterance(lessons[currentTab].lines[idx].speak);
+  utter.lang = 'zh-CN';
+  utter.rate = parseFloat(document.getElementById('rate').value);
+  const vIdx = document.getElementById('voiceSelect').value;
+  if (voices[vIdx]) utter.voice = voices[vIdx];
+  utter.onend = () => {
+    if (!callback) highlight(-1);
+    else callback();
+  };
+  speechSynthesis.speak(utter);
+}
+
+function playAll() {
+  isPlayingAll = true;
+  let i = 0;
+  function next() {
+    if (!isPlayingAll || i >= lessons[currentTab].lines.length) {
+      isPlayingAll = false;
+      highlight(-1);
+      return;
+    }
+    speakLine(i, () => {
+      i++;
+      setTimeout(next, 450);
+    });
+  }
+  next();
+}
+
+function stopSpeech() {
+  isPlayingAll = false;
+  speechSynthesis.cancel();
+  highlight(-1);
+}
+
+render();
+</script>
+</body>
+</html>
