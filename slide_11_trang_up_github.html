@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>高平米卷——一碗家乡的味道</title>
+  <!-- Tailwind CSS để tối ưu hiển thị mượt mà trên mọi thiết bị -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #2C1E16;
+      --cream: #FAF6F0;
+      --crimson: #B93C2B;
+      --amber: #C96A24;
+      --orange: #E07A2E;
+      --muted: #6E5B4E;
+      --sand: #E6DDD1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #1c130e;
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--espresso);
+    }
+
+    .font-serif-sc {
+      font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+    }
+
+    .slide {
+      display: none;
+      animation: slideFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .slide-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb {
+      background: rgba(44, 30, 22, 0.2);
+      border-radius: 999px;
+    }
+
+    /* Chế độ xuất PDF / In toàn bộ 11 slide (mỗi slide 1 trang ngang) */
+    @page {
+      size: landscape;
+      margin: 0;
+    }
+    @media print {
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, footer {
+        display: none !important;
+      }
+      #stage {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        display: flex !important;
+        flex-direction: row !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen">
+
+  <!-- Thanh tiêu đề trên cùng -->
+  <header class="h-14 shrink-0 px-4 flex items-center justify-between bg-[#1c130e]/95 border-b border-white/10 text-[#f3ece2] z-20">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-8 h-8 rounded-lg bg-[#B93C2B] flex items-center justify-center text-white font-bold text-sm shrink-0">米</span>
+      <span class="font-semibold text-sm sm:text-base truncate">高平米卷——一碗家乡的味道</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <span id="slideCounter" class="text-xs sm:text-sm font-bold text-[#E07A2E] bg-[#E07A2E]/15 px-3 py-1 rounded-full">1 / 11</span>
+      <button id="pdfBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#E07A2E] hover:bg-[#c96a24] text-white text-xs sm:text-sm font-semibold transition cursor-pointer" title="Lưu thành file PDF">
+        🖨 <span class="hidden sm:inline">Lưu PDF</span>
+      </button>
+      <button id="fsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-[#B93C2B] text-white text-xs sm:text-sm font-medium transition cursor-pointer" title="Toàn màn hình">
+        ⛶ <span class="hidden sm:inline">Toàn màn hình</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sân khấu trình chiếu -->
+  <main id="stage" class="flex-1 w-full flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+
+    <!-- Slide 1: Trang bìa -->
+    <section class="slide active flex-col md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl h-full max-h-[640px] bg-[#2C1E16] text-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <div class="flex-1 flex flex-col justify-center w-full">
+        <p class="text-sm sm:text-base font-bold text-[#E07A2E] tracking-widest mb-3">中文K26B班 · 林孟天</p>
+        <h1 class="font-serif-sc text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-[#FAF6F0]">高平米卷</h1>
+        <p class="text-lg sm:text-2xl text-[#D6CCC2] mt-3">一碗家乡的味道</p>
+        <div class="w-16 h-1 bg-[#E07A2E] rounded-full mt-6"></div>
+      </div>
+      <div class="flex-1 w-full h-56 sm:h-72 md:h-96 rounded-2xl overflow-hidden shadow-xl bg-[#3a271d] shrink-0">
+        <img src="https://media.urbanistnetwork.com/saigoneer/article-images/2026/11/30/banh-cuon/22b.jpg" alt="热气腾腾的高平米卷" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/3a271d/faf6f0?text=Gao+Ping+Mi+Juan';" />
+      </div>
+    </section>
+
+    <!-- Slide 2: Câu hỏi mở đầu -->
+    <section class="slide flex-col items-center justify-center text-center w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <p class="text-sm sm:text-base font-bold text-[#B93C2B] tracking-widest mb-2">第一部分 · 开场</p>
+      <h2 class="font-serif-sc text-2xl sm:text-4xl md:text-5xl font-bold text-[#2C1E16] max-w-3xl mb-6 sm:mb-10">寒冷的早上，你最想吃什么？</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full max-w-4xl">
+        <div class="bg-white rounded-2xl p-5 sm:p-7 border border-[#E6DDD1] shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">🍜 米粉</h3>
+          <p class="text-sm sm:text-base text-[#6E5B4E]">热气腾腾的早餐粉</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 sm:p-7 border border-[#E6DDD1] shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">🥢 面条</h3>
+          <p class="text-sm sm:text-base text-[#6E5B4E]">暖胃又实在的选择</p>
+        </div>
+        <div class="bg-[#B93C2B] text-white rounded-2xl p-5 sm:p-7 shadow-md">
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">❤️ 家乡美食</h3>
+          <p class="text-sm sm:text-base text-[#faf0ec]">最熟悉、最温暖的味道</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: So sánh cách ăn -->
+    <section class="slide flex-col w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-6 sm:mb-10">高平米卷不一样！</h2>
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center">
+        <div class="bg-white rounded-2xl p-7 sm:p-10 border border-[#E6DDD1] shadow-sm">
+          <p class="text-sm font-bold text-[#6E5B4E] mb-2">其他地方</p>
+          <h3 class="text-3xl sm:text-4xl font-bold text-[#6E5B4E] mb-3">蘸鱼露吃</h3>
+          <p class="text-base sm:text-lg text-[#6E5B4E]">酸甜鱼露配冷粉，味道清爽。</p>
+        </div>
+        <div class="bg-[#B93C2B] text-white rounded-2xl p-7 sm:p-10 shadow-lg">
+          <p class="text-sm font-bold text-[#FADBD8] mb-2">高平特色</p>
+          <h3 class="text-3xl sm:text-4xl font-bold text-white mb-3">配热骨头汤</h3>
+          <p class="text-base sm:text-lg text-[#faf0ec]">热汤暖身，越吃越香，冬天最舒服！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Nguyên liệu -->
+    <section class="slide flex-col w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-5 sm:mb-8">第二部分 · 认识高平米卷：精选食材</h2>
+      <div class="flex-1 flex flex-col md:flex-row items-center gap-6 md:gap-10">
+        <div class="w-full md:flex-1 h-52 sm:h-72 md:h-96 rounded-2xl overflow-hidden shadow-lg bg-[#efe6da] shrink-0">
+          <img src="https://simplevietnamesefood.com/wp-content/uploads/2023/08/IMG_9048-Plate-of-steamed-rice-rolls.jpg" alt="高平米卷精选食材" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/efe6da/2c1e16?text=Nguyen+Lieu+Banh+Cuon';" />
+        </div>
+        <div class="w-full md:flex-1 flex flex-col gap-4">
+          <p class="text-lg sm:text-2xl font-bold text-[#C96A24]">一碗好吃的米卷，需要：</p>
+          <ul class="space-y-3 text-base sm:text-lg">
+            <li class="bg-white/80 border-l-4 border-[#C96A24] px-4 py-3 rounded-r-xl shadow-sm"><b>大米：</b>先泡米，再磨成米浆</li>
+            <li class="bg-white/80 border-l-4 border-[#C96A24] px-4 py-3 rounded-r-xl shadow-sm"><b>肉馅：</b>猪肉末、木耳、香葱</li>
+            <li class="bg-white/80 border-l-4 border-[#C96A24] px-4 py-3 rounded-r-xl shadow-sm"><b>汤底：</b>慢熬热乎乎的骨头汤</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Quy trình làm -->
+    <section class="slide flex-col w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-5 sm:mb-8">传统工艺：蒸粉与卷馅</h2>
+      <div class="flex-1 flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10">
+        <div class="w-full md:flex-1 flex flex-col gap-3.5">
+          <div class="bg-white border-l-4 border-[#B93C2B] p-4 rounded-xl shadow-sm">
+            <h3 class="text-lg sm:text-xl font-bold text-[#B93C2B]">01 磨浆蒸皮</h3>
+            <p class="text-sm sm:text-base text-[#6E5B4E] mt-1">米浆倒在蒸布上现蒸，薄白透亮。</p>
+          </div>
+          <div class="bg-white border-l-4 border-[#B93C2B] p-4 rounded-xl shadow-sm">
+            <h3 class="text-lg sm:text-xl font-bold text-[#B93C2B]">02 包入肉馅</h3>
+            <p class="text-sm sm:text-base text-[#6E5B4E] mt-1">放上炒香的肉末与木耳，香气四溢。</p>
+          </div>
+          <div class="bg-white border-l-4 border-[#B93C2B] p-4 rounded-xl shadow-sm">
+            <h3 class="text-lg sm:text-xl font-bold text-[#B93C2B]">03 趁热上桌</h3>
+            <p class="text-sm sm:text-base text-[#6E5B4E] mt-1">轻轻卷起，软滑弹嫩，浇上热汤。</p>
+          </div>
+        </div>
+        <div class="w-full md:flex-1 h-52 sm:h-72 md:h-96 rounded-2xl overflow-hidden shadow-lg bg-[#efe6da] shrink-0">
+          <img src="https://simplevietnamesefood.com/wp-content/uploads/2023/08/IMG_9048-Plate-of-steamed-rice-rolls.jpg" alt="传统蒸制米卷" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/efe6da/2c1e16?text=Trang+Banh+Cuon';" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Con số 4:00 - 5:30 -->
+    <section class="slide flex-col items-center justify-center text-center w-full max-w-6xl h-full max-h-[640px] bg-white rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-6 sm:mb-10">大家知道吗？一碗米卷的心思</h2>
+      <div class="flex flex-wrap items-center justify-center gap-10 sm:gap-20 my-4">
+        <div>
+          <div class="text-5xl sm:text-7xl md:text-8xl font-extrabold text-[#B93C2B] leading-none">4:00</div>
+          <div class="text-lg sm:text-2xl font-semibold text-[#2C1E16] mt-3">凌晨起床备料</div>
+        </div>
+        <div>
+          <div class="text-5xl sm:text-7xl md:text-8xl font-extrabold text-[#C96A24] leading-none">5:30</div>
+          <div class="text-lg sm:text-2xl font-semibold text-[#2C1E16] mt-3">清晨开始营业</div>
+        </div>
+      </div>
+      <p class="text-base sm:text-xl text-[#6E5B4E] mt-6 max-w-2xl">
+        看起来简单的一碗米卷，其实需要很多时间和心思。
+      </p>
+    </section>
+
+    <!-- Slide 7: Nước dùng xương & đồ ăn kèm -->
+    <section class="slide flex-col w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-5 sm:mb-8">第三部分 · 特别的吃法：热骨头汤</h2>
+      <div class="flex-1 flex flex-col md:flex-row items-center gap-6 md:gap-10">
+        <div class="w-full md:flex-1 h-52 sm:h-72 md:h-96 rounded-2xl overflow-hidden shadow-lg bg-[#efe6da] shrink-0">
+          <img src="https://media.urbanistnetwork.com/saigoneer/article-images/2026/11/30/banh-cuon/22b.jpg" alt="骨头汤与荷包蛋" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/efe6da/2c1e16?text=Nuoc+Dung+Xuong+Trung+Chan';" />
+        </div>
+        <div class="w-full md:flex-1 flex flex-col gap-4">
+          <p class="text-lg sm:text-2xl font-bold text-[#B93C2B]">冬日早上的温暖享受</p>
+          <ul class="space-y-3 text-base sm:text-lg">
+            <li class="bg-white/80 border-l-4 border-[#B93C2B] px-4 py-3 rounded-r-xl shadow-sm"><b>骨头汤：</b>香香热热，整个人很舒服</li>
+            <li class="bg-white/80 border-l-4 border-[#B93C2B] px-4 py-3 rounded-r-xl shadow-sm"><b>荷包蛋：</b>搭配热汤，口感更丰富</li>
+            <li class="bg-white/80 border-l-4 border-[#B93C2B] px-4 py-3 rounded-r-xl shadow-sm"><b>肉片配料：</b>根据口味自由添加</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Măng ớt chua cay -->
+    <section class="slide flex-col w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-5 sm:mb-8">灵魂配料：酸辣辣椒笋</h2>
+      <div class="flex-1 flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10">
+        <div class="w-full md:flex-1 flex flex-col gap-4">
+          <p class="text-lg sm:text-2xl font-bold text-[#C96A24]">又酸又辣，让米卷更好吃</p>
+          <div class="bg-white border border-[#E6DDD1] rounded-2xl p-5 shadow-sm">
+            <p class="text-base sm:text-xl font-semibold text-[#2C1E16]">米卷软软的 + 骨头汤香香的 + 辣椒笋又酸又辣</p>
+          </div>
+          <p class="text-sm sm:text-lg text-[#6E5B4E] leading-relaxed">
+            几种不同的味道放在一起，就变成了高平米卷特别的味道！
+          </p>
+        </div>
+        <div class="w-full md:flex-1 h-52 sm:h-72 md:h-96 rounded-2xl overflow-hidden shadow-lg bg-[#efe6da] shrink-0">
+          <img src="https://ctproduce.us/storage/media/EYcOJJdpqV7gOQegZ4E3XGE3vGa1lyMdDyt6kVMS.webp" alt="酸辣辣椒笋" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/efe6da/2c1e16?text=Mang+Ot+Chua+Cay';" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Ký ức quê hương -->
+    <section class="slide flex-col w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-5 sm:mb-8">第四部分 · 一碗米卷，一份家乡记忆</h2>
+      <div class="flex-1 flex flex-col md:flex-row items-center gap-6 md:gap-10">
+        <div class="w-full md:flex-1 h-52 sm:h-72 md:h-96 rounded-2xl overflow-hidden shadow-lg bg-[#efe6da] shrink-0">
+          <img src="https://caobangecotravel.com/upload_images/images/2025/10/06/z7086804748815_cab513937a1b8e4e10a72e4b2ee1f5ba.jpg" alt="高平街头早餐店" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/efe6da/2c1e16?text=Quan+An+Sang+Cao+Bang';" />
+        </div>
+        <div class="w-full md:flex-1 flex flex-col gap-4">
+          <p class="text-lg sm:text-2xl font-bold text-[#B93C2B]">想念的不只是米卷，还有家乡生活</p>
+          <ul class="space-y-3 text-base sm:text-lg">
+            <li class="bg-white/80 border-l-4 border-[#C96A24] px-4 py-3 rounded-r-xl shadow-sm"><b>家乡小饭店：</b>寒冷早上最熟悉的温暖</li>
+            <li class="bg-white/80 border-l-4 border-[#C96A24] px-4 py-3 rounded-r-xl shadow-sm"><b>热骨头汤：</b>一口喝下去的安心味道</li>
+            <li class="bg-white/80 border-l-4 border-[#C96A24] px-4 py-3 rounded-r-xl shadow-sm"><b>家人陪伴：</b>一起吃早餐的美好日子</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Lời mời đến Cao Bằng -->
+    <section class="slide flex-col w-full max-w-6xl h-full max-h-[640px] bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-y-auto slide-scroll">
+      <h2 class="font-serif-sc text-2xl sm:text-4xl font-bold text-[#2C1E16] mb-5 sm:mb-8">第五部分 · 从美食认识高平</h2>
+      <div class="flex-1 flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10">
+        <div class="w-full md:flex-1 flex flex-col gap-4">
+          <p class="text-lg sm:text-2xl font-bold text-[#B93C2B]">先尝美食，再看地图</p>
+          <p class="text-base sm:text-xl text-[#2C1E16] leading-relaxed">
+            欢迎大家有机会来高平，尝一尝软软的米卷，喝一口香香的骨头汤，感受高平的美食和高平人的热情！
+          </p>
+        </div>
+        <div class="w-full md:flex-1 h-52 sm:h-72 md:h-96 rounded-2xl overflow-hidden shadow-lg bg-[#efe6da] shrink-0">
+          <img src="https://images.vietnam.travel/inline-images/Cao_Bang-Ban_Gioc_Waterfall-0014%20text.jpg" alt="高平板约瀑布风光" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/efe6da/2c1e16?text=Thac+Ban+Gioc+Cao+Bang';" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Cảm ơn -->
+    <section class="slide flex-col items-center justify-center text-center w-full max-w-6xl h-full max-h-[640px] bg-[#2C1E16] text-[#FAF6F0] rounded-2xl p-6 sm:p-10 md:p-14 shadow-2xl">
+      <p class="text-base sm:text-xl font-bold text-[#E07A2E] tracking-widest mb-4">一碗米卷 · 一份家乡的味道</p>
+      <h1 class="font-serif-sc text-4xl sm:text-6xl md:text-7xl font-bold text-[#FAF6F0]">谢谢大家！</h1>
+      <p class="text-lg sm:text-2xl text-[#D6CCC2] mt-6">中文K26B班 · 林孟天</p>
+    </section>
+
+  </main>
+
+  <!-- Thanh điều hướng dưới cùng -->
+  <footer class="h-16 shrink-0 px-4 flex items-center justify-between gap-3 bg-[#1c130e]/95 border-t border-white/10 z-20">
+    <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#B93C2B] hover:bg-[#cf4633] disabled:opacity-35 text-white text-xs sm:text-sm font-semibold transition min-w-[84px] cursor-pointer disabled:cursor-not-allowed">
+      ← 前一页
+    </button>
+    <div id="dots" class="flex items-center gap-1.5 overflow-x-auto max-w-[55%] py-1"></div>
+    <button id="nextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#B93C2B] hover:bg-[#cf4633] disabled:opacity-35 text-white text-xs sm:text-sm font-semibold transition min-w-[84px] cursor-pointer disabled:cursor-not-allowed">
+      下一页 →
+    </button>
+  </footer>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var counter = document.getElementById('slideCounter');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var dotsWrap = document.getElementById('dots');
+      var fsBtn = document.getElementById('fsBtn');
+      var pdfBtn = document.getElementById('pdfBtn');
+      var stage = document.getElementById('stage');
+      var current = 0;
+
+      slides.forEach(function (_, idx) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'h-2.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 ' + (idx === 0 ? 'w-6 bg-[#E07A2E]' : 'w-2.5 bg-white/30');
+        dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
+        dot.addEventListener('click', function () { goTo(idx); });
+        dotsWrap.appendChild(dot);
+      });
+
+      var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('button'));
+
+      function goTo(index) {
+        if (index < 0 || index >= slides.length) return;
+        slides[current].classList.remove('active');
+        dots[current].className = 'h-2.5 w-2.5 rounded-full bg-white/30 transition-all duration-200 cursor-pointer shrink-0';
+
+        current = index;
+        slides[current].classList.add('active');
+        slides[current].scrollTop = 0;
+        dots[current].className = 'h-2.5 w-6 rounded-full bg-[#E07A2E] transition-all duration-200 cursor-pointer shrink-0';
+
+        counter.textContent = (current + 1) + ' / ' + slides.length;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+      }
+
+      prevBtn.addEventListener('click', function () { goTo(current - 1); });
+      nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(current - 1);
+        }
+      });
+
+      var touchStartX = 0;
+      stage.addEventListener('touchstart', function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) goTo(current + 1);
+          else goTo(current - 1);
+        }
+      }, { passive: true });
+
+      fsBtn.addEventListener('click', function () {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+          document.exitFullscreen().catch(function () {});
+        }
+      });
+
+      if (pdfBtn) {
+        pdfBtn.addEventListener('click', function () {
+          try {
+            window.focus();
+            window.print();
+          } catch (e) {
+            showPrintTip();
+          }
+          setTimeout(function () {
+            showPrintTip();
+          }, 600);
+        });
+      }
+
+      function showPrintTip() {
+        var existing = document.getElementById('printTipBanner');
+        if (existing) return;
+        var tip = document.createElement('div');
+        tip.id = 'printTipBanner';
+        tip.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-[#2C1E16] text-[#FAF6F0] border border-[#E07A2E] rounded-2xl p-4 shadow-2xl text-xs sm:text-sm leading-relaxed';
+        tip.innerHTML =
+          '<div class="flex items-start justify-between gap-3">' +
+            '<div>' +
+              '<p class="font-bold text-[#E07A2E] mb-1">Cách lưu thành file PDF:</p>' +
+              '<p>• <b>Máy tính:</b> Nhấn <b>Ctrl + P</b> (hoặc Cmd + P) → chọn <b>Lưu dưới dạng PDF</b>.</p>' +
+              '<p>• <b>Điện thoại:</b> Mở file bằng <b>Chrome / Safari</b> → bấm menu <b>⋮</b> (hoặc nút Chia sẻ) → chọn <b>In</b> → <b>Lưu dưới dạng PDF</b>.</p>' +
+            '</div>' +
+            '<button type="button" id="closePrintTip" class="text-[#FAF6F0]/70 hover:text-white font-bold text-base leading-none cursor-pointer">✕</button>' +
+          '</div>';
+        document.body.appendChild(tip);
+        document.getElementById('closePrintTip').addEventListener('click', function () {
+          tip.remove();
+        });
+      }
+
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>
