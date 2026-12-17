@@ -226,6 +226,7 @@
           id: 'part1',
           label: 'Phần 1',
           audioSrc: 'audio/part1.mp3',
+          fallbackAudioSrc: 'part1.mp3',
           badge: '第一部分',
           titleZh: '第一部分：开场——猜猜这是什么美食？',
           titleVi: 'Mở đầu — Đoán xem đây là món ngon gì?',
@@ -292,6 +293,7 @@
           id: 'part2',
           label: 'Phần 2',
           audioSrc: 'audio/part2.mp3',
+          fallbackAudioSrc: 'part2.mp3',
           badge: '第二部分',
           titleZh: '第二部分：认识高平米卷——有什么特别？',
           titleVi: 'Tìm hiểu bánh cuốn Cao Bằng — Có gì đặc biệt?',
@@ -340,6 +342,7 @@
           id: 'part3',
           label: 'Phần 3',
           audioSrc: 'audio/part3.mp3',
+          fallbackAudioSrc: 'part3.mp3',
           badge: '第三部分',
           titleZh: '第三部分：特别的吃法——为什么让人难忘？',
           titleVi: 'Cách ăn đặc biệt — Vì sao khiến người ta khó quên?',
@@ -394,6 +397,7 @@
           id: 'part4',
           label: 'Phần 4',
           audioSrc: 'audio/part4.mp3',
+          fallbackAudioSrc: 'part4.mp3',
           badge: '第四部分',
           titleZh: '第四部分：一碗米卷，一份家乡的记忆',
           titleVi: 'Một bát bánh cuốn, một miền ký ức quê hương',
@@ -436,6 +440,7 @@
           id: 'part5',
           label: 'Phần 5',
           audioSrc: 'audio/part5.mp3',
+          fallbackAudioSrc: 'part5.mp3',
           badge: '第五部分',
           titleZh: '第五部分：结束语——从美食认识高平',
           titleVi: 'Lời kết — Hiểu về Cao Bằng từ ẩm thực',
@@ -485,6 +490,8 @@
       var flatSentences = [];
       var partMetaMap = {};
       var partAudioState = {};
+      var audioSourceStage = {};
+      var activeAudioSrcMap = {};
       var isPlayingAll = false;
       var activePartRange = null; // { id, label, start, end }
       var activeHtmlAudioId = null;
@@ -584,11 +591,30 @@
         }
       }
 
-      // Kiểm tra file MP3 cho từng phần (trên HTTP/HTTPS kết hợp sự kiện native của <audio>)
+      // Gắn nguồn audio và cập nhật nhãn đường dẫn
+      function applyPartAudioSrc(sec, src, stage) {
+        var partId = sec.id;
+        var audioEl = document.getElementById('audio-player-' + partId);
+        var pathEl = document.getElementById('audio-path-' + partId);
+        audioSourceStage[partId] = stage;
+        activeAudioSrcMap[partId] = src;
+        if (pathEl) pathEl.textContent = src;
+        if (audioEl) {
+          audioEl.src = src;
+          try {
+            audioEl.load();
+          } catch (e) {}
+        }
+      }
+
+      // Kiểm tra file MP3 cho từng phần (ưu tiên audio/partX.mp3, tự động thử partX.mp3 ở thư mục gốc)
       function bindPartAudioEvents(sec) {
         var partId = sec.id;
         var audioEl = document.getElementById('audio-player-' + partId);
         if (!audioEl) return;
+
+        audioSourceStage[partId] = 0;
+        activeAudioSrcMap[partId] = sec.audioSrc;
 
         audioEl.addEventListener('loadedmetadata', function () {
           setPartAudioState(partId, 'ready');
@@ -597,14 +623,19 @@
           setPartAudioState(partId, 'ready');
         });
         audioEl.addEventListener('error', function () {
-          setPartAudioState(partId, 'missing');
+          if (audioSourceStage[partId] === 0 && sec.fallbackAudioSrc) {
+            applyPartAudioSrc(sec, sec.fallbackAudioSrc, 1);
+          } else {
+            audioSourceStage[partId] = 2;
+            setPartAudioState(partId, 'missing');
+          }
         });
 
         audioEl.addEventListener('play', function () {
           stopTTSOnly();
           pauseAllHtmlAudio(partId);
           activeHtmlAudioId = partId;
-          updateStatusUI(true, 'Đang phát ' + sec.label + ' (' + sec.audioSrc + ')');
+          updateStatusUI(true, 'Đang phát ' + sec.label + ' (' + (activeAudioSrcMap[partId] || sec.audioSrc) + ')');
         });
 
         audioEl.addEventListener('pause', function () {
@@ -624,28 +655,45 @@
           }
         });
 
-        // Kiểm tra nhanh bằng HEAD khi chạy trên HTTP/HTTPS (GitHub Pages / localhost)
-        try {
-          var proto = window.location && window.location.protocol;
-          if ((proto === 'http:' || proto === 'https:') && typeof window.fetch === 'function') {
-            window.fetch(sec.audioSrc, { method: 'HEAD', cache: 'no-cache' })
-              .then(function (res) {
-                if (!res.ok) {
-                  setPartAudioState(partId, 'missing');
-                  return;
-                }
-                var ct = (res.headers.get('content-type') || '').toLowerCase();
-                if (ct && ct.indexOf('text/html') !== -1) {
-                  setPartAudioState(partId, 'missing');
-                } else {
-                  setPartAudioState(partId, 'ready');
-                }
-              })
-              .catch(function () {
-                // Giữ cơ chế phát hiện qua sự kiện <audio> nếu fetch bị chặn
-              });
-          }
-        } catch (err) {}
+        // Trên HTTP/HTTPS (GitHub Pages / localhost), kiểm tra tuần tự bằng HEAD trước khi gán src để tránh xung đột
+        var proto = window.location && window.location.protocol;
+        if ((proto === 'http:' || proto === 'https:') && typeof window.fetch === 'function') {
+          var isValidAudioResp = function (res) {
+            if (!res || !res.ok) return false;
+            var ct = (res.headers.get('content-type') || '').toLowerCase();
+            return !ct || ct.indexOf('text/html') === -1;
+          };
+
+          window.fetch(sec.audioSrc, { method: 'HEAD', cache: 'no-cache' })
+            .then(function (res) {
+              if (isValidAudioResp(res)) {
+                applyPartAudioSrc(sec, sec.audioSrc, 0);
+                setPartAudioState(partId, 'ready');
+                return;
+              }
+              if (!sec.fallbackAudioSrc) {
+                applyPartAudioSrc(sec, sec.audioSrc, 2);
+                setPartAudioState(partId, 'missing');
+                return;
+              }
+              return window.fetch(sec.fallbackAudioSrc, { method: 'HEAD', cache: 'no-cache' })
+                .then(function (res2) {
+                  if (isValidAudioResp(res2)) {
+                    applyPartAudioSrc(sec, sec.fallbackAudioSrc, 1);
+                    setPartAudioState(partId, 'ready');
+                  } else {
+                    applyPartAudioSrc(sec, sec.audioSrc, 2);
+                    setPartAudioState(partId, 'missing');
+                  }
+                });
+            })
+            .catch(function () {
+              applyPartAudioSrc(sec, sec.audioSrc, 0);
+            });
+        } else {
+          // Mở trực tiếp qua file:// sẽ dùng sự kiện error/loadedmetadata của <audio>
+          applyPartAudioSrc(sec, sec.audioSrc, 0);
+        }
       }
 
       // Render toàn bộ 5 phần ngay lập tức
@@ -692,7 +740,7 @@
                   '<i class="fa-solid fa-headphones text-xs"></i>' +
                 '</span>' +
                 '<span class="text-xs sm:text-sm font-semibold text-espresso">Audio ' + escapeHtml(sec.label.toLowerCase()) + '</span>' +
-                '<code class="text-[11px] text-muted bg-cream px-1.5 py-0.5 rounded border border-sand">' + escapeHtml(sec.audioSrc) + '</code>' +
+                '<code id="audio-path-' + sec.id + '" class="text-[11px] text-muted bg-cream px-1.5 py-0.5 rounded border border-sand">' + escapeHtml(sec.audioSrc) + '</code>' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-2">' +
                 '<span id="audio-badge-' + sec.id + '" class="inline-flex items-center gap-1 text-[11px] font-medium text-muted bg-cream px-2.5 py-0.5 rounded-full border border-sand">' +
@@ -705,7 +753,7 @@
                 '</button>' +
               '</div>' +
             '</div>' +
-            '<audio id="audio-player-' + sec.id + '" controls preload="metadata" src="' + escapeHtml(sec.audioSrc) + '" class="w-full h-10 rounded-lg">' +
+            '<audio id="audio-player-' + sec.id + '" controls preload="metadata" class="w-full h-10 rounded-lg">' +
               'Trình duyệt của bạn không hỗ trợ phát file audio MP3.' +
             '</audio>';
           card.appendChild(audioBar);
