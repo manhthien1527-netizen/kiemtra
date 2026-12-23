@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện Viết Chữ Hán (Bài 1–19 · Chấm Nét &amp; Thứ Tự Nét)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --bg: #fdf6ec;
+      --surface: #fffdf9;
+      --surface-2: #f7ecda;
+      --text: #2c1e16;
+      --muted: #6e5849;
+      --primary: #b81d24;
+      --primary-dark: #8c1419;
+      --gold: #c9922b;
+      --gold-soft: #f5e6c4;
+      --border: #e5d2b5;
+      --grid-line: #d96b6b;
+      --ok: #1f7a4c;
+      --bad: #b81d24;
+      --shadow: 0 6px 20px rgba(80, 42, 18, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #16110e;
+      --surface: #211915;
+      --surface-2: #2c211b;
+      --text: #f5ebe0;
+      --muted: #bfa995;
+      --primary: #e04f55;
+      --primary-dark: #c0393f;
+      --gold: #e0a943;
+      --gold-soft: #3b2d18;
+      --border: #3d2f27;
+      --grid-line: #8c3f43;
+      --ok: #4cc38a;
+      --bad: #f26c72;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff8ee;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif;
+      font-size: 1.45rem;
+    }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.92rem; }
+    .theme-btn {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 18px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .top-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .char-badge {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .char-big {
+      font-family: 'Noto Serif SC', 'Noto Sans SC', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .char-meta .pinyin {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .char-meta .meaning {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .lesson-tag {
+      background: var(--gold-soft);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .lesson-tag { color: var(--gold); }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .status-msg.ok { color: var(--ok); }
+    .status-msg.bad { color: var(--bad); }
+    .stats-inline {
+      display: flex;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .stats-inline strong { color: var(--text); }
+    .board-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+    .tianzi-box {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      background: var(--surface);
+      border: 3px solid var(--primary);
+      border-radius: 8px;
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(184, 29, 36, 0.12);
+    }
+    .tianzi-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(217, 107, 107, 0.32) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(217, 107, 107, 0.32) 50%, transparent calc(50% + 0.5px));
+    }
+    #writerTarget {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #fallbackCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: none;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-row-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .example-box {
+      margin-top: 12px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      font-size: 0.94rem;
+    }
+    .search-box {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .char-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 7px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .char-item {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans SC', serif;
+      font-size: 1.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .char-item:hover { border-color: var(--gold); }
+    .char-item.active {
+      background: var(--gold-soft);
+      border: 2px solid var(--primary);
+      font-weight: 700;
+    }
+    .char-item.done::after {
+      content: "✓";
+      position: absolute;
+      top: 2px;
+      right: 5px;
+      font-size: 0.7rem;
+      color: #1f7a4c;
+      font-weight: 800;
+    }
+    .progress-mini {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Luyện Viết Chữ Hán — Bài 1–19</h1>
+    <p id="heroSub">Đang tải danh sách chữ · Chấm đúng/sai nét &amp; thứ tự nét (Hanzi Writer)</p>
+    <button type="button" class="theme-btn" id="themeBtn">Tối / Sáng</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="top-info">
+        <div class="char-badge">
+          <div class="char-big" id="charBig">你</div>
+          <div class="char-meta">
+            <div class="pinyin" id="charPinyin">nǐ</div>
+            <div class="meaning" id="charMeaning">bạn, anh, chị</div>
+          </div>
+        </div>
+        <div class="lesson-tag" id="charLesson">Bài 1–5</div>
+      </div>
+
+      <div class="status-bar">
+        <span class="status-msg" id="statusMsg">Hãy viết từng nét theo đúng thứ tự vào ô vuông!</span>
+        <div class="stats-inline">
+          <span>Nét: <strong id="strokeNum">0</strong>/<strong id="strokeTotal">?</strong></span>
+          <span>Sai: <strong id="mistakeCount">0</strong></span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="tianzi-box">
+          <div class="tianzi-grid"></div>
+          <div id="writerTarget"></div>
+          <canvas id="fallbackCanvas" width="300" height="300"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="quizBtn">Kiểm tra viết</button>
+        <button type="button" class="btn btn-gold" id="animateBtn">Xem thứ tự nét</button>
+        <button type="button" class="btn" id="toggleOutlineBtn">Ẩn/Hiện chữ mờ</button>
+        <button type="button" class="btn" id="speakBtn">Đọc âm</button>
+        <button type="button" class="btn btn-ok" id="markDoneBtn">Đánh dấu đã thuộc</button>
+      </div>
+
+      <div class="btn-row-nav">
+        <button type="button" class="btn" id="prevBtn">← Chữ trước</button>
+        <span id="idxText" style="font-size:0.9rem;color:var(--muted);font-weight:600;">1 / 1</span>
+        <button type="button" class="btn" id="nextBtn">Chữ sau →</button>
+      </div>
+
+      <div class="example-box">
+        <strong>Từ ghép / Câu mẫu:</strong> <span id="charExample">你好 (nǐ hǎo) — xin chào</span>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="progress-mini">
+        <span>Danh sách chữ</span>
+        <span>Đã thuộc: <strong id="doneStat">0</strong>/<span id="totalStat">0</span></span>
+      </div>
+      <input type="text" class="search-box" id="searchInput" placeholder="Tìm theo chữ Hán, pinyin hoặc nghĩa...">
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="chip active" data-filter="all">Tất cả</button>
+        <button type="button" class="chip" data-filter="1-5">Bài 1–5</button>
+        <button type="button" class="chip" data-filter="6-11">Bài 6–11</button>
+        <button type="button" class="chip" data-filter="12-14">Bài 12–14</button>
+        <button type="button" class="chip" data-filter="15-17">Bài 15–17</button>
+        <button type="button" class="chip" data-filter="18-19">Bài 18–19</button>
+      </div>
+      <div class="char-list" id="charList"></div>
+    </aside>
+  </main>
+
+  <script>
+    const DONE_KEY = 'viet_han_ngu_1_19_done_v3';
+
+    const rawChars = [
+      // Bài 1–5
+      ['你','nǐ','bạn, anh, chị','Bài 1–5','1-5','你好 (nǐ hǎo) — xin chào'],
+      ['好','hǎo','tốt, khỏe, hay','Bài 1–5','1-5','很好 (hěn hǎo) — rất tốt'],
+      ['您','nín','ngài, ông, bà (kính ngữ)','Bài 1–5','1-5','您好 (nín hǎo) — kính chào'],
+      ['们','men','hậu tố số nhiều','Bài 1–5','1-5','你们 (nǐmen) — các bạn'],
+      ['对','duì','đúng, phải','Bài 1–5','1-5','对不起 (duìbuqǐ) — xin lỗi'],
+      ['不','bù','không','Bài 1–5','1-5','不用 (bù yòng) — không cần'],
+      ['起','qǐ','dậy, đứng lên','Bài 1–5','1-5','对不起 — xin lỗi'],
+      ['没','méi','không, chưa có','Bài 1–5','1-5','没关系 (méi guānxi) — không sao'],
+      ['关','guān','đóng, liên quan','Bài 1–5','1-5','没关系 — không sao'],
+      ['系','xì','hệ, quan hệ','Bài 1–5','1-5','没关系 — không sao'],
+      ['请','qǐng','mời, xin','Bài 1–5','1-5','请问 (qǐngwèn) — xin hỏi'],
+      ['问','wèn','hỏi','Bài 1–5','1-5','请问 — xin hỏi'],
+      ['贵','guì','quý, đắt','Bài 1–5','1-5','贵姓 (guìxìng) — quý danh'],
+      ['姓','xìng','họ','Bài 1–5','1-5','你姓什么？— bạn họ gì?'],
+      ['叫','jiào','gọi là, tên là','Bài 1–5','1-5','我叫小林 — tôi tên Tiểu Lâm'],
+      ['什','shén','gì (từ ghép)','Bài 1–5','1-5','什么 (shénme) — cái gì'],
+      ['么','me','trợ từ nghi vấn','Bài 1–5','1-5','什么 — cái gì'],
+      ['哪','nǎ','nào, đâu','Bài 1–5','1-5','哪国人？— người nước nào?'],
+      ['国','guó','nước, quốc gia','Bài 1–5','1-5','中国 (Zhōngguó) — Trung Quốc'],
+      ['人','rén','người','Bài 1–5','1-5','中国人 — người Trung Quốc'],
+      ['老','lǎo','già, lâu năm','Bài 1–5','1-5','老师 (lǎoshī) — thầy/cô giáo'],
+      ['师','shī','thầy, giáo viên','Bài 1–5','1-5','老师 — thầy/cô giáo'],
+      ['我','wǒ','tôi, mình','Bài 1–5','1-5','我们 (wǒmen) — chúng tôi'],
+      ['是','shì','là, đúng','Bài 1–5','1-5','我是学生 — tôi là sinh viên'],
+      ['学','xué','học','Bài 1–5','1-5','学习 (xuéxí) — học tập'],
+      ['生','shēng','sinh, học sinh','Bài 1–5','1-5','留学生 — lưu học sinh'],
+      ['英','yīng','Anh','Bài 1–5','1-5','英语 (Yīngyǔ) — tiếng Anh'],
+      ['语','yǔ','ngôn ngữ','Bài 1–5','1-5','汉语 (Hànyǔ) — tiếng Hán'],
+      ['汉','hàn','Hán, tiếng Trung','Bài 1–5','1-5','汉语 — tiếng Hán'],
+      ['日','rì','Nhật, ngày','Bài 1–5','1-5','日语 (Rìyǔ) — tiếng Nhật'],
+      ['韩','hán','Hàn','Bài 1–5','1-5','韩语 (Hányǔ) — tiếng Hàn'],
+      ['法','fǎ','Pháp, luật','Bài 1–5','1-5','法语 (Fǎyǔ) — tiếng Pháp'],
+      ['美','měi','Mỹ, đẹp','Bài 1–5','1-5','美国 (Měiguó) — Mỹ'],
+      ['忙','máng','bận','Bài 1–5','1-5','很忙 (hěn máng) — rất bận'],
+      ['吗','ma','trợ từ hỏi','Bài 1–5','1-5','你好吗？— bạn khỏe không?'],
+      ['很','hěn','rất','Bài 1–5','1-5','很好 — rất tốt'],
+      ['太','tài','quá, rất','Bài 1–5','1-5','太好了 — tốt quá'],
+      ['爸','bà','bố, ba','Bài 1–5','1-5','爸爸 (bàba) — bố'],
+      ['妈','mā','mẹ, má','Bài 1–5','1-5','妈妈 (māma) — mẹ'],
+      ['男','nán','nam, con trai','Bài 1–5','1-5','男人 — đàn ông'],
+      ['女','nǚ','nữ, con gái','Bài 1–5','1-5',"女儿 (nǚ'ér) — con gái"],
+
+      // Bài 6–11
+      ['要','yào','muốn, cần, sắp','Bài 6–11','6-11','要什么？— muốn gì?'],
+      ['茶','chá','trà','Bài 6–11','6-11','喝茶 (hē chá) — uống trà'],
+      ['啤','pí','bia','Bài 6–11','6-11','啤酒 (píjiǔ) — bia'],
+      ['酒','jiǔ','rượu, bia','Bài 6–11','6-11','啤酒 — bia'],
+      ['想','xiǎng','muốn, nghĩ, nhớ','Bài 6–11','6-11','我想喝水 — tôi muốn uống nước'],
+      ['吃','chī','ăn','Bài 6–11','6-11','吃饭 (chīfàn) — ăn cơm'],
+      ['米','mǐ','gạo, cơm, mét','Bài 6–11','6-11','米饭 (mǐfàn) — cơm trắng'],
+      ['饭','fàn','cơm, bữa ăn','Bài 6–11','6-11','吃饭 — ăn cơm'],
+      ['馒','mán','bánh màn thầu','Bài 6–11','6-11','馒头 (mántou) — bánh màn thầu'],
+      ['头','tóu','đầu','Bài 6–11','6-11','馒头 — bánh màn thầu'],
+      ['这','zhè','này, đây','Bài 6–11','6-11','这儿 (zhèr) — đây'],
+      ['那','nà','kia, đó','Bài 6–11','6-11','那儿 (nàr) — kia'],
+      ['个','gè','lượng từ chung','Bài 6–11','6-11','一个 — một cái'],
+      ['杯','bēi','ly, cốc','Bài 6–11','6-11','一杯茶 — một ly trà'],
+      ['瓶','píng','chai, bình','Bài 6–11','6-11','一瓶水 — một chai nước'],
+      ['碗','wǎn','bát, chén','Bài 6–11','6-11','一碗米饭 — một bát cơm'],
+      ['家','jiā','gia đình, nhà','Bài 6–11','6-11','我家 — nhà tôi'],
+      ['有','yǒu','có','Bài 6–11','6-11','有几口人？— có mấy người?'],
+      ['几','jǐ','mấy','Bài 6–11','6-11','几点？— mấy giờ?'],
+      ['口','kǒu','nhân khẩu, miệng','Bài 6–11','6-11','三口人 — ba người'],
+      ['姐','jiě','chị gái','Bài 6–11','6-11','姐姐 — chị gái'],
+      ['哥','gē','anh trai','Bài 6–11','6-11','哥哥 — anh trai'],
+      ['弟','dì','em trai','Bài 6–11','6-11','弟弟 — em trai'],
+      ['妹','mèi','em gái','Bài 6–11','6-11','妹妹 — em gái'],
+      ['会','huì','biết, sẽ','Bài 6–11','6-11','会说汉语 — biết nói tiếng Trung'],
+      ['说','shuō','nói','Bài 6–11','6-11','说话 — nói chuyện'],
+      ['做','zuò','làm','Bài 6–11','6-11','做什么？— làm gì?'],
+      ['工','gōng','công, làm','Bài 6–11','6-11','工作 (gōngzuò) — công việc'],
+      ['作','zuò','tác, làm','Bài 6–11','6-11','工作 — công việc'],
+      ['医','yī','y, chữa bệnh','Bài 6–11','6-11','医生 (yīshēng) — bác sĩ'],
+      ['院','yuàn','viện','Bài 6–11','6-11','医院 (yīyuàn) — bệnh viện'],
+      ['去','qù','đi','Bài 6–11','6-11','去银行 — đi ngân hàng'],
+      ['来','lái','đến','Bài 6–11','6-11','来这儿 — đến đây'],
+      ['回','huí','về, quay lại','Bài 6–11','6-11','回家 (huí jiā) — về nhà'],
+      ['看','kàn','nhìn, xem, đọc','Bài 6–11','6-11','看书 — đọc sách'],
+      ['听','tīng','nghe','Bài 6–11','6-11','听音乐 — nghe nhạc'],
+      ['写','xiě','viết','Bài 6–11','6-11','写汉字 — viết chữ Hán'],
+      ['字','zì','chữ','Bài 6–11','6-11','汉字 (hànzì) — chữ Hán'],
+      ['读','dú','đọc','Bài 6–11','6-11','读书 — đọc sách'],
+
+      // Bài 12–14
+      ['大','dà','to, lớn','Bài 12–14','12-14','大学 — đại học'],
+      ['校','xiào','trường học','Bài 12–14','12-14','学校 — trường học'],
+      ['教','jiāo','dạy học','Bài 12–14','12-14','教学楼 — giảng đường'],
+      ['楼','lóu','tòa nhà, lầu','Bài 12–14','12-14','楼上 — trên lầu'],
+      ['图','tú','bản đồ, đồ hình','Bài 12–14','12-14','图书馆 — thư viện'],
+      ['书','shū','sách','Bài 12–14','12-14','看书 — đọc sách'],
+      ['馆','guǎn','quán, nhà','Bài 12–14','12-14','咖啡馆 — quán cà phê'],
+      ['宿','sù','trọ, ở lại','Bài 12–14','12-14','宿舍 — ký túc xá'],
+      ['舍','shè','nhà ở, xá','Bài 12–14','12-14','宿舍楼 — tòa ký túc xá'],
+      ['食','shí','ăn, thực phẩm','Bài 12–14','12-14','食堂 — nhà ăn'],
+      ['堂','táng','phòng lớn','Bài 12–14','12-14','在食堂吃饭 — ăn ở nhà ăn'],
+      ['昨','zuó','hôm qua','Bài 12–14','12-14','昨天 — hôm qua'],
+      ['今','jīn','nay','Bài 12–14','12-14','今天 — hôm nay'],
+      ['明','míng','sáng, mai','Bài 12–14','12-14','明天 — ngày mai'],
+      ['星','xīng','sao, tuần','Bài 12–14','12-14','星期三 — thứ tư'],
+      ['期','qī','kỳ, tuần','Bài 12–14','12-14','下星期 — tuần sau'],
+      ['周','zhōu','tuần','Bài 12–14','12-14','周末 — cuối tuần'],
+      ['末','mò','cuối','Bài 12–14','12-14','周末 — cuối tuần'],
+      ['常','cháng','thường xuyên','Bài 12–14','12-14','常常 — thường xuyên'],
+      ['买','mǎi','mua','Bài 12–14','12-14','买东西 — mua đồ'],
+      ['卖','mài','bán','Bài 12–14','12-14','卖书 — bán sách'],
+      ['钱','qián','tiền','Bài 12–14','12-14','换钱 — đổi tiền'],
+      ['换','huàn','đổi','Bài 12–14','12-14','换钱 — đổi tiền'],
+      ['块','kuài','đồng (tiền)','Bài 12–14','12-14','十块钱 — mười đồng'],
+      ['毛','máo','hào','Bài 12–14','12-14','五毛钱 — năm hào'],
+      ['多','duō','nhiều','Bài 12–14','12-14','多少钱？— bao nhiêu tiền?'],
+      ['少','shǎo','ít','Bài 12–14','12-14','不少 — không ít'],
+      ['便','pián','rẻ, tiện','Bài 12–14','12-14','便宜 — rẻ'],
+      ['宜','yí','thích hợp, rẻ','Bài 12–14','12-14','很便宜 — rất rẻ'],
+      ['新','xīn','mới','Bài 12–14','12-14','新书 — sách mới'],
+      ['旧','jiù','cũ','Bài 12–14','12-14','旧车 — xe cũ'],
+      ['箱','xiāng','vali, hòm','Bài 12–14','12-14','箱子 — vali'],
+      ['药','yào','thuốc','Bài 12–14','12-14','中药 — thuốc Trung'],
+
+      // Bài 15–17
+      ['骑','qí','cưỡi, đạp xe','Bài 15–17','15-17','骑自行车 — đạp xe đạp'],
+      ['自','zì','tự, bản thân','Bài 15–17','15-17','自行车 — xe đạp'],
+      ['行','xíng','đi, được','Bài 15–17','15-17','银行 — ngân hàng'],
+      ['车','chē','xe','Bài 15–17','15-17','汽车 — ô tô'],
+      ['汽','qì','hơi, ô tô','Bài 15–17','15-17','公共汽车 — xe buýt'],
+      ['坐','zuò','ngồi, đi xe','Bài 15–17','15-17','坐地铁 — đi tàu điện ngầm'],
+      ['公','gōng','công cộng','Bài 15–17','15-17','公园 — công viên'],
+      ['共','gòng','chung, cùng','Bài 15–17','15-17','一共 — tổng cộng'],
+      ['园','yuán','vườn, công viên','Bài 15–17','15-17','公园 — công viên'],
+      ['地','dì','đất, địa','Bài 15–17','15-17','地铁 — tàu điện ngầm'],
+      ['铁','tiě','sắt','Bài 15–17','15-17','地铁站 — ga tàu điện ngầm'],
+      ['火','huǒ','lửa','Bài 15–17','15-17','火车 — tàu hỏa'],
+      ['飞','fēi','bay','Bài 15–17','15-17','飞机 — máy bay'],
+      ['机','jī','máy bay, cơ hội','Bài 15–17','15-17','机场 — sân bay'],
+      ['场','chǎng','sân, bãi','Bài 15–17','15-17','去机场 — đi sân bay'],
+      ['出','chū','ra ngoài','Bài 15–17','15-17','出租车 — xe taxi'],
+      ['租','zū','thuê','Bài 15–17','15-17','坐出租车 — đi taxi'],
+      ['站','zhàn','ga, trạm','Bài 15–17','15-17','火车站 — ga tàu hỏa'],
+      ['走','zǒu','đi bộ, đi','Bài 15–17','15-17','怎么走？— đi đường nào?'],
+      ['开','kāi','lái xe, mở','Bài 15–17','15-17','开车 — lái ô tô'],
+      ['停','tíng','dừng, đỗ','Bài 15–17','15-17','停车 — đỗ xe'],
+      ['路','lù','đường, tuyến','Bài 15–17','15-17','几路车？— xe số mấy?'],
+      ['拐','guǎi','rẽ','Bài 15–17','15-17','往左拐 — rẽ trái'],
+      ['直','zhí','thẳng','Bài 15–17','15-17','一直走 — đi thẳng'],
+      ['离','lí','cách (khoảng cách)','Bài 15–17','15-17','离这儿很近 — cách đây rất gần'],
+      ['远','yuǎn','xa','Bài 15–17','15-17','不远 — không xa'],
+      ['近','jìn','gần','Bài 15–17','15-17','很近 — rất gần'],
+      ['东','dōng','phía đông','Bài 15–17','15-17','东边 — phía đông'],
+      ['西','xī','phía tây','Bài 15–17','15-17','西边 — phía tây'],
+      ['南','nán','phía nam','Bài 15–17','15-17','南边 — phía nam'],
+      ['北','běi','phía bắc','Bài 15–17','15-17','北边 — phía bắc'],
+      ['前','qián','phía trước','Bài 15–17','15-17','前边 — phía trước'],
+      ['后','hòu','phía sau','Bài 15–17','15-17','后边 — phía sau'],
+      ['左','zuǒ','bên trái','Bài 15–17','15-17','左边 — bên trái'],
+      ['右','yòu','bên phải','Bài 15–17','15-17','右边 — bên phải'],
+      ['旁','páng','bên cạnh','Bài 15–17','15-17','旁边 — bên cạnh'],
+      ['边','biān','bên, phía','Bài 15–17','15-17','里边 — bên trong'],
+      ['面','miàn','mặt, phía','Bài 15–17','15-17','对面 — đối diện'],
+      ['里','lǐ','bên trong','Bài 15–17','15-17','学校里 — trong trường'],
+      ['外','wài','bên ngoài','Bài 15–17','15-17','外边 — bên ngoài'],
+      ['上','shàng','trên, lên','Bài 15–17','15-17','上课 — đi học'],
+      ['下','xià','dưới, xuống','Bài 15–17','15-17','下车 — xuống xe'],
+      ['中','zhōng','giữa, trung','Bài 15–17','15-17','市中心 — trung tâm'],
+      ['间','jiān','giữa, khoảng','Bài 15–17','15-17','中间 — ở giữa'],
+      ['银','yín','bạc, ngân','Bài 15–17','15-17','银行 — ngân hàng'],
+      ['邮','yóu','bưu chính','Bài 15–17','15-17','邮局 — bưu điện'],
+      ['局','jú','cục, bưu điện','Bài 15–17','15-17','邮局 — bưu điện'],
+      ['病','bìng','bệnh','Bài 15–17','15-17','医院 — bệnh viện'],
+      ['商','shāng','thương mại','Bài 15–17','15-17','商店 — cửa hàng'],
+      ['店','diàn','cửa hàng, tiệm','Bài 15–17','15-17','书店 — hiệu sách'],
+      ['博','bó','rộng, bác','Bài 15–17','15-17','博物馆 — bảo tàng'],
+      ['物','wù','vật','Bài 15–17','15-17','博物馆 — bảo tàng'],
+      ['影','yǐng','bóng, phim','Bài 15–17','15-17','电影院 — rạp chiếu phim'],
+      ['司','sī','ty, công ty','Bài 15–17','15-17','公司 — công ty'],
+      ['班','bān','ca, lớp, làm','Bài 15–17','15-17','上班 — đi làm'],
+      ['时','shí','thời gian, giờ','Bài 15–17','15-17','多长时间 — bao lâu'],
+      ['分','fēn','phút, chia','Bài 15–17','15-17','五分钟 — năm phút'],
+      ['钟','zhōng','đồng hồ, phút','Bài 15–17','15-17','三十分钟 — 30 phút'],
+      ['马','mǎ','ngựa','Bài 15–17','15-17','马上 — ngay lập tức'],
+      ['急','jí','vội, lo lắng','Bài 15–17','15-17','别着急 — đừng vội'],
+      ['从','cóng','từ','Bài 15–17','15-17','从这儿到学校 — từ đây đến trường'],
+      ['到','dào','đến','Bài 15–17','15-17','快到了 — sắp đến rồi'],
+
+      // Bài 18–19
+      ['祝','zhù','chúc','Bài 18–19','18-19','祝你生日快乐 — chúc sinh nhật vui vẻ'],
+      ['快','kuài','nhanh, vui','Bài 18–19','18-19','快乐 (kuàilè) — vui vẻ'],
+      ['乐','lè','vui, mừng','Bài 18–19','18-19','快乐 — vui vẻ'],
+      ['送','sòng','tặng, tiễn','Bài 18–19','18-19','送礼物 — tặng quà'],
+      ['礼','lǐ','lễ, quà','Bài 18–19','18-19','礼物 (lǐwù) — quà tặng'],
+      ['花','huā','hoa, tiêu (tiền)','Bài 18–19','18-19','鲜花 — hoa tươi'],
+      ['年','nián','năm','Bài 18–19','18-19','新年快乐 — chúc mừng năm mới'],
+      ['节','jié','lễ, tiết','Bài 18–19','18-19','春节 — Tết Nguyên Đán'],
+      ['春','chūn','xuân','Bài 18–19','18-19','春节 — Tết Nguyên Đán'],
+      ['健','jiàn','khỏe, kiện','Bài 18–19','18-19','健康 (jiànkāng) — khỏe mạnh'],
+      ['康','kāng','an khang','Bài 18–19','18-19','身体健康 — sức khỏe dồi dào'],
+      ['身','shēn','thân, cơ thể','Bài 18–19','18-19','身体 — sức khỏe'],
+      ['体','tǐ','thể','Bài 18–19','18-19','身体 — sức khỏe'],
+      ['顺','shùn','thuận lợi','Bài 18–19','18-19','顺利 — suôn sẻ'],
+      ['利','lì','lợi, sắc','Bài 18–19','18-19','工作顺利 — công việc thuận lợi'],
+      ['成','chéng','thành, hoàn thành','Bài 18–19','18-19','成功 (chénggōng) — thành công'],
+      ['功','gōng','công, thành tích','Bài 18–19','18-19','成功 — thành công'],
+      ['放','fàng','thả, nghỉ','Bài 18–19','18-19','放假 (fàngjià) — nghỉ lễ'],
+      ['假','jià','nghỉ phép, kỳ nghỉ','Bài 18–19','18-19','放假 — nghỉ lễ'],
+      ['旅','lǚ','du lịch','Bài 18–19','18-19','旅游 (lǚyóu) — du lịch'],
+      ['游','yóu','dạo, chơi, bơi','Bài 18–19','18-19','旅游 / 游泳 — du lịch / bơi lội'],
+      ['照','zhào','chiếu, chụp','Bài 18–19','18-19','拍照 (pāizhào) — chụp ảnh'],
+      ['相','xiāng','tương, ảnh','Bài 18–19','18-19','照相 — chụp ảnh'],
+      ['片','piàn','miếng, tấm','Bài 18–19','18-19','照片 — ảnh chụp'],
+      ['唱','chàng','hát','Bài 18–19','18-19','唱歌 — ca hát'],
+      ['歌','gē','bài hát','Bài 18–19','18-19','唱歌 — ca hát'],
+      ['跳','tiào','nhảy','Bài 18–19','18-19','跳舞 — nhảy múa'],
+      ['舞','wǔ','múa','Bài 18–19','18-19','跳舞 — nhảy múa'],
+      ['画','huà','vẽ, bức tranh','Bài 18–19','18-19','画画 — vẽ tranh'],
+      ['棋','qí','cờ','Bài 18–19','18-19','下棋 — chơi cờ'],
+      ['球','qiú','bóng','Bài 18–19','18-19','踢足球 — đá bóng'],
+      ['泳','yǒng','bơi','Bài 18–19','18-19','游泳 — bơi lội'],
+      ['一','yī','một','Bài 1–5','1-5','一个 (yígè) — một cái'],
+      ['二','èr','hai','Bài 1–5','1-5','二月 — tháng Hai'],
+      ['三','sān','ba','Bài 1–5','1-5','三天 — ba ngày'],
+      ['四','sì','bốn','Bài 1–5','1-5','四点 — 4 giờ'],
+      ['五','wǔ','năm','Bài 1–5','1-5','五块 — 5 tệ'],
+      ['六','liù','sáu','Bài 1–5','1-5','六月 — tháng Sáu'],
+      ['七','qī','bảy','Bài 1–5','1-5','七点 — 7 giờ'],
+      ['八','bā','tám','Bài 1–5','1-5','八点 — 8 giờ'],
+      ['九','jiǔ','chín','Bài 1–5','1-5','九月 — tháng Chín'],
+      ['十','shí','mười','Bài 1–5','1-5','十点 — 10 giờ'],
+      ['百','bǎi','trăm','Bài 12–14','12-14','一百 — một trăm'],
+      ['千','qiān','nghìn','Bài 12–14','12-14','一千 — một nghìn'],
+      ['零','líng','không (số 0)','Bài 12–14','12-14','二〇二六 — 2026'],
+      ['半','bàn','rưỡi, nửa','Bài 12–14','12-14','七点半 — 7 giờ rưỡi'],
+      ['点','diǎn','giờ, chấm','Bài 12–14','12-14','几点？— mấy giờ?'],
+      ['号','hào','ngày, số, hiệu','Bài 12–14','12-14','几号？— ngày mấy?'],
+      ['月','yuè','tháng, trăng','Bài 12–14','12-14','八月 — tháng Tám'],
+      ['天','tiān','ngày, trời','Bài 12–14','12-14','今天 — hôm nay'],
+      ['早','zǎo','sớm, buổi sáng','Bài 1–5','1-5','早上好 — chào buổi sáng'],
+      ['午','wǔ','trưa','Bài 12–14','12-14','中午 — buổi trưa'],
+      ['晚','wǎn','tối, muộn','Bài 12–14','12-14','晚上 — buổi tối'],
+      ['他','tā','anh ấy, ông ấy','Bài 1–5','1-5','他们 — họ'],
+      ['她','tā','cô ấy, bà ấy','Bài 1–5','1-5','她们 — các cô ấy'],
+      ['它','tā','nó (vật/động vật)','Bài 6–11','6-11','它的 — của nó'],
+      ['谁','shuí','ai','Bài 1–5','1-5','他是谁？— anh ấy là ai?'],
+      ['怎','zěn','sao, thế nào','Bài 15–17','15-17','怎么走？— đi thế nào?'],
+      ['样','yàng','dạng, kiểu','Bài 15–17','15-17','怎么样？— thế nào?'],
+      ['都','dōu','đều, tất cả','Bài 6–11','6-11','我们都是学生'],
+      ['也','yě','cũng','Bài 1–5','1-5','我也是 — tôi cũng vậy'],
+      ['还','hái','còn, vẫn, lại','Bài 6–11','6-11','还要 — còn muốn'],
+      ['就','jiù','liền, ngay, chính là','Bài 15–17','15-17','就在这儿 — ngay đây'],
+      ['才','cái','mới, vừa mới','Bài 15–17','15-17','八点才来'],
+      ['真','zhēn','thật, thực sự','Bài 6–11','6-11','真好 — thật tốt'],
+      ['最','zuì','nhất','Bài 18–19','18-19','最好 — tốt nhất'],
+      ['非','fēi','phi, không','Bài 18–19','18-19','非常 — vô cùng'],
+      ['常','cháng','thường','Bài 12–14','12-14','非常 — rất, vô cùng'],
+      ['已','yǐ','đã','Bài 18–19','18-19','已经 — đã'],
+      ['经','jīng','qua, kinh','Bài 18–19','18-19','已经 — đã'],
+      ['正','zhèng','đang, chính','Bài 18–19','18-19','正在 — đang'],
+      ['在','zài','ở, đang','Bài 6–11','6-11','我在学校 — tôi ở trường'],
+      ['着','zhe','trợ từ tiếp diễn','Bài 18–19','18-19','看着 — đang nhìn'],
+      ['了','le','rồi, đã','Bài 6–11','6-11','来了 — đến rồi'],
+      ['过','guo','qua, đã từng','Bài 18–19','18-19','去过 — đã từng đi'],
+      ['的','de','của (trợ từ)','Bài 1–5','1-5','我的书 — sách của tôi'],
+      ['得','de','trợ từ bổ ngữ','Bài 18–19','18-19','跑得快 — chạy nhanh'],
+      ['地','dì','đất, trạng ngữ','Bài 15–17','15-17','高兴地说'],
+      ['呢','ne','trợ từ hỏi/tiếp','Bài 1–5','1-5','你呢？— còn bạn?'],
+      ['吧','ba','nhé, đi (đề nghị)','Bài 6–11','6-11','走吧 — đi thôi'],
+      ['啊','a','à, nhé (cảm thán)','Bài 18–19','18-19','好啊 — được ạ'],
+      ['水','shuǐ','nước','Bài 6–11','6-11','喝水 — uống nước'],
+      ['喝','hē','uống','Bài 6–11','6-11','喝茶 — uống trà'],
+      ['咖','kā','cà (phê)','Bài 12–14','12-14','咖啡 — cà phê'],
+      ['啡','fēi','phê','Bài 12–14','12-14','咖啡 — cà phê'],
+      ['牛','niú','bò, trâu','Bài 6–11','6-11','牛奶 — sữa bò'],
+      ['奶','nǎi','sữa','Bài 6–11','6-11','牛奶 — sữa bò'],
+      ['菜','cài','món ăn, rau','Bài 6–11','6-11','做菜 — nấu ăn'],
+      ['肉','ròu','thịt','Bài 6–11','6-11','牛肉 — thịt bò'],
+      ['鸡','jī','gà','Bài 6–11','6-11','鸡肉 — thịt gà'],
+      ['鱼','yú','cá','Bài 6–11','6-11','吃鱼 — ăn cá'],
+      ['蛋','dàn','trứng','Bài 6–11','6-11','鸡蛋 — trứng gà'],
+      ['果','guǒ','quả, trái cây','Bài 12–14','12-14','水果 — trái cây'],
+      ['苹','píng','táo','Bài 12–14','12-14','苹果 — quả táo'],
+      ['包','bāo','bánh bao, túi','Bài 6–11','6-11','面包 — bánh mì'],
+      ['面','miàn','mì, sợi','Bài 6–11','6-11','面条 — mì sợi'],
+      ['条','tiáo','sợi, chiếc (dài)','Bài 6–11','6-11','面条 — mì sợi'],
+      ['衣','yī','áo, y phục','Bài 12–14','12-14','衣服 — quần áo'],
+      ['服','fú','phục, mặc','Bài 12–14','12-14','衣服 — quần áo'],
+      ['鞋','xié','giày','Bài 12–14','12-14','鞋子 — giày dép'],
+      ['帽','mào','mũ, nón','Bài 12–14','12-14','帽子 — cái mũ'],
+      ['笔','bǐ','bút','Bài 6–11','6-11','钢笔 — bút máy'],
+      ['本','běn','quyển, gốc','Bài 6–11','6-11','课本 — sách giáo khoa'],
+      ['桌','zhuō','bàn','Bài 6–11','6-11','桌子 — cái bàn'],
+      ['椅','yǐ','ghế','Bài 6–11','6-11','椅子 — cái ghế'],
+      ['门','mén','cửa, môn','Bài 6–11','6-11','开门 — mở cửa'],
+      ['窗','chuāng','cửa sổ','Bài 12–14','12-14','窗户 — cửa sổ'],
+      ['爱','ài','yêu, thích','Bài 6–11','6-11','爱人 — người yêu/vợ chồng'],
+      ['喜','xǐ','thích, vui','Bài 6–11','6-11','喜欢 — thích'],
+      ['欢','huān','vui mừng','Bài 6–11','6-11','喜欢 — thích'],
+      ['认','rèn','nhận, biết','Bài 6–11','6-11','认识 — quen biết'],
+      ['识','shí','biết, nhận thức','Bài 6–11','6-11','认识 — quen biết'],
+      ['知','zhī','biết','Bài 6–11','6-11','知道 — biết'],
+      ['道','dào','đường, nói','Bài 6–11','6-11','知道 — biết'],
+      ['觉','jué','cảm thấy, ngủ','Bài 12–14','12-14','睡觉 — đi ngủ'],
+      ['睡','shuì','ngủ','Bài 12–14','12-14','睡觉 — đi ngủ'],
+      ['起','qǐ','dậy','Bài 12–14','12-14','起床 — thức dậy'],
+      ['床','chuáng','giường','Bài 12–14','12-14','起床 — thức dậy'],
+      ['洗','xǐ','rửa, tắm','Bài 12–14','12-14','洗脸 — rửa mặt'],
+      ['脸','liǎn','mặt','Bài 12–14','12-14','洗脸 — rửa mặt'],
+      ['穿','chuān','mặc, đội','Bài 12–14','12-14','穿衣服 — mặc quần áo'],
+      ['用','yòng','dùng, sử dụng','Bài 6–11','6-11','不用 — không cần'],
+      ['找','zhǎo','tìm','Bài 15–17','15-17','找人 — tìm người'],
+      ['等','děng','đợi, chờ','Bài 15–17','15-17','等一等 — đợi một chút'],
+      ['帮','bāng','giúp','Bài 15–17','15-17','帮忙 — giúp đỡ'],
+      ['忙','máng','bận','Bài 15–17','15-17','帮忙 — giúp đỡ'],
+      ['给','gěi','cho, đưa, gửi','Bài 18–19','18-19','给我 — đưa cho tôi'],
+      ['拿','ná','cầm, lấy','Bài 18–19','18-19','拿书 — cầm sách'],
+      ['放','fàng','đặt, để, nghỉ','Bài 18–19','18-19','放假 — nghỉ lễ'],
+      ['住','zhù','ở, sống','Bài 12–14','12-14','住在哪儿？— ở đâu?'],
+      ['见','jiàn','gặp, thấy','Bài 1–5','1-5','再见 — tạm biệt'],
+      ['再','zài','lại','Bài 1–5','1-5','再见 — tạm biệt'],
+      ['谢','xiè','cảm ơn','Bài 1–5','1-5','谢谢 — cảm ơn'],
+      ['客','kè','khách','Bài 1–5','1-5','客气 — khách sáo'],
+      ['气','qì','khí, thái độ','Bài 1–5','1-5','别客气 — đừng khách sáo'],
+      ['高','gāo','cao','Bài 12–14','12-14','高兴 — vui mừng'],
+      ['兴','xìng','hứng thú','Bài 12–14','12-14','高兴 — vui mừng'],
+      ['累','lèi','mệt','Bài 12–14','12-14','很累 — rất mệt'],
+      ['冷','lěng','lạnh','Bài 18–19','18-19','天气冷 — trời lạnh'],
+      ['热','rè','nóng','Bài 18–19','18-19','很热 — rất nóng'],
+      ['美','měi','đẹp','Bài 18–19','18-19','美丽 — đẹp đẽ'],
+      ['丽','lì','đẹp, lệ','Bài 18–19','18-19','美丽 — đẹp đẽ'],
+      ['漂','piào','đẹp, xinh','Bài 18–19','18-19','漂亮 — xinh đẹp'],
+      ['亮','liàng','sáng, đẹp','Bài 18–19','18-19','漂亮 — xinh đẹp'],
+      ['难','nán','khó','Bài 12–14','12-14','很难 — rất khó'],
+      ['容','róng','dễ, dung','Bài 12–14','12-14','容易 — dễ dàng'],
+      ['易','yì','dễ','Bài 12–14','12-14','容易 — dễ dàng'],
+      ['快','kuài','nhanh, vui','Bài 15–17','15-17','快到了 — sắp đến rồi'],
+      ['慢','màn','chậm','Bài 15–17','15-17','慢一点 — chậm một chút'],
+      ['对','duì','đúng, đối','Bài 15–17','15-17','对面 — đối diện'],
+      ['错','cuò','sai','Bài 12–14','12-14','错了 — sai rồi'],
+      ['够','gòu','đủ','Bài 12–14','12-14','够了 — đủ rồi'],
+      ['能','néng','có thể','Bài 6–11','6-11','能去 — có thể đi'],
+      ['可','kě','có thể, đáng','Bài 6–11','6-11','可以 — có thể'],
+      ['以','yǐ','lấy, dùng','Bài 6–11','6-11','可以 — có thể'],
+      ['应该','yīng','nên, đáng','Bài 18–19','18-19','应该去 — nên đi'],
+      ['该','gāi','nên','Bài 18–19','18-19','应该 — nên'],
+      ['北','běi','Bắc','Bài 15–17','15-17','北京 — Bắc Kinh'],
+      ['京','jīng','Kinh, thủ đô','Bài 15–17','15-17','北京 — Bắc Kinh'],
+      ['上','shàng','Thượng','Bài 15–17','15-17','上海 — Thượng Hải'],
+      ['海','hǎi','biển, Hải','Bài 15–17','15-17','上海 — Thượng Hải'],
+      ['越','yuè','Việt','Bài 1–5','1-5','越南 — Việt Nam'],
+      ['南','nán','Nam','Bài 1–5','1-5','越南 — Việt Nam'],
+      ['中','zhōng','Trung','Bài 1–5','1-5','中国 — Trung Quốc'],
+      ['美','měi','Mỹ','Bài 1–5','1-5','美国 — Mỹ'],
+      ['英','yīng','Anh','Bài 1–5','1-5','英国 — Anh'],
+      ['法','fǎ','Pháp','Bài 1–5','1-5','法国 — Pháp'],
+      ['德','dé','Đức','Bài 1–5','1-5','德国 — Đức'],
+      ['日','rì','Nhật','Bài 1–5','1-5','日本 — Nhật Bản'],
+      ['本','běn','bản, gốc','Bài 1–5','1-5','日本 — Nhật Bản'],
+      ['韩','hán','Hàn','Bài 1–5','1-5','韩国 — Hàn Quốc'],
+      ['节','jié','lễ, tiết','Bài 18–19','18-19','春节 — Tết'],
+      ['庆','qìng','chúc mừng','Bài 18–19','18-19','国庆节 — Quốc khánh'],
+      ['寿','shòu','thọ','Bài 18–19','18-19','祝寿 — chúc thọ'],
+      ['福','fú','phúc','Bài 18–19','18-19','幸福 — hạnh phúc'],
+      ['幸','xìng','may mắn, hạnh','Bài 18–19','18-19','幸福 — hạnh phúc'],
+      ['音','yīn','âm, nhạc','Bài 6–11','6-11','音乐 — âm nhạc'],
+      ['乐','yuè','nhạc, vui','Bài 6–11','6-11','音乐 — âm nhạc'],
+      ['电','diàn','điện','Bài 6–11','6-11','电视 — tivi'],
+      ['视','shì','nhìn, thị','Bài 6–11','6-11','电视 — tivi'],
+      ['网','wǎng','mạng, lưới','Bài 18–19','18-19','上网 — lên mạng'],
+      ['手','shǒu','tay','Bài 6–11','6-11','手机 — điện thoại'],
+      ['机','jī','máy','Bài 6–11','6-11','手机 — điện thoại'],
+      ['箱','xiāng','hòm, vali','Bài 12–14','12-14','箱子 — vali'],
+      ['票','piào','vé','Bài 15–17','15-17','火车票 — vé tàu'],
+      ['护照','hù','hộ','Bài 15–17','15-17','护照 — hộ chiếu'],
+      ['照','zhào','chiếu','Bài 15–17','15-17','护照 — hộ chiếu']
+    ];
+
+    const seen = new Set();
+    const chars = [];
+    for (const [c, p, m, l, g, ex] of rawChars) {
+      if (seen.has(c)) continue;
+      seen.add(c);
+      chars.push({ c, p, m, l, g, ex });
+    }
+
+    let doneSet = new Set();
+    try {
+      doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
+    } catch (e) {}
+
+    let filterMode = 'all';
+    let searchQuery = '';
+    let currentIdx = 0;
+    let showOutline = true;
+    let writer = null;
+
+    function getFiltered() {
+      return chars.filter(item => {
+        const matchGroup = filterMode === 'all' || item.g === filterMode;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          item.c.includes(q) ||
+          item.p.toLowerCase().includes(q) ||
+          item.m.toLowerCase().includes(q) ||
+          item.ex.toLowerCase().includes(q);
+        return matchGroup && matchSearch;
+      });
+    }
+
+    function setStatus(text, type = '') {
+      const el = document.getElementById('statusMsg');
+      el.textContent = text;
+      el.className = 'status-msg' + (type ? ' ' + type : '');
+    }
+
+    function getThemeColors() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      return {
+        strokeColor: dark ? '#f5ebe0' : '#1f1612',
+        outlineColor: dark ? 'rgba(224,169,67,0.28)' : 'rgba(184,29,36,0.18)',
+        highlightColor: '#e0a943',
+        drawingColor: dark ? '#e0a943' : '#b81d24'
+      };
+    }
+
+    function enableFallbackCanvas() {
+      const cv = document.getElementById('fallbackCanvas');
+      cv.style.display = 'block';
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      let drawing = false;
+      function pos(e) {
+        const r = cv.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+      }
+      cv.onpointerdown = (e) => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      cv.onpointermove = (e) => {
+        if (!drawing) return;
+        const p = pos(e);
+        ctx.strokeStyle = getThemeColors().drawingColor;
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      cv.onpointerup = () => { drawing = false; };
+      cv.onpointerleave = () => { drawing = false; };
+    }
+
+    function initWriter(charStr) {
+      const target = document.getElementById('writerTarget');
+      const fallback = document.getElementById('fallbackCanvas');
+      fallback.style.display = 'none';
+      target.innerHTML = '';
+      document.getElementById('strokeNum').textContent = '0';
+      document.getElementById('strokeTotal').textContent = '?';
+      document.getElementById('mistakeCount').textContent = '0';
+
+      if (typeof HanziWriter === 'undefined') {
+        setStatus('Chế độ vẽ tự do (chưa tải được Hanzi Writer từ mạng).', 'bad');
+        enableFallbackCanvas();
+        return;
+      }
+
+      const colors = getThemeColors();
+      writer = HanziWriter.create('writerTarget', charStr, {
+        width: 294,
+        height: 294,
+        padding: 16,
+        showOutline: showOutline,
+        showCharacter: false,
+        strokeAnimationSpeed: 1.1,
+        delayBetweenStrokes: 240,
+        strokeColor: colors.strokeColor,
+        outlineColor: colors.outlineColor,
+        highlightColor: colors.highlightColor,
+        drawingColor: colors.drawingColor,
+        drawingWidth: 16,
+        onLoadCharDataSuccess: (data) => {
+          document.getElementById('strokeTotal').textContent = data.strokes.length;
+        },
+        onLoadCharDataError: () => {
+          setStatus('Không tải được dữ liệu nét chữ này — chuyển sang vẽ tự do.', 'bad');
+          enableFallbackCanvas();
+        }
+      });
+
+      startQuiz(charStr);
+    }
+
+    function startQuiz(charStr) {
+      if (!writer) return;
+      document.getElementById('strokeNum').textContent = '0';
+      document.getElementById('mistakeCount').textContent = '0';
+      setStatus('Chế độ kiểm tra: viết từng nét đúng thứ tự vào ô!', '');
+
+      writer.quiz({
+        showHintAfterMisses: 2,
+        highlightOnComplete: true,
+        onMistake: (strokeData) => {
+          document.getElementById('mistakeCount').textContent = strokeData.totalMistakes;
+          setStatus(`Sai nét thứ ${strokeData.strokeNum + 1}! Thử lại nhé (sai ${strokeData.mistakesOnStroke} lần).`, 'bad');
+        },
+        onCorrectStroke: (strokeData) => {
+          document.getElementById('strokeNum').textContent = strokeData.strokeNum + 1;
+          document.getElementById('mistakeCount').textContent = strokeData.totalMistakes;
+          setStatus(`Đúng nét thứ ${strokeData.strokeNum + 1}! Còn ${strokeData.strokesRemaining} nét.`, 'ok');
+        },
+        onComplete: (summaryData) => {
+          const mistakes = summaryData.totalMistakes;
+          setStatus(`Hoàn thành chữ "${charStr}"! Tổng lỗi: ${mistakes}.`, 'ok');
+          if (mistakes <= 2) {
+            doneSet.add(charStr);
+            localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+            updateDoneUI();
+          }
+        }
+      });
+    }
+
+    function updateDoneUI() {
+      const list = getFiltered();
+      document.getElementById('doneStat').textContent = doneSet.size;
+      document.getElementById('totalStat').textContent = chars.length;
+      if (list.length) {
+        const item = list[currentIdx];
+        document.getElementById('markDoneBtn').textContent =
+          doneSet.has(item.c) ? 'Bỏ đánh dấu đã thuộc' : 'Đánh dấu đã thuộc';
+      }
+      renderList();
+    }
+
+    function renderList() {
+      const list = getFiltered();
+      document.getElementById('charList').innerHTML = list.map((item, idx) => `
+        <div class="char-item ${idx === currentIdx ? 'active' : ''} ${doneSet.has(item.c) ? 'done' : ''}" data-idx="${idx}" title="${item.p} - ${item.m}">
+          ${item.c}
+        </div>
+      `).join('');
+      document.getElementById('doneStat').textContent = doneSet.size;
+      document.getElementById('totalStat').textContent = chars.length;
+      document.getElementById('heroSub').textContent =
+        `${chars.length} chữ (Bài 1–19) · Chấm đúng/sai nét & thứ tự nét (Hanzi Writer)`;
+
+      document.querySelectorAll('.char-item').forEach(el => {
+        el.addEventListener('click', () => {
+          currentIdx = Number(el.dataset.idx);
+          showCurrent();
+        });
+      });
+    }
+
+    function showCurrent() {
+      const list = getFiltered();
+      if (!list.length) {
+        document.getElementById('idxText').textContent = '0 / 0';
+        renderList();
+        return;
+      }
+      if (currentIdx >= list.length) currentIdx = 0;
+      if (currentIdx < 0) currentIdx = list.length - 1;
+      const item = list[currentIdx];
+
+      document.getElementById('charBig').textContent = item.c;
+      document.getElementById('charPinyin').textContent = item.p;
+      document.getElementById('charMeaning').textContent = item.m;
+      document.getElementById('charLesson').textContent = item.l;
+      document.getElementById('charExample').textContent = item.ex;
+      document.getElementById('idxText').textContent = `${currentIdx + 1} / ${list.length}`;
+      document.getElementById('markDoneBtn').textContent =
+        doneSet.has(item.c) ? 'Bỏ đánh dấu đã thuộc' : 'Đánh dấu đã thuộc';
+
+      renderList();
+      initWriter(item.c);
+    }
+
+    document.getElementById('quizBtn').addEventListener('click', () => {
+      const list = getFiltered();
+      if (!list.length) return;
+      if (writer) startQuiz(list[currentIdx].c);
+      else initWriter(list[currentIdx].c);
+    });
+    document.getElementById('animateBtn').addEventListener('click', () => {
+      if (!writer) return;
+      setStatus('Đang phát thứ tự nét chuẩn...', '');
+      writer.animateCharacter({
+        onComplete: () => setStatus('Đã phát xong thứ tự nét! Bấm "Kiểm tra viết" để tự luyện.', 'ok')
+      });
+    });
+    document.getElementById('toggleOutlineBtn').addEventListener('click', () => {
+      showOutline = !showOutline;
+      if (!writer) return;
+      showOutline ? writer.showOutline() : writer.hideOutline();
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => { currentIdx--; showCurrent(); });
+    document.getElementById('nextBtn').addEventListener('click', () => { currentIdx++; showCurrent(); });
+    document.getElementById('markDoneBtn').addEventListener('click', () => {
+      const list = getFiltered();
+      if (!list.length) return;
+      const item = list[currentIdx];
+      doneSet.has(item.c) ? doneSet.delete(item.c) : doneSet.add(item.c);
+      localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+      updateDoneUI();
+    });
+    document.getElementById('speakBtn').addEventListener('click', () => {
+      const list = getFiltered();
+      if (!list.length) return;
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(list[currentIdx].c);
+        u.lang = 'zh-CN';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+      }
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      currentIdx = 0;
+      showCurrent();
+    });
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        ch.classList.add('active');
+        filterMode = ch.dataset.filter;
+        currentIdx = 0;
+        showCurrent();
+      });
+    });
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const h = document.documentElement;
+      h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark';
+      const list = getFiltered();
+      if (list.length) initWriter(list[currentIdx].c);
+    });
+
+    showCurrent();
+  </script>
+</body>
+</html>
