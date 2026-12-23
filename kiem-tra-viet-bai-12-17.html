@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm Tra Viết Hán Ngữ 1 — Bài 12–17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf6ec;
+      --surface: #fffdf9;
+      --surface-2: #f7ecda;
+      --text: #2c1e16;
+      --muted: #6e5849;
+      --primary: #b81d24;
+      --primary-dark: #8c1419;
+      --gold: #c9922b;
+      --gold-soft: #f5e6c4;
+      --border: #e5d2b5;
+      --ok: #1f7a4c;
+      --ok-bg: #e7f6ee;
+      --bad: #b81d24;
+      --bad-bg: #fceaea;
+      --shadow: 0 6px 20px rgba(80, 42, 18, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #16110e;
+      --surface: #211915;
+      --surface-2: #2c211b;
+      --text: #f5ebe0;
+      --muted: #bfa995;
+      --primary: #e04f55;
+      --primary-dark: #c0393f;
+      --gold: #e0a943;
+      --gold-soft: #3b2d18;
+      --border: #3d2f27;
+      --ok: #4cc38a;
+      --ok-bg: #162e23;
+      --bad: #f26c72;
+      --bad-bg: #36191a;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+    .hanzi {
+      font-family: 'Noto Sans SC', 'Noto Serif SC', sans-serif;
+      font-size: 1.1em;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff8ee;
+      padding: 28px 16px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.3px;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+    .lantern {
+      position: absolute;
+      top: 10px;
+      width: 24px;
+      height: 32px;
+      background: #e33b2e;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255, 200, 90, 0.5);
+    }
+    .lantern::before, .lantern::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 4px;
+      background: var(--gold);
+    }
+    .lantern::before { top: -5px; }
+    .lantern::after { bottom: -5px; }
+    .lantern.left { left: 16px; }
+    .lantern.right { right: 16px; }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      padding: 10px 16px;
+    }
+    .sticky-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+    .progress-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--primary));
+      transition: width 0.25s ease;
+    }
+    .bar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--gold-soft);
+      padding-bottom: 8px;
+    }
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .student-grid { grid-template-columns: 1fr; }
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+    .q-item {
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-item:last-child { border-bottom: none; }
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 1.03rem;
+    }
+    .q-num {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    [data-theme="dark"] .q-num { color: var(--gold); }
+    .word-bank {
+      background: var(--surface-2);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    [data-theme="dark"] .word-bank { color: var(--gold); }
+    .feedback {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.bad { display: block; background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(184, 29, 36, 0.3);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    #resultCard {
+      display: none;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, var(--gold-soft), var(--surface));
+    }
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      margin: 6px 0;
+    }
+    .result-meta {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .code-box {
+      text-align: center;
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px dashed var(--gold);
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="lantern left"></div>
+    <div class="lantern right"></div>
+    <h1>Kiểm Tra Viết Hán Ngữ 1 — Bài 12–17</h1>
+    <p>40 câu tự luận chữ Hán · Không Pinyin · Tự động chấm điểm thang 10</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="progress-wrap">
+        <div class="progress-text">
+          <span>Tiến độ: <strong id="doneCount">0</strong>/40 câu</span>
+          <span id="pctText">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="bar-actions">
+        <span class="pill" id="timerDisplay">00:00</span>
+        <button type="button" class="pill" id="themeToggle">Tối / Sáng</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="card">
+      <h2>Thông tin học viên</h2>
+      <div class="student-grid">
+        <div>
+          <label class="field-label" for="studentName">Họ và tên *</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Lâm Mạnh Thiên">
+        </div>
+        <div>
+          <label class="field-label" for="studentClass">Lớp</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: K26B" value="K26B">
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <h2 style="text-align:center;">Kết quả bài làm</h2>
+      <div class="score-big"><span id="scoreVal">0.0</span> / 10</div>
+      <div class="result-meta" id="resultMeta"></div>
+      <div style="text-align:center;">
+        <div class="code-box" id="verifyCode">MÃ: ----</div>
+      </div>
+    </section>
+
+    <form id="quizForm">
+      <section class="card">
+        <h2>Phần I: Điền chữ Hán thích hợp vào chỗ trống (Câu 1–10)</h2>
+        <div class="word-bank hanzi">Từ gợi ý: 骑　坐　离　对面　怎么　旁边　远　会　马上　在</div>
+        <div id="sec1"></div>
+      </section>
+
+      <section class="card">
+        <h2>Phần II: Sắp xếp từ thành câu hoàn chỉnh (Câu 11–20)</h2>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">Gõ lại câu hoàn chỉnh bằng chữ Hán (không bắt buộc dấu câu cuối).</p>
+        <div id="sec2"></div>
+      </section>
+
+      <section class="card">
+        <h2>Phần III: Sửa câu sai thành câu đúng (Câu 21–30)</h2>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">Mỗi câu dưới đây bị sai trật tự từ hoặc ngữ pháp. Hãy viết lại câu đúng hoàn chỉnh.</p>
+        <div id="sec3"></div>
+      </section>
+
+      <section class="card">
+        <h2>Phần IV: Dịch Việt → Trung (Câu 31–40)</h2>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">Hệ thống đối chiếu theo câu mẫu và hiển thị đáp án để bạn tự kiểm tra diễn đạt.</p>
+        <div id="sec4"></div>
+      </section>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+        <button type="button" class="btn btn-secondary" id="resetBtn">Làm lại từ đầu</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'hn1_viet_bai_12_17_v1';
+
+    const sec1Data = [
+      { id: 1, q: '我每天早上七点______自行车去学校。', ans: ['骑'], note: '骑自行车 = đạp xe đạp.' },
+      { id: 2, q: '请问，银行______邮局远吗？', ans: ['离'], note: 'A 离 B 远/近 = A cách B xa/gần.' },
+      { id: 3, q: '书店就在商店______。', ans: ['对面', '旁边'], note: '对面 = đối diện / 旁边 = bên cạnh.' },
+      { id: 4, q: '你______去火车站？', ans: ['怎么'], note: '怎么 + Động từ = đi bằng cách nào.' },
+      { id: 5, q: '他不______开车，所以每天坐地铁。', ans: ['会'], note: '不会 = không biết (kỹ năng).' },
+      { id: 6, q: '我们______公共汽车去公园吧。', ans: ['坐'], note: '坐公共汽车 = đi xe buýt.' },
+      { id: 7, q: '宿舍______教学楼的后边。', ans: ['在'], note: '在 + vị trí = ở đâu.' },
+      { id: 8, q: '机场离这儿很______，要坐一个小时出租车。', ans: ['远'], note: '很远 = rất xa.' },
+      { id: 9, q: '别着急，电影______就开始了。', ans: ['马上'], note: '马上就... = sắp/ngay lập tức.' },
+      { id: 10, q: '医院在银行的______。', ans: ['旁边', '对面'], note: '旁边 = bên cạnh.' }
+    ];
+
+    const sec2Data = [
+      { id: 11, q: '今天 / 是 / 星期三 / 明天 / 星期四 / 是', ans: ['今天是星期三明天是星期四'] },
+      { id: 12, q: '我 / 昨天 / 去 / 了 / 图书馆 / 看书', ans: ['我昨天去了图书馆看书', '昨天我去了图书馆看书'] },
+      { id: 13, q: '在 / 食堂 / 宿舍 / 的 / 前边', ans: ['食堂在宿舍的前边', '宿舍在食堂的前边'] },
+      { id: 14, q: '坐 / 他 / 公共汽车 / 每天 / 去 / 上班', ans: ['他每天坐公共汽车去上班', '每天他坐公共汽车去上班'] },
+      { id: 15, q: '这儿 / 离 / 火车站 / 远 / 不 / 远 / ？', ans: ['这儿离火车站远不远', '火车站离这儿远不远'] },
+      { id: 16, q: '你 / 怎么 / 去 / 博物馆 / 想 / ？', ans: ['你想怎么去博物馆'] },
+      { id: 17, q: '从 / 到 / 学校 / 机场 / 要 / 四十分钟', ans: ['从学校到机场要四十分钟'] },
+      { id: 18, q: '银行 / 对面 / 的 / 是 / 咖啡馆', ans: ['银行的对面是咖啡馆', '咖啡馆的对面是银行'] },
+      { id: 19, q: '我们 / 骑 / 自行车 / 去 / 公园 / 吧', ans: ['我们骑自行车去公园吧'] },
+      { id: 20, q: '图书馆 / 楼上 / 在 / 教学楼 / 的', ans: ['图书馆在教学楼的楼上'] }
+    ];
+
+    const sec3Data = [
+      { id: 21, q: '我在学校去学习汉语。', ans: ['我去学校学习汉语'] },
+      { id: 22, q: '邮局在边东。', ans: ['邮局在东边'] },
+      { id: 23, q: '我坐自行车去学校。', ans: ['我骑自行车去学校'] },
+      { id: 24, q: '银行离这儿很近吗不？', ans: ['银行离这儿近不近', '银行离这儿很近吗'] },
+      { id: 25, q: '他不有开车。', ans: ['他不会开车', '他没有开车'] },
+      { id: 26, q: '从这儿去北京要多长？', ans: ['从这儿到北京要多长时间', '从这儿去北京要多长时间'] },
+      { id: 27, q: '食堂在宿舍楼的后。', ans: ['食堂在宿舍楼的后边', '食堂在宿舍楼的后面'] },
+      { id: 28, q: '请问，地铁站在什么？', ans: ['请问地铁站在哪儿', '请问地铁站在哪里'] },
+      { id: 29, q: '我每天八点走去上课。', ans: ['我每天八点走路去上课', '我每天八点走着去上课'] },
+      { id: 30, q: '书店有在银行旁边。', ans: ['书店在银行旁边', '书店在银行的旁边'] }
+    ];
+
+    const sec4Data = [
+      { id: 31, q: 'Hôm nay tôi đi xe đạp đến trường học tiếng Trung.', ans: ['今天我骑自行车去学校学习中文', '今天我骑自行车去学校学汉语', '我今天骑自行车去学校学习汉语'] },
+      { id: 32, q: 'Bưu điện ở ngay bên cạnh ngân hàng, cách đây không xa.', ans: ['邮局就在银行旁边离这儿不远', '邮局在银行的旁边离这儿不远'] },
+      { id: 33, q: 'Xin hỏi, đi đến ga tàu hỏa đi như thế nào?', ans: ['请问去火车站怎么走', '请问怎么去火车站'] },
+      { id: 34, q: 'Từ ký túc xá đến nhà ăn đi bộ mất năm phút.', ans: ['从宿舍到食堂走去要五分钟', '从宿舍到食堂走路要五分钟'] },
+      { id: 35, q: 'Anh ấy không biết lái ô tô, chỉ biết đi tàu điện ngầm.', ans: ['他不会开车只会坐地铁'] },
+      { id: 36, q: 'Đối diện hiệu sách là một quán cà phê.', ans: ['书店的对面是一家咖啡馆', '书店对面是一个咖啡馆', '书店的对面是咖啡馆'] },
+      { id: 37, q: 'Bạn đi xe buýt số mấy đến công ty?', ans: ['你坐几路公共汽车去公司'] },
+      { id: 38, q: 'Trường học của chúng tôi cách sân bay rất xa.', ans: ['我们的学校离机场很远', '我们学校离机场很远'] },
+      { id: 39, q: 'Đừng lo lắng, tàu điện ngầm sắp đến ngay rồi.', ans: ['别着急地铁马上就到了', '别担心地铁马上就到了'] },
+      { id: 40, q: 'Cuối tuần tôi thường đi tàu điện ngầm đến trung tâm thành phố mua đồ.', ans: ['周末我常常坐地铁去市中心买东西'] }
+    ];
+
+    function norm(str) {
+      return (str || '').replace(/[\s，。！？,.!?、；;：:]/g, '').trim();
+    }
+
+    function render() {
+      document.getElementById('sec1').innerHTML = sec1Data.map(item => `
+        <div class="q-item" id="wrap-${item.id}">
+          <div class="q-title hanzi"><span class="q-num">${item.id}</span>${item.q}</div>
+          <input type="text" class="hanzi" name="q${item.id}" placeholder="Nhập chữ Hán cần điền...">
+          <div class="feedback" id="fb-${item.id}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('sec2').innerHTML = sec2Data.map(item => `
+        <div class="q-item" id="wrap-${item.id}">
+          <div class="q-title hanzi"><span class="q-num">${item.id}</span>${item.q}</div>
+          <input type="text" class="hanzi" name="q${item.id}" placeholder="Gõ câu hoàn chỉnh...">
+          <div class="feedback" id="fb-${item.id}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('sec3').innerHTML = sec3Data.map(item => `
+        <div class="q-item" id="wrap-${item.id}">
+          <div class="q-title hanzi"><span class="q-num">${item.id}</span>${item.q}</div>
+          <input type="text" class="hanzi" name="q${item.id}" placeholder="Viết lại câu đúng...">
+          <div class="feedback" id="fb-${item.id}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('sec4').innerHTML = sec4Data.map(item => `
+        <div class="q-item" id="wrap-${item.id}">
+          <div class="q-title"><span class="q-num">${item.id}</span>${item.q}</div>
+          <input type="text" class="hanzi" name="q${item.id}" placeholder="Gõ câu tiếng Trung...">
+          <div class="feedback" id="fb-${item.id}"></div>
+        </div>
+      `).join('');
+    }
+
+    function getAnswers() {
+      const data = {
+        name: document.getElementById('studentName').value,
+        cls: document.getElementById('studentClass').value,
+        ans: {}
+      };
+      for (let i = 1; i <= 40; i++) {
+        const text = document.querySelector(`input[type="text"][name="q${i}"]`);
+        if (text) data.ans[i] = text.value;
+      }
+      return data;
+    }
+
+    function updateProgress() {
+      const data = getAnswers();
+      let done = 0;
+      for (let i = 1; i <= 40; i++) {
+        if (data.ans[i] && data.ans[i].trim() !== '') done++;
+      }
+      const pct = Math.round((done / 40) * 100);
+      document.getElementById('doneCount').textContent = done;
+      document.getElementById('pctText').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, elapsed }));
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.name) document.getElementById('studentName').value = data.name;
+        if (data.cls) document.getElementById('studentClass').value = data.cls;
+        if (data.elapsed) elapsed = data.elapsed;
+        if (data.ans) {
+          Object.entries(data.ans).forEach(([k, v]) => {
+            const text = document.querySelector(`input[type="text"][name="q${k}"]`);
+            if (text) text.value = v;
+          });
+        }
+      } catch (e) {}
+    }
+
+    function grade() {
+      const name = document.getElementById('studentName').value.trim();
+      if (!name) {
+        alert('Vui lòng nhập họ và tên trước khi nộp bài!');
+        document.getElementById('studentName').focus();
+        return;
+      }
+      const data = getAnswers();
+      let correct = 0;
+
+      sec1Data.forEach(item => {
+        const fb = document.getElementById(`fb-${item.id}`);
+        const ok = item.ans.some(a => norm(a) === norm(data.ans[item.id]));
+        if (ok) correct++;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+        fb.textContent = (ok ? '✓ Chính xác! ' : `✗ Sai. Đáp án gợi ý: ${item.ans[0]}. `) + item.note;
+      });
+
+      sec2Data.forEach(item => {
+        const fb = document.getElementById(`fb-${item.id}`);
+        const ok = item.ans.some(a => norm(a) === norm(data.ans[item.id]));
+        if (ok) correct++;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+        fb.textContent = ok ? '✓ Chính xác!' : `✗ Gợi ý: ${item.ans[0]}。`;
+      });
+
+      sec3Data.forEach(item => {
+        const fb = document.getElementById(`fb-${item.id}`);
+        const ok = item.ans.some(a => norm(a) === norm(data.ans[item.id]));
+        if (ok) correct++;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+        fb.textContent = ok ? '✓ Chính xác!' : `✗ Câu đúng gợi ý: ${item.ans[0]}。`;
+      });
+
+      sec4Data.forEach(item => {
+        const fb = document.getElementById(`fb-${item.id}`);
+        const ok = item.ans.some(a => norm(a) === norm(data.ans[item.id]));
+        if (ok) correct++;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+        fb.textContent = ok ? '✓ Khớp hoàn toàn với câu mẫu!' : `Tham khảo câu mẫu: ${item.ans[0]}。`;
+      });
+
+      const score10 = ((correct / 40) * 10).toFixed(1);
+      const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const secs = String(elapsed % 60).padStart(2, '0');
+      const code = `VB1217-${correct}-${Math.abs(name.length * 41 + elapsed % 99).toString(36).toUpperCase()}`;
+
+      document.getElementById('scoreVal').textContent = score10;
+      document.getElementById('resultMeta').textContent = `${name} (${data.cls || '—'}) · Đúng ${correct}/40 câu · Thời gian: ${mins}:${secs}`;
+      document.getElementById('verifyCode').textContent = `MÃ XÁC NHẬN: ${code}`;
+      const rc = document.getElementById('resultCard');
+      rc.style.display = 'block';
+      rc.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    let elapsed = 0;
+    function tick() {
+      elapsed++;
+      const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const s = String(elapsed % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    render();
+    loadSaved();
+    updateProgress();
+    setInterval(tick, 1000);
+
+    document.getElementById('quizForm').addEventListener('input', updateProgress);
+    document.getElementById('studentName').addEventListener('input', updateProgress);
+    document.getElementById('studentClass').addEventListener('input', updateProgress);
+    document.getElementById('submitBtn').addEventListener('click', grade);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!confirm('Xóa toàn bộ đáp án để làm lại từ đầu?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('quizForm').reset();
+      document.querySelectorAll('.feedback').forEach(el => { el.className = 'feedback'; el.textContent = ''; });
+      document.getElementById('resultCard').style.display = 'none';
+      elapsed = 0;
+      updateProgress();
+    });
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>
