@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện Viết Chữ Hán (Chấm Nét &amp; Thứ Tự Nét) — Bài 12–17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --bg: #fdf6ec;
+      --surface: #fffdf9;
+      --surface-2: #f7ecda;
+      --text: #2c1e16;
+      --muted: #6e5849;
+      --primary: #b81d24;
+      --primary-dark: #8c1419;
+      --gold: #c9922b;
+      --gold-soft: #f5e6c4;
+      --border: #e5d2b5;
+      --grid-line: #d96b6b;
+      --ok: #1f7a4c;
+      --ok-bg: #e7f6ee;
+      --bad: #b81d24;
+      --bad-bg: #fceaea;
+      --shadow: 0 6px 20px rgba(80, 42, 18, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #16110e;
+      --surface: #211915;
+      --surface-2: #2c211b;
+      --text: #f5ebe0;
+      --muted: #bfa995;
+      --primary: #e04f55;
+      --primary-dark: #c0393f;
+      --gold: #e0a943;
+      --gold-soft: #3b2d18;
+      --border: #3d2f27;
+      --grid-line: #8c3f43;
+      --ok: #4cc38a;
+      --ok-bg: #162e23;
+      --bad: #f26c72;
+      --bad-bg: #36191a;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff8ee;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif;
+      font-size: 1.45rem;
+    }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.92rem; }
+    .theme-btn {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 18px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .top-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .char-badge {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .char-big {
+      font-family: 'Noto Serif SC', 'Noto Sans SC', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .char-meta .pinyin {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .char-meta .meaning {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .lesson-tag {
+      background: var(--gold-soft);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .lesson-tag { color: var(--gold); }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .status-msg { color: var(--text); }
+    .status-msg.ok { color: var(--ok); }
+    .status-msg.bad { color: var(--bad); }
+    .stats-inline {
+      display: flex;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .stats-inline strong { color: var(--text); }
+
+    .board-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+    .tianzi-box {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      background: var(--surface);
+      border: 3px solid var(--primary);
+      border-radius: 8px;
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(184, 29, 36, 0.12);
+    }
+    .tianzi-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(217, 107, 107, 0.32) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(217, 107, 107, 0.32) 50%, transparent calc(50% + 0.5px));
+    }
+    #writerTarget {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+    .btn-row-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .example-box {
+      margin-top: 12px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      font-size: 0.94rem;
+    }
+    .hint-note {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .search-box {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .char-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 7px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .char-item {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans SC', serif;
+      font-size: 1.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .char-item:hover { border-color: var(--gold); }
+    .char-item.active {
+      background: var(--gold-soft);
+      border: 2px solid var(--primary);
+      font-weight: 700;
+    }
+    .char-item.done::after {
+      content: "✓";
+      position: absolute;
+      top: 2px;
+      right: 5px;
+      font-size: 0.7rem;
+      color: #1f7a4c;
+      font-weight: 800;
+    }
+    .progress-mini {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Luyện Viết Chữ Hán — Bài 12–17</h1>
+    <p id="heroSub">105 chữ · Kiểm tra đúng/sai từng nét · Xem thứ tự nét chuẩn (Hanzi Writer)</p>
+    <button type="button" class="theme-btn" id="themeBtn">Tối / Sáng</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="top-info">
+        <div class="char-badge">
+          <div class="char-big" id="charBig">骑</div>
+          <div class="char-meta">
+            <div class="pinyin" id="charPinyin">qí</div>
+            <div class="meaning" id="charMeaning">cưỡi, đạp (xe đạp)</div>
+          </div>
+        </div>
+        <div class="lesson-tag" id="charLesson">Bài 15–17</div>
+      </div>
+
+      <div class="status-bar">
+        <span class="status-msg" id="statusMsg">Hãy viết từng nét theo đúng thứ tự vào ô vuông!</span>
+        <div class="stats-inline">
+          <span>Nét: <strong id="strokeNum">0</strong>/<strong id="strokeTotal">?</strong></span>
+          <span>Sai: <strong id="mistakeCount">0</strong></span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="tianzi-box">
+          <div class="tianzi-grid"></div>
+          <div id="writerTarget"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="quizBtn">Kiểm tra viết</button>
+        <button type="button" class="btn btn-gold" id="animateBtn">Xem thứ tự nét</button>
+        <button type="button" class="btn" id="toggleOutlineBtn">Ẩn/Hiện chữ mờ</button>
+        <button type="button" class="btn" id="speakBtn">Đọc âm</button>
+        <button type="button" class="btn btn-ok" id="markDoneBtn">Đánh dấu đã thuộc</button>
+      </div>
+
+      <div class="btn-row-nav">
+        <button type="button" class="btn" id="prevBtn">← Chữ trước</button>
+        <span id="idxText" style="font-size:0.9rem;color:var(--muted);font-weight:600;">1 / 105</span>
+        <button type="button" class="btn" id="nextBtn">Chữ sau →</button>
+      </div>
+
+      <div class="example-box">
+        <strong>Từ ghép / Câu mẫu:</strong> <span id="charExample">骑自行车 (qí zìxíngchē) — đạp xe đạp</span>
+      </div>
+      <div class="hint-note">
+        Mẹo: Khi viết sai 2 lần liên tiếp cùng một nét, hệ thống sẽ tự động nháy gợi ý đúng thứ tự và chiều nét.
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="progress-mini">
+        <span>Danh sách chữ</span>
+        <span>Đã thuộc: <strong id="doneStat">0</strong>/<span id="totalStat">105</span></span>
+      </div>
+      <input type="text" class="search-box" id="searchInput" placeholder="Tìm theo chữ Hán, pinyin hoặc nghĩa...">
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="chip active" data-filter="all">Tất cả</button>
+        <button type="button" class="chip" data-filter="12-14">Bài 12–14</button>
+        <button type="button" class="chip" data-filter="15-17">Bài 15–17</button>
+      </div>
+      <div class="char-list" id="charList"></div>
+    </aside>
+  </main>
+
+  <script>
+    const DONE_KEY = 'viet_han_ngu_12_17_done_v3';
+
+    const chars = [
+      // BÀI 12–14 (39 chữ)
+      { c: '语', p: 'yǔ', m: 'ngôn ngữ', l: 'Bài 12–14', g: '12-14', ex: '汉语 (hànyǔ) — tiếng Hán' },
+      { c: '言', p: 'yán', m: 'lời nói, ngôn', l: 'Bài 12–14', g: '12-14', ex: '语言 (yǔyán) — ngôn ngữ' },
+      { c: '大', p: 'dà', m: 'to, lớn', l: 'Bài 12–14', g: '12-14', ex: '大学 (dàxué) — đại học' },
+      { c: '学', p: 'xué', m: 'học', l: 'Bài 12–14', g: '12-14', ex: '学习汉语 — học tiếng Trung' },
+      { c: '校', p: 'xiào', m: 'trường học', l: 'Bài 12–14', g: '12-14', ex: '学校 (xuéxiào) — trường học' },
+      { c: '教', p: 'jiāo', m: 'dạy học', l: 'Bài 12–14', g: '12-14', ex: '教学楼 (jiàoxuélóu) — nhà giảng đường' },
+      { c: '授', p: 'shòu', m: 'truyền dạy', l: 'Bài 12–14', g: '12-14', ex: '教授 (jiàoshòu) — giáo sư' },
+      { c: '楼', p: 'lóu', m: 'tòa nhà, lầu', l: 'Bài 12–14', g: '12-14', ex: '楼上 (lóushàng) — trên lầu' },
+      { c: '图', p: 'tú', m: 'bản đồ, đồ hình', l: 'Bài 12–14', g: '12-14', ex: '图书馆 (túshūguǎn) — thư viện' },
+      { c: '书', p: 'shū', m: 'sách', l: 'Bài 12–14', g: '12-14', ex: '看书 (kàn shū) — đọc sách' },
+      { c: '馆', p: 'guǎn', m: 'quán, nhà (công cộng)', l: 'Bài 12–14', g: '12-14', ex: '咖啡馆 (kāfēiguǎn) — quán cà phê' },
+      { c: '宿', p: 'sù', m: 'trọ, ở lại', l: 'Bài 12–14', g: '12-14', ex: '宿舍 (sùshè) — ký túc xá' },
+      { c: '舍', p: 'shè', m: 'nhà ở, xá', l: 'Bài 12–14', g: '12-14', ex: '宿舍楼 (sùshèlóu) — tòa ký túc xá' },
+      { c: '食', p: 'shí', m: 'ăn, thực phẩm', l: 'Bài 12–14', g: '12-14', ex: '食堂 (shítáng) — nhà ăn' },
+      { c: '堂', p: 'táng', m: 'phòng lớn, đường', l: 'Bài 12–14', g: '12-14', ex: '在食堂吃饭 — ăn cơm ở nhà ăn' },
+      { c: '昨', p: 'zuó', m: 'hôm qua', l: 'Bài 12–14', g: '12-14', ex: '昨天 (zuótiān) — hôm qua' },
+      { c: '今', p: 'jīn', m: 'nay', l: 'Bài 12–14', g: '12-14', ex: '今天 (jīntiān) — hôm nay' },
+      { c: '明', p: 'míng', m: 'sáng, mai', l: 'Bài 12–14', g: '12-14', ex: '明天 (míngtiān) — ngày mai' },
+      { c: '星', p: 'xīng', m: 'sao, tuần', l: 'Bài 12–14', g: '12-14', ex: '星期三 (xīngqīsān) — thứ tư' },
+      { c: '期', p: 'qī', m: 'kỳ, khoảng thời gian', l: 'Bài 12–14', g: '12-14', ex: '下星期 (xià xīngqī) — tuần sau' },
+      { c: '周', p: 'zhōu', m: 'tuần, chu', l: 'Bài 12–14', g: '12-14', ex: '周末 (zhōumò) — cuối tuần' },
+      { c: '末', p: 'mò', m: 'cuối', l: 'Bài 12–14', g: '12-14', ex: '周末去公园 — cuối tuần đi công viên' },
+      { c: '常', p: 'cháng', m: 'thường xuyên', l: 'Bài 12–14', g: '12-14', ex: '常常 (chángcháng) — thường xuyên' },
+      { c: '买', p: 'mǎi', m: 'mua', l: 'Bài 12–14', g: '12-14', ex: '买东西 (mǎi dōngxi) — mua đồ' },
+      { c: '卖', p: 'mài', m: 'bán', l: 'Bài 12–14', g: '12-14', ex: '卖书 (mài shū) — bán sách' },
+      { c: '钱', p: 'qián', m: 'tiền', l: 'Bài 12–14', g: '12-14', ex: '换钱 (huàn qián) — đổi tiền' },
+      { c: '换', p: 'huàn', m: 'đổi', l: 'Bài 12–14', g: '12-14', ex: '我去银行换钱 — tôi ra ngân hàng đổi tiền' },
+      { c: '块', p: 'kuài', m: 'đồng (đơn vị tiền)', l: 'Bài 12–14', g: '12-14', ex: '十块钱 — mười đồng' },
+      { c: '毛', p: 'máo', m: 'hào', l: 'Bài 12–14', g: '12-14', ex: '五毛钱 — năm hào' },
+      { c: '多', p: 'duō', m: 'nhiều', l: 'Bài 12–14', g: '12-14', ex: '多少钱？— bao nhiêu tiền?' },
+      { c: '少', p: 'shǎo', m: 'ít', l: 'Bài 12–14', g: '12-14', ex: '不少 (bù shǎo) — không ít' },
+      { c: '贵', p: 'guì', m: 'đắt', l: 'Bài 12–14', g: '12-14', ex: '太贵了 — đắt quá' },
+      { c: '便', p: 'pián', m: 'rẻ, tiện', l: 'Bài 12–14', g: '12-14', ex: '便宜 (piányi) — rẻ' },
+      { c: '宜', p: 'yí', m: 'thích hợp, rẻ', l: 'Bài 12–14', g: '12-14', ex: '很便宜 — rất rẻ' },
+      { c: '新', p: 'xīn', m: 'mới', l: 'Bài 12–14', g: '12-14', ex: '新书 (xīn shū) — sách mới' },
+      { c: '旧', p: 'jiù', m: 'cũ', l: 'Bài 12–14', g: '12-14', ex: '旧自行车 — xe đạp cũ' },
+      { c: '箱', p: 'xiāng', m: 'vali, hòm', l: 'Bài 12–14', g: '12-14', ex: '箱子 (xiāngzi) — vali' },
+      { c: '药', p: 'yào', m: 'thuốc', l: 'Bài 12–14', g: '12-14', ex: '中药 (zhōngyào) — thuốc Bắc/thuốc Trung' },
+      { c: '茶', p: 'chá', m: 'trà', l: 'Bài 12–14', g: '12-14', ex: '喝茶 (hē chá) — uống trà' },
+
+      // BÀI 15–17 (66 chữ)
+      { c: '骑', p: 'qí', m: 'cưỡi, đạp (xe đạp)', l: 'Bài 15–17', g: '15-17', ex: '骑自行车 (qí zìxíngchē) — đạp xe đạp' },
+      { c: '自', p: 'zì', m: 'tự, bản thân', l: 'Bài 15–17', g: '15-17', ex: '自行车 (zìxíngchē) — xe đạp' },
+      { c: '行', p: 'xíng', m: 'đi, được', l: 'Bài 15–17', g: '15-17', ex: '银行 (yínháng) — ngân hàng' },
+      { c: '车', p: 'chē', m: 'xe', l: 'Bài 15–17', g: '15-17', ex: '汽车 (qìchē) — ô tô' },
+      { c: '汽', p: 'qì', m: 'hơi, ô tô', l: 'Bài 15–17', g: '15-17', ex: '公共汽车 — xe buýt' },
+      { c: '坐', p: 'zuò', m: 'ngồi, đi (phương tiện)', l: 'Bài 15–17', g: '15-17', ex: '坐地铁 (zuò dìtiě) — đi tàu điện ngầm' },
+      { c: '公', p: 'gōng', m: 'công cộng', l: 'Bài 15–17', g: '15-17', ex: '公园 (gōngyuán) — công viên' },
+      { c: '共', p: 'gòng', m: 'chung, cùng', l: 'Bài 15–17', g: '15-17', ex: '一共 (yígòng) — tổng cộng' },
+      { c: '园', p: 'yuán', m: 'vườn, công viên', l: 'Bài 15–17', g: '15-17', ex: '去公园玩 — đi công viên chơi' },
+      { c: '地', p: 'dì', m: 'đất, địa', l: 'Bài 15–17', g: '15-17', ex: '地铁 (dìtiě) — tàu điện ngầm' },
+      { c: '铁', p: 'tiě', m: 'sắt', l: 'Bài 15–17', g: '15-17', ex: '地铁站 (dìtiězhàn) — ga tàu điện ngầm' },
+      { c: '火', p: 'huǒ', m: 'lửa', l: 'Bài 15–17', g: '15-17', ex: '火车 (huǒchē) — tàu hỏa' },
+      { c: '飞', p: 'fēi', m: 'bay', l: 'Bài 15–17', g: '15-17', ex: '飞机 (fēijī) — máy bay' },
+      { c: '机', p: 'jī', m: 'máy bay, cơ hội', l: 'Bài 15–17', g: '15-17', ex: '机场 (jīchǎng) — sân bay' },
+      { c: '场', p: 'chǎng', m: 'sân, bãi', l: 'Bài 15–17', g: '15-17', ex: '去机场 — đi sân bay' },
+      { c: '出', p: 'chū', m: 'ra ngoài', l: 'Bài 15–17', g: '15-17', ex: '出租车 (chūzūchē) — xe taxi' },
+      { c: '租', p: 'zū', m: 'thuê', l: 'Bài 15–17', g: '15-17', ex: '坐出租车 — đi taxi' },
+      { c: '站', p: 'zhàn', m: 'ga, trạm, bến', l: 'Bài 15–17', g: '15-17', ex: '火车站 (huǒchēzhàn) — ga tàu hỏa' },
+      { c: '走', p: 'zǒu', m: 'đi bộ, đi', l: 'Bài 15–17', g: '15-17', ex: '怎么走？(zěnme zǒu) — đi đường nào?' },
+      { c: '开', p: 'kāi', m: 'lái (xe), mở', l: 'Bài 15–17', g: '15-17', ex: '开车 (kāichē) — lái ô tô' },
+      { c: '停', p: 'tíng', m: 'dừng, đỗ', l: 'Bài 15–17', g: '15-17', ex: '停车 (tíngchē) — đỗ xe' },
+      { c: '路', p: 'lù', m: 'đường, tuyến (xe)', l: 'Bài 15–17', g: '15-17', ex: '几路车？— xe số mấy?' },
+      { c: '口', p: 'kǒu', m: 'cửa, ngã (đường)', l: 'Bài 15–17', g: '15-17', ex: '路口 (lùkǒu) — ngã tư/giao lộ' },
+      { c: '拐', p: 'guǎi', m: 'rẽ', l: 'Bài 15–17', g: '15-17', ex: '往左拐 — rẽ trái' },
+      { c: '直', p: 'zhí', m: 'thẳng', l: 'Bài 15–17', g: '15-17', ex: '一直走 — đi thẳng' },
+      { c: '离', p: 'lí', m: 'cách (khoảng cách)', l: 'Bài 15–17', g: '15-17', ex: '离这儿很近 — cách đây rất gần' },
+      { c: '远', p: 'yuǎn', m: 'xa', l: 'Bài 15–17', g: '15-17', ex: '不远 (bù yuǎn) — không xa' },
+      { c: '近', p: 'jìn', m: 'gần', l: 'Bài 15–17', g: '15-17', ex: '很近 (hěn jìn) — rất gần' },
+      { c: '东', p: 'dōng', m: 'phía đông', l: 'Bài 15–17', g: '15-17', ex: '东边 (dōngbiān) — phía đông' },
+      { c: '西', p: 'xī', m: 'phía tây', l: 'Bài 15–17', g: '15-17', ex: '西边 (xībiān) — phía tây' },
+      { c: '南', p: 'nán', m: 'phía nam', l: 'Bài 15–17', g: '15-17', ex: '南边 (nánbiān) — phía nam' },
+      { c: '北', p: 'běi', m: 'phía bắc', l: 'Bài 15–17', g: '15-17', ex: '北边 (běibiān) — phía bắc' },
+      { c: '前', p: 'qián', m: 'phía trước', l: 'Bài 15–17', g: '15-17', ex: '前边 (qiánbiān) — phía trước' },
+      { c: '后', p: 'hòu', m: 'phía sau', l: 'Bài 15–17', g: '15-17', ex: '后边 (hòubiān) — phía sau' },
+      { c: '左', p: 'zuǒ', m: 'bên trái', l: 'Bài 15–17', g: '15-17', ex: '左边 (zuǒbiān) — bên trái' },
+      { c: '右', p: 'yòu', m: 'bên phải', l: 'Bài 15–17', g: '15-17', ex: '右边 (yòubiān) — bên phải' },
+      { c: '旁', p: 'páng', m: 'bên cạnh', l: 'Bài 15–17', g: '15-17', ex: '旁边 (pángbiān) — bên cạnh' },
+      { c: '边', p: 'biān', m: 'bên, phía', l: 'Bài 15–17', g: '15-17', ex: '里边 (lǐbiān) — bên trong' },
+      { c: '对', p: 'duì', m: 'đúng, đối diện', l: 'Bài 15–17', g: '15-17', ex: '对面 (duìmiàn) — đối diện' },
+      { c: '面', p: 'miàn', m: 'mặt, phía', l: 'Bài 15–17', g: '15-17', ex: '在对面 — ở đối diện' },
+      { c: '里', p: 'lǐ', m: 'bên trong', l: 'Bài 15–17', g: '15-17', ex: '学校里 — trong trường' },
+      { c: '外', p: 'wài', m: 'bên ngoài', l: 'Bài 15–17', g: '15-17', ex: '外边 (wàibiān) — bên ngoài' },
+      { c: '上', p: 'shàng', m: 'trên, lên', l: 'Bài 15–17', g: '15-17', ex: '上课 (shàngkè) — đi học' },
+      { c: '下', p: 'xià', m: 'dưới, xuống', l: 'Bài 15–17', g: '15-17', ex: '下车 (xiàchē) — xuống xe' },
+      { c: '中', p: 'zhōng', m: 'giữa, trung', l: 'Bài 15–17', g: '15-17', ex: '市中心 (shìzhōngxīn) — trung tâm thành phố' },
+      { c: '间', p: 'jiān', m: 'giữa, khoảng', l: 'Bài 15–17', g: '15-17', ex: '中间 (zhōngjiān) — ở giữa' },
+      { c: '银', p: 'yín', m: 'bạc, ngân', l: 'Bài 15–17', g: '15-17', ex: '银行 (yínháng) — ngân hàng' },
+      { c: '邮', p: 'yóu', m: 'bưu chính', l: 'Bài 15–17', g: '15-17', ex: '邮局 (yóujú) — bưu điện' },
+      { c: '局', p: 'jú', m: 'cục, bưu điện', l: 'Bài 15–17', g: '15-17', ex: '在邮局旁边 — bên cạnh bưu điện' },
+      { c: '病', p: 'bìng', m: 'bệnh', l: 'Bài 15–17', g: '15-17', ex: '医院 (yīyuàn) — bệnh viện' },
+      { c: '院', p: 'yuàn', m: 'viện', l: 'Bài 15–17', g: '15-17', ex: '去医院 — đi bệnh viện' },
+      { c: '商', p: 'shāng', m: 'thương mại', l: 'Bài 15–17', g: '15-17', ex: '商店 (shāngdiàn) — cửa hàng' },
+      { c: '店', p: 'diàn', m: 'cửa hàng, tiệm', l: 'Bài 15–17', g: '15-17', ex: '书店 (shūdiàn) — hiệu sách' },
+      { c: '饭', p: 'fàn', m: 'cơm', l: 'Bài 15–17', g: '15-17', ex: '饭馆 (fànguǎn) — quán ăn' },
+      { c: '博', p: 'bó', m: 'rộng, bác', l: 'Bài 15–17', g: '15-17', ex: '博物馆 (bówùguǎn) — bảo tàng' },
+      { c: '物', p: 'wù', m: 'vật', l: 'Bài 15–17', g: '15-17', ex: '去博物馆 — đi bảo tàng' },
+      { c: '影', p: 'yǐng', m: 'bóng, phim', l: 'Bài 15–17', g: '15-17', ex: '电影院 (diànyǐngyuàn) — rạp chiếu phim' },
+      { c: '司', p: 'sī', m: 'ty, công ty', l: 'Bài 15–17', g: '15-17', ex: '公司 (gōngsī) — công ty' },
+      { c: '班', p: 'bān', m: 'ca, lớp, làm việc', l: 'Bài 15–17', g: '15-17', ex: '上班 (shàngbān) — đi làm' },
+      { c: '时', p: 'shí', m: 'thời gian, giờ', l: 'Bài 15–17', g: '15-17', ex: '多长时间 — bao lâu' },
+      { c: '分', p: 'fēn', m: 'phút, chia', l: 'Bài 15–17', g: '15-17', ex: '五分钟 — năm phút' },
+      { c: '钟', p: 'zhōng', m: 'đồng hồ, phút', l: 'Bài 15–17', g: '15-17', ex: '三十分钟 — ba mươi phút' },
+      { c: '马', p: 'mǎ', m: 'ngựa', l: 'Bài 15–17', g: '15-17', ex: '马上 (mǎshàng) — ngay lập tức' },
+      { c: '急', p: 'jí', m: 'vội, lo lắng', l: 'Bài 15–17', g: '15-17', ex: '别着急 — đừng vội' },
+      { c: '从', p: 'cóng', m: 'từ', l: 'Bài 15–17', g: '15-17', ex: '从这儿到学校 — từ đây đến trường' },
+      { c: '到', p: 'dào', m: 'đến', l: 'Bài 15–17', g: '15-17', ex: '快到了 — sắp đến rồi' }
+    ];
+
+    let doneSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(DONE_KEY) || '[]');
+      doneSet = new Set(saved);
+    } catch (e) {}
+
+    let filterMode = 'all';
+    let searchQuery = '';
+    let currentIdx = 0;
+    let showOutline = true;
+    let writer = null;
+
+    function getFiltered() {
+      return chars.filter(item => {
+        const matchGroup = filterMode === 'all' || item.g === filterMode;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          item.c.includes(q) ||
+          item.p.toLowerCase().includes(q) ||
+          item.m.toLowerCase().includes(q) ||
+          item.ex.toLowerCase().includes(q);
+        return matchGroup && matchSearch;
+      });
+    }
+
+    function setStatus(text, type = '') {
+      const el = document.getElementById('statusMsg');
+      el.textContent = text;
+      el.className = 'status-msg' + (type ? ' ' + type : '');
+    }
+
+    function getThemeColors() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      return {
+        strokeColor: dark ? '#f5ebe0' : '#1f1612',
+        outlineColor: dark ? 'rgba(224,169,67,0.28)' : 'rgba(184,29,36,0.18)',
+        highlightColor: '#e0a943',
+        drawingColor: dark ? '#e0a943' : '#b81d24'
+      };
+    }
+
+    function initWriter(charStr) {
+      const target = document.getElementById('writerTarget');
+      target.innerHTML = '';
+      document.getElementById('strokeNum').textContent = '0';
+      document.getElementById('strokeTotal').textContent = '?';
+      document.getElementById('mistakeCount').textContent = '0';
+
+      if (typeof HanziWriter === 'undefined') {
+        setStatus('Không tải được thư viện Hanzi Writer. Kiểm tra kết nối mạng!', 'bad');
+        return;
+      }
+
+      const colors = getThemeColors();
+      writer = HanziWriter.create('writerTarget', charStr, {
+        width: 294,
+        height: 294,
+        padding: 16,
+        showOutline: showOutline,
+        showCharacter: false,
+        strokeAnimationSpeed: 1.1,
+        delayBetweenStrokes: 240,
+        strokeColor: colors.strokeColor,
+        outlineColor: colors.outlineColor,
+        highlightColor: colors.highlightColor,
+        drawingColor: colors.drawingColor,
+        drawingWidth: 16,
+        onLoadCharDataSuccess: (data) => {
+          document.getElementById('strokeTotal').textContent = data.strokes.length;
+        },
+        onLoadCharDataError: () => {
+          setStatus('Chưa tải được dữ liệu nét chữ này. Thử tải lại trang.', 'bad');
+        }
+      });
+
+      startQuiz(charStr);
+    }
+
+    function startQuiz(charStr) {
+      if (!writer) return;
+      document.getElementById('strokeNum').textContent = '0';
+      document.getElementById('mistakeCount').textContent = '0';
+      setStatus('Chế độ kiểm tra: viết từng nét đúng thứ tự vào ô!', '');
+
+      writer.quiz({
+        showHintAfterMisses: 2,
+        highlightOnComplete: true,
+        onMistake: (strokeData) => {
+          document.getElementById('mistakeCount').textContent = strokeData.totalMistakes;
+          setStatus(`Sai nét thứ ${strokeData.strokeNum + 1}! Thử lại nhé (sai ${strokeData.mistakesOnStroke} lần).`, 'bad');
+        },
+        onCorrectStroke: (strokeData) => {
+          document.getElementById('strokeNum').textContent = strokeData.strokeNum + 1;
+          document.getElementById('mistakeCount').textContent = strokeData.totalMistakes;
+          setStatus(`Đúng nét thứ ${strokeData.strokeNum + 1}! Còn ${strokeData.strokesRemaining} nét.`, 'ok');
+        },
+        onComplete: (summaryData) => {
+          const mistakes = summaryData.totalMistakes;
+          setStatus(`Hoàn thành chữ "${charStr}"! Tổng lỗi: ${mistakes}.`, 'ok');
+          if (mistakes <= 2) {
+            doneSet.add(charStr);
+            localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+            updateDoneUI();
+          }
+        }
+      });
+    }
+
+    function updateDoneUI() {
+      const list = getFiltered();
+      document.getElementById('doneStat').textContent = doneSet.size;
+      document.getElementById('totalStat').textContent = chars.length;
+      if (list.length) {
+        const item = list[currentIdx];
+        document.getElementById('markDoneBtn').textContent =
+          doneSet.has(item.c) ? 'Bỏ đánh dấu đã thuộc' : 'Đánh dấu đã thuộc';
+      }
+      renderList();
+    }
+
+    function renderList() {
+      const list = getFiltered();
+      document.getElementById('charList').innerHTML = list.map((item, idx) => `
+        <div class="char-item ${idx === currentIdx ? 'active' : ''} ${doneSet.has(item.c) ? 'done' : ''}" data-idx="${idx}" title="${item.p} - ${item.m}">
+          ${item.c}
+        </div>
+      `).join('');
+      document.getElementById('doneStat').textContent = doneSet.size;
+      document.getElementById('totalStat').textContent = chars.length;
+
+      document.querySelectorAll('.char-item').forEach(el => {
+        el.addEventListener('click', () => {
+          currentIdx = Number(el.dataset.idx);
+          showCurrent();
+        });
+      });
+    }
+
+    function showCurrent() {
+      const list = getFiltered();
+      if (list.length === 0) {
+        document.getElementById('idxText').textContent = '0 / 0';
+        renderList();
+        return;
+      }
+      if (currentIdx >= list.length) currentIdx = 0;
+      if (currentIdx < 0) currentIdx = list.length - 1;
+      const item = list[currentIdx];
+
+      document.getElementById('charBig').textContent = item.c;
+      document.getElementById('charPinyin').textContent = item.p;
+      document.getElementById('charMeaning').textContent = item.m;
+      document.getElementById('charLesson').textContent = item.l;
+      document.getElementById('charExample').textContent = item.ex;
+      document.getElementById('idxText').textContent = `${currentIdx + 1} / ${list.length}`;
+
+      document.getElementById('markDoneBtn').textContent =
+        doneSet.has(item.c) ? 'Bỏ đánh dấu đã thuộc' : 'Đánh dấu đã thuộc';
+
+      renderList();
+      initWriter(item.c);
+    }
+
+    document.getElementById('quizBtn').addEventListener('click', () => {
+      const list = getFiltered();
+      if (!list.length) return;
+      startQuiz(list[currentIdx].c);
+    });
+
+    document.getElementById('animateBtn').addEventListener('click', () => {
+      if (!writer) return;
+      setStatus('Đang phát thứ tự nét chuẩn...', '');
+      writer.animateCharacter({
+        onComplete: () => {
+          setStatus('Đã phát xong thứ tự nét! Bấm "Kiểm tra viết" để tự luyện.', 'ok');
+        }
+      });
+    });
+
+    document.getElementById('toggleOutlineBtn').addEventListener('click', () => {
+      showOutline = !showOutline;
+      if (!writer) return;
+      if (showOutline) writer.showOutline();
+      else writer.hideOutline();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => { currentIdx--; showCurrent(); });
+    document.getElementById('nextBtn').addEventListener('click', () => { currentIdx++; showCurrent(); });
+
+    document.getElementById('markDoneBtn').addEventListener('click', () => {
+      const list = getFiltered();
+      if (!list.length) return;
+      const item = list[currentIdx];
+      if (doneSet.has(item.c)) doneSet.delete(item.c);
+      else doneSet.add(item.c);
+      localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+      updateDoneUI();
+    });
+
+    document.getElementById('speakBtn').addEventListener('click', () => {
+      const list = getFiltered();
+      if (!list.length) return;
+      const item = list[currentIdx];
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(item.c);
+        u.lang = 'zh-CN';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      currentIdx = 0;
+      showCurrent();
+    });
+
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        ch.classList.add('active');
+        filterMode = ch.dataset.filter;
+        currentIdx = 0;
+        showCurrent();
+      });
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const h = document.documentElement;
+      h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark';
+      const list = getFiltered();
+      if (list.length) initWriter(list[currentIdx].c);
+    });
+
+    showCurrent();
+  </script>
+</body>
+</html>
