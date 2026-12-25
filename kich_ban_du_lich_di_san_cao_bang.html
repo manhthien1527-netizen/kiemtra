@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高平旅游与文化遗产 — Kịch bản thuyết trình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a5f4f;
+      --primary-light: #e6f0ec;
+      --secondary: #b45f2d;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #1e2328;
+      --pinyin: #465f5a;
+      --vi: #4b5563;
+      --border: #d9e4df;
+      --tip-bg: #f0f6f4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #164f42 0%, #1a5f4f 60%, #257a66 100%);
+      color: #fff;
+      padding: 28px 16px 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    header .py-title {
+      font-style: italic;
+      opacity: 0.9;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    header .vi-title {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      font-weight: 600;
+      color: #fde6cf;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--primary-light); }
+    .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background 0.15s;
+    }
+
+    .nav-pills a:hover {
+      background: #cfe2db;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-header {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 12px 16px;
+    }
+
+    .card-header .zh {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-header .py {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--pinyin);
+    }
+
+    .card-header .vi {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .card-body { padding: 14px 16px 16px; }
+
+    .tip {
+      background: var(--tip-bg);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--vi);
+      margin-bottom: 14px;
+      border: 1px dashed #b9d3c9;
+    }
+
+    .tip strong { color: var(--primary); }
+
+    .line {
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f0;
+    }
+
+    .line:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .line .zh {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .line .py {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--pinyin);
+      margin-bottom: 3px;
+    }
+
+    .line .vi {
+      font-size: 0.94rem;
+      color: var(--vi);
+    }
+
+    body.hide-pinyin .py { display: none; }
+    body.hide-vi .vi { display: none; }
+    body.hide-tip .tip { display: none; }
+    body.large-text .line .zh { font-size: 1.32rem; }
+    body.large-text .line .py { font-size: 1.02rem; }
+    body.large-text .line .vi { font-size: 1.02rem; }
+
+    .line-actions {
+      margin-top: 6px;
+    }
+
+    .speak-btn {
+      border: none;
+      background: #eef5f2;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .speak-btn:hover { background: #dcebe5; }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 24px;
+      padding: 0 16px;
+    }
+
+    @media print {
+      .toolbar, .nav-pills, .speak-btn { display: none !important; }
+      body { background: #fff; }
+      section.card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>高平旅游与文化遗产</h1>
+    <div class="py-title">Gāopíng lǚyóu yǔ wénhuà yíchǎn</div>
+    <div class="vi-title">BÀI THUYẾT TRÌNH CÁ NHÂN: DU LỊCH VÀ DI SẢN VĂN HÓA CAO BẰNG</div>
+    <div class="meta">
+      <span>Trường CĐSP Cao Bằng — Lớp Tiếng Trung K26B</span>
+      <span>Trình độ: HSK 2–3 | ~5 phút</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn active" id="togglePinyin" onclick="toggleMode('hide-pinyin', this)">Pinyin: Bật</button>
+    <button class="btn active" id="toggleVi" onclick="toggleMode('hide-vi', this)">Tiếng Việt: Bật</button>
+    <button class="btn active" id="toggleTip" onclick="toggleMode('hide-tip', this)">Gợi ý sân khấu: Bật</button>
+    <button class="btn" id="toggleSize" onclick="toggleLarge(this)">Cỡ chữ lớn</button>
+    <button class="btn" onclick="window.print()">In / Lưu PDF</button>
+  </div>
+
+  <div class="container">
+    <nav class="nav-pills">
+      <a href="#p1">Phần 1: Mở đầu</a>
+      <a href="#p2">Phần 2: Thác Bản Giốc</a>
+      <a href="#p3">Phần 3: Pác Bó</a>
+      <a href="#p4">Phần 4: Lễ hội &amp;民俗</a>
+      <a href="#p5">Phần 5: Lời kết</a>
+    </nav>
+
+    <!-- Phần 1 -->
+    <section class="card" id="p1">
+      <div class="card-header">
+        <div class="zh">第一部分：开场与自我介绍</div>
+        <div class="py">Dì yī bùfèn: Kāichǎng yǔ zìwǒ jièshào</div>
+        <div class="vi">Phần 1: Mở đầu và giới thiệu bản thân</div>
+      </div>
+      <div class="card-body">
+        <div class="tip"><strong>Gợi ý trình bày &amp; slide:</strong> Đứng tự tin, mỉm cười chào thầy cô và cả lớp. Slide 1 chiếu tiêu đề và ảnh toàn cảnh núi non, sương sớm Cao Bằng.</div>
+        <div class="line">
+          <div class="zh">老师们、同学们，大家好！我叫林孟天，今年十九岁，是高平师范高等专科学校汉语K26B班的学生。</div>
+          <div class="py">Lǎoshīmen, tóngxuémen, dàjiā hǎo! Wǒ jiào Lín Mèngtiān, jīnnián shíjiǔ suì, shì Gāopíng Shīfàn Gāoděng Zhuānkē Xuéxiào Hànyǔ K26B bān de xuéshēng.</div>
+          <div class="vi">→ Kính chào thầy cô và các bạn! Em tên là Lâm Mạnh Thiên, năm nay 19 tuổi, là sinh viên lớp Cao đẳng Tiếng Trung K26B, Trường Cao đẳng Sư phạm Cao Bằng.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">你们知道吗？在越南的东北部，有一个非常美丽的地方，那里的山很绿，水很清，人也很热情。那就是我的家乡——高平！</div>
+          <div class="py">Nǐmen zhīdào ma? Zài Yuènán de dōngběi bù, yǒu yī gè fēicháng měilì de dìfang, nàlǐ de shān hěn lǜ, shuǐ hěn qīng, rén yě hěn rèqíng. Nà jiùshì wǒ de jiāxiāng — Gāopíng!</div>
+          <div class="vi">→ Mọi người có biết không? Ở vùng Đông Bắc Việt Nam có một nơi vô cùng tươi đẹp, núi ở đó rất xanh, nước rất trong và con người cũng rất nhiệt tình. Đó chính là quê hương của em — Cao Bằng!</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">高平不只是风景漂亮，还有很丰富的文化遗产。今天，我很高兴带大家一起走进“高平旅游与文化遗产”！</div>
+          <div class="py">Gāopíng bù zhǐshì fēngjǐng piàoliang, hái yǒu hěn fēngfù de wénhuà yíchǎn. Jīntiān, wǒ hěn gāoxìng dài dàjiā yīqǐ zǒujìn “Gāopíng lǚyóu yǔ wénhuà yíchǎn”!</div>
+          <div class="vi">→ Cao Bằng không chỉ có phong cảnh đẹp mà còn có di sản văn hóa rất phong phú. Hôm nay, em rất vui được đưa mọi người cùng bước vào chủ đề “Du lịch và di sản văn hóa Cao Bằng”!</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 2 -->
+    <section class="card" id="p2">
+      <div class="card-header">
+        <div class="zh">第二部分：自然奇观——板约瀑布与山水风光</div>
+        <div class="py">Dì èr bùfèn: Zìrán qíguān — Bǎnyuē pùbù yǔ shānshuǐ fēngguāng</div>
+        <div class="vi">Phần 2: Kỳ quan thiên nhiên — Thác Bản Giốc và non nước</div>
+      </div>
+      <div class="card-body">
+        <div class="tip"><strong>Gợi ý trình bày &amp; slide:</strong> Slide 2 chiếu ảnh sắc nét hoặc video ngắn về thác Bản Giốc, hang động và thung lũng. Giọng nói hào hứng, nhấn mạnh tên địa danh.</div>
+        <div class="line">
+          <div class="zh">首先，我们来聊聊高平的自然风景。如果只有三天时间，来到高平最应该去哪里呢？第一个一定要去的地方就是板约瀑布！</div>
+          <div class="py">Shǒuxiān, wǒmen lái liáoliao Gāopíng de zìrán fēngjǐng. Rúguǒ zhǐyǒu sān tiān shíjiān, lái dào Gāopíng zuì yīnggāi qù nǎlǐ ne? Dì yī gè yīdìng yào qù de dìfang jiùshì Bǎnyuē pùbù!</div>
+          <div class="vi">→ Trước tiên, chúng ta cùng nói về phong cảnh thiên nhiên của Cao Bằng. Nếu chỉ có ba ngày, đến Cao Bằng nên đi đâu nhất? Nơi đầu tiên nhất định phải đến chính là thác Bản Giốc!</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">那是高平最有名的自然景点之一，也是很多游客的梦想之地。站在瀑布旁边，水声很大，空气特别清新，景色太壮观了！</div>
+          <div class="py">Nà shì Gāopíng zuì yǒumíng de zìrán jǐngdiǎn zhī yī, yěshì hěn duō yóukè de mèngxiǎng zhī dì. Zhàn zài pùbù pángbiān, shuǐshēng hěn dà, kōngqì tèbié qīngxīn, jǐngsè tài zhuàngguān le!</div>
+          <div class="vi">→ Đó là một trong những điểm tham quan thiên nhiên nổi tiếng nhất Cao Bằng, cũng là điểm đến mơ ước của rất nhiều du khách. Đứng bên cạnh thác nước, tiếng nước rất lớn, không khí vô cùng trong lành, cảnh sắc hùng vĩ quá đi!</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">除了板约瀑布，我们还可以去溶洞、山谷和湖边走一走。这里有独特的石灰岩山和生态景观，旅游和科学很好地结合在了一起。</div>
+          <div class="py">Chúle Bǎnyuē pùbù, wǒmen hái kěyǐ qù róngdòng, shāngǔ hé húbiān zǒu yī zǒu. Zhèlǐ yǒu dútè de shíhuīyán shān hé shēngtài jǐngguān, lǚyóu hé kēxué hěn hǎo de jiéhé zài le yīqǐ.</div>
+          <div class="vi">→ Ngoài thác Bản Giốc, chúng ta còn có thể đi dạo ở hang động, thung lũng và ven hồ. Ở đây có những dãy núi đá vôi và cảnh quan sinh thái độc đáo, du lịch và khoa học kết hợp rất hài hòa.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 3 -->
+    <section class="card" id="p3">
+      <div class="card-header">
+        <div class="zh">第三部分：历史印记——北坡洞与红色记忆</div>
+        <div class="py">Dì sān bùfèn: Lìshǐ yìnjì — Běipō dòng yǔ hóngsè jìyì</div>
+        <div class="vi">Phần 3: Dấu ấn lịch sử — Hang Pác Bó và ký ức cách mạng</div>
+      </div>
+      <div class="card-body">
+        <div class="tip"><strong>Gợi ý trình bày &amp; slide:</strong> Slide 3 chuyển sang ảnh khu di tích lịch sử Pác Bó, dòng suối trong vắt và núi rừng yên tĩnh. Giọng nói chậm lại một chút, trang trọng và ấm áp.</div>
+        <div class="line">
+          <div class="zh">看完了自然风景，高平还有很多值得慢慢了解的历史文化遗址。说到历史，不能不提北坡历史遗迹区。</div>
+          <div class="py">Kànwán le zìrán fēngjǐng, Gāopíng hái yǒu hěn duō zhíde mànman liǎojiě de lìshǐ wénhuà yízhǐ. Shuōdào lìshǐ, bù néng bù tí Běipō lìshǐ yíjì qū.</div>
+          <div class="vi">→ Ngắm xong phong cảnh thiên nhiên rồi, Cao Bằng còn có rất nhiều di tích lịch sử văn hóa đáng để tìm hiểu từ từ. Nói đến lịch sử thì không thể không nhắc tới khu di tích lịch sử Pác Bó.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">这里环境非常安静，山青水秀，有很多珍贵的历史故事。一边看清澈的溪水，一边听历史故事，这种感觉非常特别。</div>
+          <div class="py">Zhèlǐ huánjìng fēicháng ānjìng, shānqīng shuǐxiù, yǒu hěn duō zhēnguì de lìshǐ gùshi. Yībiān kàn qīngchè de xīshuǐ, yībiān tīng lìshǐ gùshi, zhè zhǒng gǎnjué fēicháng tèbié.</div>
+          <div class="vi">→ Môi trường ở đây vô cùng yên tĩnh, non xanh nước biếc, có rất nhiều câu chuyện lịch sử quý giá. Vừa ngắm dòng suối trong vắt, vừa nghe kể chuyện lịch sử, cảm giác đó vô cùng đặc biệt.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">对高平人和越南人来说，北坡不只是一个旅游景点，更是让我们记住历史、珍惜今天的地方。所以说，高平不仅有“美”，还有“深厚的历史”。</div>
+          <div class="py">Duì Gāopíng rén hé Yuènán rén lái shuō, Běipō bù zhǐshì yī gè lǚyóu jǐngdiǎn, gèng shì ràng wǒmen jìzhù lìshǐ, zhēnxī jīntiān de dìfang. Suǒyǐ shuō, Gāopíng bùjǐn yǒu “měi”, hái yǒu “shēnhòu de lìshǐ”.</div>
+          <div class="vi">→ Đối với người Cao Bằng và người Việt Nam, Pác Bó không chỉ là một điểm du lịch, mà còn là nơi nhắc nhở chúng ta ghi nhớ lịch sử và trân trọng ngày hôm nay. Vậy nên, Cao Bằng không chỉ có “cái đẹp”, mà còn có “bề dày lịch sử”.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 4 -->
+    <section class="card" id="p4">
+      <div class="card-header">
+        <div class="zh">第四部分：活着的文化遗产——节庆与民俗</div>
+        <div class="py">Dì sì bùfèn: Huózhe de wénhuà yíchǎn — jiéqìng yǔ mínsú</div>
+        <div class="vi">Phần 4: Di sản văn hóa sống — Lễ hội và phong tục</div>
+      </div>
+      <div class="card-body">
+        <div class="tip"><strong>Gợi ý trình bày &amp; slide:</strong> Slide 4 chiếu ảnh lễ hội mùa xuân (lễ hội Lồng Tồng), trang phục truyền thống, hát Then và chợ phiên vùng cao. Giọng tươi vui, giàu nhịp điệu.</div>
+        <div class="line">
+          <div class="zh">除了山水和历史遗迹，高平当地人的传统文化生活也非常丰富。每年春天，很多地方都会举办热闹的传统节庆，比如大家祈求一年平安丰收的下田节。</div>
+          <div class="py">Chúle shānshuǐ hé lìshǐ yíjì, Gāopíng dāngdì rén de chuántǒng wénhuà shēnghuó yě fēicháng fēngfù. Měinián chūntiān, hěn duō dìfang dōu huì jǔbàn rènào de chuántǒng jiéqìng, bǐrú dàjiā qíqiú yī nián píng'ān fēngshōu de xiàtián jié.</div>
+          <div class="vi">→ Ngoài núi sông và di tích lịch sử, đời sống văn hóa truyền thống của người dân Cao Bằng cũng vô cùng phong phú. Mỗi độ xuân về, nhiều nơi đều tổ chức các lễ hội truyền thống náo nhiệt, ví dụ như lễ hội Lồng Tồng cầu mong một năm bình an, mùa màng bội thu.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">那时候，大家会穿传统服装，一起唱歌跳舞、听传统民歌、玩民间游戏，还会去热闹的山区赶集，品尝当地的特色小吃。</div>
+          <div class="py">Nà shíhou, dàjiā huì chuān chuántǒng fúzhuāng, yīqǐ chànggē tiàowǔ, tīng chuántǒng míngē, wán mínjiān yóuxì, hái huì qù rènào de shānqū gǎnjí, pǐncháng dāngdì de tèsè xiǎochī.</div>
+          <div class="vi">→ Lúc đó, mọi người sẽ mặc trang phục truyền thống, cùng nhau ca hát nhảy múa, nghe dân ca truyền thống, chơi các trò chơi dân gian, và còn đi chợ phiên vùng núi nhộn nhịp để thưởng thức các món ăn vặt đặc sản địa phương.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">这些文化遗产不是锁在博物馆里，而是活在大家的日常生活里。这就是高平文化最打动人心的地方！</div>
+          <div class="py">Zhèxiē wénhuà yíchǎn bùshì suǒ zài bówùguǎn lǐ, érshì huó zài dàjiā de rìcháng shēnghuó lǐ. Zhè jiùshì Gāopíng wénhuà zuì dǎdòng rénxīn de dìfang!</div>
+          <div class="vi">→ Những di sản văn hóa này không bị khóa trong bảo tàng, mà đang sống trong đời sống hằng ngày của mọi người. Đó chính là điểm chạm đến lòng người nhất của văn hóa Cao Bằng!</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 5 -->
+    <section class="card" id="p5">
+      <div class="card-header">
+        <div class="zh">第五部分：文明旅行与结束语</div>
+        <div class="py">Dì wǔ bùfèn: Wénmíng lǚxíng yǔ jiéshùyǔ</div>
+        <div class="vi">Phần 5: Du lịch văn minh và lời kết</div>
+      </div>
+      <div class="card-body">
+        <div class="tip"><strong>Gợi ý trình bày &amp; slide:</strong> Slide 5 chiếu thông điệp du lịch bền vững và câu kết. Giảm tốc độ nói, nhìn thẳng về phía thầy cô và khán giả, cúi chào khi kết thúc.</div>
+        <div class="line">
+          <div class="zh">最后，如果大家有机会来高平旅游，请记得保护自然环境、不乱丢垃圾，同时尊重当地的风俗习惯，让高平的美景和文化一直传承下去。</div>
+          <div class="py">Zuìhòu, rúguǒ dàjiā yǒu jīhuì lái Gāopíng lǚyóu, qǐng jìde bǎohù zìrán huánjìng, bù luàn diū lājī, tóngshí zūnzhòng dāngdì de fēngsú xíguàn, ràng Gāopíng de měijǐng hé wénhuà yīzhí chuánchéng xiàqù.</div>
+          <div class="vi">→ Cuối cùng, nếu mọi người có dịp đến Cao Bằng du lịch, xin hãy nhớ bảo vệ môi trường tự nhiên, không xả rác bừa bãi, đồng thời tôn trọng phong tục tập quán địa phương để cảnh đẹp và văn hóa Cao Bằng mãi được lưu truyền.</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+        <div class="line">
+          <div class="zh">一次好的旅行，不只是拍好看的照片，更是去了解一个地方的历史和文化。山青水秀高平景，代代相传文化情！欢迎大家来到高平！谢谢大家！</div>
+          <div class="py">Yī cì hǎo de lǚxíng, bù zhǐshì pāi hǎokàn de zhàopiàn, gèng shì qù liǎojiě yī gè dìfang de lìshǐ hé wénhuà. Shānqīng shuǐxiù Gāopíng jǐng, dàidài xiāngchuán wénhuà qíng! Huānyíng dàjiā lái dào Gāopíng! Xièxie dàjiā!</div>
+          <div class="vi">→ Một chuyến du lịch tuyệt vời không chỉ là chụp những bức ảnh đẹp, mà còn là để thấu hiểu lịch sử và văn hóa của một vùng đất. Non xanh nước biếc cảnh Cao Bằng, đời đời lưu truyền tình văn hóa! Chào mừng mọi người đến với Cao Bằng! Cảm ơn mọi người!</div>
+          <div class="line-actions"><button class="speak-btn" onclick="speak(this)">🔊 Nghe mẫu</button></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Lâm Mạnh Thiên — Cao đẳng Tiếng Trung K26B — Trường Cao đẳng Sư phạm Cao Bằng
+    </footer>
+  </div>
+
+  <script>
+    function toggleMode(cls, btn) {
+      const hidden = document.body.classList.toggle(cls);
+      btn.classList.toggle('active', !hidden);
+      const label = btn.textContent.split(':')[0];
+      btn.textContent = label + ': ' + (hidden ? 'Tắt' : 'Bật');
+    }
+
+    function toggleLarge(btn) {
+      const active = document.body.classList.toggle('large-text');
+      btn.classList.toggle('active', active);
+    }
+
+    function speak(btn) {
+      const line = btn.closest('.line');
+      const text = line.querySelector('.zh').textContent;
+      if (!('speechSynthesis' in window)) {
+        alert('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    }
+  </script>
+</body>
+</html>
